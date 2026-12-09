@@ -9,6 +9,22 @@
   'use strict';
   var _clip = null, _btn = null, _key = null;
 
+  /* ── Hébergement externe des MP3 — Cloudflare R2 (ajout 08/12/2026, Fable) ──
+     AUDIO_BASE = ''  → comportement historique : MP3 servis par GitHub Pages.
+     AUDIO_BASE = 'https://audio.leo-et-moi.com'  → chaque chemin same-origin
+     est réécrit vers R2 (clé = chemin du dépôt, ?v=N conservé).
+     Rollback instantané : repasser AUDIO_BASE à ''. Doc : docs/MIGRATION_R2.md */
+  var AUDIO_BASE = '';
+
+  function _audioUrl(u) {
+    if (!AUDIO_BASE) return u;
+    try {
+      var o = new URL(u, location.href);
+      if (o.origin !== location.origin) return u;   // déjà externe : ne pas toucher
+      return AUDIO_BASE + o.pathname + o.search;
+    } catch (e) { return u; }
+  }
+
   function _off() { if (_btn) _btn.classList.remove('speaking'); }
 
   /* Retrouve le bouton même si la page ne l'a pas transmis (demande Opus 20/07 :
@@ -37,10 +53,25 @@
     }
     try { if (_clip) _clip.pause(); } catch (e) {}          // arrêt du précédent
     _off();
-    _clip = new Audio(url); _btn = btn || null; _key = key;
+    var src = _audioUrl(url);
+    var ext = AUDIO_BASE && src.indexOf(AUDIO_BASE) === 0;
+    _clip = new Audio(); _btn = btn || null; _key = key;
+    /* Le Mode classe 📢 (createMediaElementSource) exige CORS en cross-origin :
+       on ne le demande que si l'amplification est active. En cas d'échec
+       (CORS mal configuré côté R2), repli automatique : relecture sans CORS,
+       son garanti, amplification simplement inopérante sur ce clip. */
+    if (ext && _boost.on) _clip.crossOrigin = 'anonymous';
+    _clip.src = src;
     _wireBoost(_clip);
     if (_btn) _btn.classList.add('speaking');
-    _clip.onended = _clip.onerror = _off;
+    _clip.onended = _off;
+    _clip.onerror = (_clip.crossOrigin) ? function () {
+      var u2 = _clip.src;
+      _clip = new Audio(u2);
+      _clip.onended = _clip.onerror = _off;
+      if (_btn) _btn.classList.add('speaking');
+      _clip.play().catch(_off);
+    } : _off;
     _clip.play().catch(_off);
   }
 
