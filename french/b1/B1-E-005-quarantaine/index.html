@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>B1 &mdash; Au Th&eacute;&acirc;tre sonore de L&eacute;o : Quarantaine &mdash; Leo-et-moi</title>
+<link rel="stylesheet" href="/css/site.css">
 <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{--cream:#F5F0E8;--dark:#1B2845;--navyMid:#2C4A7C;--coral:#E8503A;--gold:#C87A00;
 --ltBlue:#E8F0FA;--ltGreen:#E3F5EC;--green:#1E7B45;--red:#C0392B;--text:#1A2733;--slate:#4A6580;
@@ -37,9 +38,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);line
 .q-card.ok{border-left-color:var(--green);background:var(--ltGreen);}.q-card.ko{border-left-color:var(--red);background:#fdf0ee;}
 .q-t{font-size:16px;font-weight:bold;color:var(--dark);margin-bottom:6px;}
 .q-ph{font-size:15px;color:var(--slate);font-style:italic;margin-bottom:10px;}
-.opt{display:block;width:100%;text-align:left;font-family:Arial;font-size:15px;font-weight:bold;color:var(--dark);background:var(--ltBlue);border:2px solid var(--divider);border-radius:9px;padding:11px 13px;margin-bottom:8px;min-height:46px;cursor:pointer;}
-.opt.correct{background:var(--ltGreen);border-color:var(--green);color:var(--green);}
-.opt.wrong{background:#fceaea;border-color:var(--red);color:var(--red);}.opt:disabled{cursor:default;}
+.opt:disabled{cursor:default;}
 .mrk{font-size:13px;color:var(--slate);margin-top:8px;}
 .recwrap{display:block;margin-top:8px;}
 audio{width:100%;margin-top:8px;}
@@ -156,8 +155,8 @@ function makeQCard(host,title,phraseHtml,options,note){
   opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.innerHTML=o.label;
     b.onclick=function(){if(card.dataset.done)return;card.dataset.done='1';
       var all=card.querySelectorAll('.opt');all.forEach(function(x){x.disabled=true;});
-      opts.forEach(function(oo,k){if(oo.correct)all[k].classList.add('correct');});
-      if(!o.correct)b.classList.add('wrong');
+      opts.forEach(function(oo,k){if(oo.correct)all[k].classList.add('ok');});
+      if(!o.correct)b.classList.add('ng');
       card.classList.add(o.correct?'ok':'ko');
       if(note){var n=document.createElement('div');n.className='mrk';n.innerHTML='&#128161; '+note;card.appendChild(n);}};
     card.appendChild(b);});
