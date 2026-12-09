@@ -14,7 +14,7 @@
      AUDIO_BASE = 'https://audio.leo-et-moi.com'  → chaque chemin same-origin
      est réécrit vers R2 (clé = chemin du dépôt, ?v=N conservé).
      Rollback instantané : repasser AUDIO_BASE à ''. Doc : docs/MIGRATION_R2.md */
-  var AUDIO_BASE = '';
+  var AUDIO_BASE = 'https://audio.leo-et-moi.com';
 
   function _audioUrl(u) {
     if (!AUDIO_BASE) return u;
