@@ -65,10 +65,20 @@
     _wireBoost(_clip);
     if (_btn) _btn.classList.add('speaking');
     _clip.onended = _off;
-    _clip.onerror = (_clip.crossOrigin) ? function () {
-      var u2 = _clip.src;
-      _clip = new Audio(u2);
-      _clip.onended = _clip.onerror = _off;
+    /* Replis en cascade si la source externe échoue :
+       1) même URL sans CORS (politique CORS manquante → le son passe, boost inactif) ;
+       2) même chemin sur le site (GitHub Pages) — couvre un MP3 commité mais pas
+          encore synchronisé vers R2, ou une panne R2. Zéro clip muet. */
+    _clip.onerror = ext ? function () {
+      var cors = _clip.crossOrigin, u2 = _clip.src;
+      _clip = new Audio(cors ? u2 : url);
+      _clip.onended = _off;
+      _clip.onerror = cors ? function () {
+        _clip = new Audio(url);
+        _clip.onended = _clip.onerror = _off;
+        if (_btn) _btn.classList.add('speaking');
+        _clip.play().catch(_off);
+      } : _off;
       if (_btn) _btn.classList.add('speaking');
       _clip.play().catch(_off);
     } : _off;
