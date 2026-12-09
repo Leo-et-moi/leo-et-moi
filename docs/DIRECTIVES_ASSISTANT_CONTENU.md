@@ -70,7 +70,15 @@ Les trois motifs de la série A2 possessifs sont désormais des **gabarits parta
 
 ## 3a-bis. Volume des audios (26/07/2026)
 
-Tout MP3 déposé par Eric doit être **normalisé avant export** (WavePad : Effets → Normaliser ≈ −2 dB) — rappelle-le dans chaque liste d'enregistrement. Les fichiers anciens (faibles) seront normalisés en lot **lors de la migration R2** (décision à venir) ; en attendant, la classe utilise le « Mode classe 📢 » du lecteur partagé (bouton prof, par appareil).
+Tout MP3 déposé par Eric doit être **normalisé avant export** (WavePad : Effets → Normaliser ≈ −2 dB) — rappelle-le dans chaque liste d'enregistrement. Depuis le **08/12/2026**, le pipeline R2 (§3b-bis) re-normalise de toute façon chaque fichier côté serveur (crête −2 dB, 128k mono) : la normalisation à la source reste la règle (qualité du maître), le pipeline est le filet. Le « Mode classe 📢 » du lecteur partagé reste disponible (par appareil).
+
+## 3b-bis. Hébergement R2 — relancer la synchronisation après TOUT dépôt de MP3 (CRITIQUE depuis le 08/12/2026)
+
+Le site lit désormais tous les MP3 sur **`https://audio.leo-et-moi.com`** (Cloudflare R2), plus sur GitHub Pages — bascule : constante `AUDIO_BASE` de `js/audio.js` ; doc complète : `docs/MIGRATION_R2.md`. Les MP3 restent commités au dépôt (source de vérité, ta routine ne change pas), **mais un MP3 nouvellement commité est muet en ligne tant que la synchronisation n'a pas tourné**. Donc, après chaque déploiement qui ajoute ou remplace des MP3 :
+
+1. Lance le workflow **« R2 audio sync »** (GitHub → Actions → R2 audio sync → Run workflow), ou commit un changement quelconque dans `tools/r2-run.txt`. Incrémental : seuls les fichiers nouveaux/modifiés sont traités (quelques secondes à quelques minutes).
+2. Vérifie ensuite **un** des nouveaux clips : `https://audio.leo-et-moi.com/<chemin du dépôt>` doit répondre.
+3. La règle `?v=N` du §3b s'applique inchangée aux MP3 **remplacés** (cache 30 j).
 
 ## 3b. Remplacer un audio existant (anti-cache) — CRITIQUE depuis le 28/08
 
