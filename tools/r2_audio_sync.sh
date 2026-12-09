@@ -13,7 +13,8 @@ export RCLONE_CONFIG_R2_TYPE=s3 RCLONE_CONFIG_R2_PROVIDER=Cloudflare \
   RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
 
 MAN=/tmp/manifest.json
-rclone copyto "r2:${BUCKET}/_sync/manifest.json" "$MAN" 2>/dev/null || echo '{}' > "$MAN"
+rclone copyto "r2:${BUCKET}/_sync/manifest.json" "$MAN" 2>/dev/null || true
+[ -s "$MAN" ] || echo '{}' > "$MAN"   # garantit le manifeste local (rclone peut sortir en 0 sans rien copier)
 
 TARGET_DB=-2            # crête visée (standard Eric : normaliser à ≈ −2 dB)
 TOL=0.5                 # tolérance en dB (évite de ré-encoder pour rien)
