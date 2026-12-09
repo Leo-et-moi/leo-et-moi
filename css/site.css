@@ -73,7 +73,10 @@ button, .btn {
 
 /* Bouton audio anglais — standard « audio bilingue » (Eric, 13/07/2026).
    Chaque phrase peut avoir 🔊 FR + 🔊 EN (fichier <nom>_en.mp3). Réf. : A2-L-001 */
-.t-en{background:#fff;border:1.5px solid var(--navyMid);color:var(--navyMid);border-radius:8px;font-size:12px;font-weight:bold;padding:2px 7px;cursor:pointer;margin-right:5px;font-family:Arial,sans-serif;vertical-align:middle;}
+.t-en{background:#fff;border:1.5px solid var(--navyMid);color:var(--navyMid);border-radius:8px;font-size:14px;font-weight:bold;padding:2px 7px;cursor:pointer;margin-right:5px;font-family:Arial,sans-serif;vertical-align:middle;position:relative;}
+/* Cible tactile invisible 44×40 autour de la pastille EN (arbitrage C, Eric 09/12/2026) :
+   la zone cliquable déborde la pastille sans casser l'interligne du texte. */
+.t-en::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:40px;}
 
 /* Pastille de niveau + panneau de titre (modèle de barre unique, 20/07) */
 .lvl-tag{display:inline-block;background:var(--lvl,var(--navyMid));color:#fff;font-size:13px;
@@ -210,6 +213,16 @@ main{max-width:640px;margin:0 auto;padding:18px 14px 8px;}
 @media print{.top-bar,.bottom-nav,.som-nav,button,.notif-panel{display:none !important;}}
 
 /* ── Standard des boutons (proposition B, témoin B1-E-001, 28/08) ─────── */
+/* ── Onglets et pastilles d'arbre (standard boutons, arbitrages A/B/C Eric 09/12/2026) ──
+   Familles globales : les pages migrent lot par lot en retirant leurs copies locales. */
+.tab{background:var(--white);border:2px solid var(--divider);border-radius:10px;padding:10px 14px;
+  font-size:16px;font-weight:bold;color:var(--navyMid);font-family:Arial,sans-serif;cursor:pointer;min-height:44px;}
+.tab:hover:not(.active){border-color:var(--navyMid);background:#F8FAFD;}
+.tab.active{background:var(--navyMid);color:#fff;border-color:var(--navyMid);}
+.tree-btn{background:var(--green);color:#fff;border:none;border-radius:20px;padding:10px 16px;
+  font-size:16px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif;min-height:44px;}
+.tree-btn:hover{filter:brightness(1.08);}
+
 button:focus-visible{outline:3px solid var(--navyMid);outline-offset:3px;}
 a:focus-visible{outline:3px solid var(--navyMid);outline-offset:2px;}
 .t-play:hover{filter:brightness(1.12);}
