@@ -1,0 +1,22 @@
+name: R2 audio sync
+# Normalise et synchronise les MP3 du dépôt vers Cloudflare R2.
+# Déclenchement : manuel (Actions → Run workflow) ou commit touchant tools/r2-run.txt.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/r2-run.txt']
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils (ffmpeg + rclone)
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg rclone
+      - name: Synchronisation
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: bash tools/r2_audio_sync.sh
