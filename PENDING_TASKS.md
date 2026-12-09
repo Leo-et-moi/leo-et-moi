@@ -57,6 +57,10 @@ _Fichier unique depuis le 14/07/2026 (fusion du backlog OneDrive et du canal du 
 
 _Demandes de gabarits/architecture. Ajouter une section « 🔧 Pour Fable — <sujet> » ; Fable traite puis archive ici._
 
+## ✅ Traitées (08/12 par Fable)
+
+- **Directives dupliquées (racine vs docs/) — réconciliées.** Les **3 règles uniques** de la copie racine (sons dans `audio/` jamais `instr/` ; anglais `_en`, français sans suffixe ; bouton Soumettre en emplacement réservé raccordé par Opus) ont été **recopiées dans le maître `docs/` d'abord**, puis la copie racine réduite à un renvoi ; copies OneDrive réduites à des renvois également. ⚠️ **Découverte de plateforme (08/12)** : le proxy Cowork bloque désormais **tout** `git push` **et** les écritures API GitHub depuis les sessions cloud (message explicite « only clone/fetch/downloads ») — toute session cloud est productrice ; publication via `_A_PUBLIER` + navigateur (ou machine d'Eric). La note mémoire « push rétabli 18/09 » est périmée.
+
 ## ✅ Traitées (28/08 par Fable — avec Eric)
 
 - **Cache HTML edge (Cloudflare) — RÉSOLU.** Cause : proxy Cloudflare actif sans règles → HTML caché à l'edge, déploiements invisibles. Correctif (option 1 d'Eric) : deux **Cache Rules** posées par l'automate GitHub Actions `.github/workflows/cloudflare-cache.yml` (jeton `CLOUDFLARE_API_TOKEN` dans le coffre GitHub, script `tools/cloudflare-cache.sh`, compte-rendu `tools/cloudflare-cache-result.json`) : ① HTML/JSON/chemins sans extension = **jamais en cache edge** → un déploiement redevient visible en ≤ 10 min (cache GitHub seul), sans `?v=` ; ② **MP3 = cache edge 30 jours** → audio plus rapide pour les élèves. Cache purgé le 27/08 20:45 UTC. **⚠️ Conséquence pour Opus : le `?v=N` sur un MP3 REMPLACÉ est désormais indispensable** (cache edge long) — la règle §3b des directives devient critique. Relance de l'automate : commit sur `tools/cf-run.txt` ou onglet Actions → Run workflow.
@@ -179,5 +183,3 @@ Livrables : (1) `js/leopick.js` (API inchangée, à côté de damier/quiz/oral) 
 ## 🔧 Pour Fable — retirer les copies inline de .pick-both (doublon du socle)  [signalé par Opus 2026-10-05]
 Depuis la centralisation de LeoPick, `.pick-both` est au socle `css/site.css`. Les pages pronoms-toniques (`index.html`, `exercice-1.html`, `exercice-2.html`, et `exercice-3.html`) gardent encore une **définition inline identique** de `.pick-both` dans leur `<style>` — doublon inoffensif (mêmes valeurs) mais à nettoyer. Demande : retirer ces copies inline pour que la règle vienne uniquement du socle. Purement cosmétique, non urgent.
 
-## 🔧 Pour Fable — directives dupliquées (racine vs docs/) : réconcilier  [signalé par Opus 2026-10-05]
-Constat (via Sonnet) : `DIRECTIVES_CREATION_SONNET.md` existe en **double** dans le dépôt — une copie **racine** périmée (62 lignes, version d'août, sans les ajouts récents dont LeoPick) et le **maître** `docs/DIRECTIVES_CREATION_SONNET.md` (158 lignes, à jour). Sonnet a lu la copie racine (via OneDrive) et a donc manqué les mises à jour. Risque identique possible pour `DIRECTIVES_ASSISTANT_CONTENU.md`. Demande : faire des copies **racine** (et des copies OneDrive) de **simples renvois** vers `docs/…` (politique décidée le 14/07 « docs/ = maître, copies = renvois »), pour qu'aucune session ne lise une version périmée. En attendant, les assistants doivent lire `docs/…` sur GitHub.
