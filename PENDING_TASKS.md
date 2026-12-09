@@ -28,8 +28,8 @@ _Fichier unique depuis le 14/07/2026 (fusion du backlog OneDrive et du canal du 
 
 ## 4. Décisions à prendre
 
-- **Volume des MP3 (constat Eric 26/07 : trop faibles en classe)** : « Mode classe 📢 » livré (amplification ×2,2 + compresseur, bouton prof, par appareil) ; nouveaux enregistrements normalisés à la source (WavePad) ; **normalisation en lot des ~1010 fichiers existants à coupler à la migration R2** (éviter +140 Mo d'historique Git).
-- **Stratégie audio à l'échelle** : voix clonée payante vs manuel ; hébergement externe (R2) avant la limite ~1 Go de Pages (`audioBase` prêt).
+- **Volume des MP3** : « Mode classe 📢 » livré ; nouveaux enregistrements normalisés à la source (WavePad) ; **normalisation en lot : intégrée au pipeline R2 ci-dessous** (les fichiers du dépôt ne sont pas réécrits — zéro gonflement d'historique).
+- **Migration audio R2 — machinerie livrée le 08/12 (Fable), bascule en attente des actions Eric** : workflow `r2-audio-sync.yml` (normalise crête −2 dB / 128k mono + upload incrémental vers le bucket), résolveur `AUDIO_BASE` dans `js/audio.js` (OFF par défaut, rollback en une constante), CORS Mode classe géré avec repli. **Procédure complète et liste des actions Eric (~15 min) : `docs/MIGRATION_R2.md` §2.** Étape ultérieure séparée : retirer les MP3 du dépôt (limite ~1 Go Pages). Reste ouvert : voix clonée payante vs enregistrement manuel.
 - **Notifications** : digest hebdomadaire quand les élèves seront plus nombreux (EmailJS 200/mois).
 - **Correcteur d'orthographe** : LanguageTool conservé ; à reconsidérer si débit/confidentialité.
 
