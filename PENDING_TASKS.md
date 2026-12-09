@@ -57,6 +57,10 @@ _Fichier unique depuis le 14/07/2026 (fusion du backlog OneDrive et du canal du 
 
 _Demandes de gabarits/architecture. Ajouter une section « 🔧 Pour Fable — <sujet> » ; Fable traite puis archive ici._
 
+## ✅ Traitées (10/12 par Fable)
+
+- **Harmonisation des boutons (site entier) — FAIT.** Voir l’entrée « Standard des boutons : GÉNÉRALISÉ » ci-dessus (section Décisions/⏳). Déploiement par lots avec validation d’Eric à chaque lot, check_site 0 erreur à chaque étape.
+
 ## ✅ Traitées (08/12 par Fable)
 
 - **Directives dupliquées (racine vs docs/) — réconciliées.** Les **3 règles uniques** de la copie racine (sons dans `audio/` jamais `instr/` ; anglais `_en`, français sans suffixe ; bouton Soumettre en emplacement réservé raccordé par Opus) ont été **recopiées dans le maître `docs/` d'abord**, puis la copie racine réduite à un renvoi ; copies OneDrive réduites à des renvois également. ⚠️ **Découverte de plateforme (08/12)** : le proxy Cowork bloque désormais **tout** `git push` **et** les écritures API GitHub depuis les sessions cloud (message explicite « only clone/fetch/downloads ») — toute session cloud est productrice ; publication via `_A_PUBLIER` + navigateur (ou machine d'Eric). La note mémoire « push rétabli 18/09 » est périmée.
@@ -116,7 +120,7 @@ _Demandes de gabarits/architecture. Ajouter une section « 🔧 Pour Fable — <
 
 ## ✅ Traitées (28/08 par Fable — décisions d'Eric)
 
-- **Standard des boutons (B) : VALIDÉ par Eric sur le témoin B1-E-001** (familles .t-play/.t-en/.opt/.btn-primary/.btn-secondary + états focus/hover/actif/désactivé + correction verte/rouge canonique). **Généralisation par lots : EN ATTENTE — Fable la repropose à la prochaine session.**
+- **Standard des boutons : GÉNÉRALISÉ AU SITE ENTIER les 09-10/12/2026 (Fable, arbitrages A/B/C d’Eric : ok/ng canonique · anneau focus navy · micro-libellés 14 px gras, cible 44 px)** — socle complété dans `site.css` (familles `.tab`/`.tree-btn`, pastille EN 14 px + cible invisible 44×40) puis 5 lots validés par niveau (A1, A2, B1/B2, C1) : forks locaux retirés, `site.css` ajouté aux ~14 pages qui ne le chargeaient pas, `correct`/`wrong` renommés `ok`/`ng` (Ratatouille, Théâtre, Dialogue), protections `!important` anti-écrasement corail posées partout (alphabet, Fada C1). Variantes contextuelles assumées : écoute-invitations (pilules sur bandeau sombre), B1-E-006 (actif couleur de série Théâtre), Mona (`.tab-btn`, déjà au standard visuel), Kessel (composants de série propres). `login.html` volontairement autonome.
 - **Motifs interactifs A2 gabaritisés (C, GO Eric)** : `js/damier.js`, `js/oral.js`, `js/quiz.js` (+`audioBonne`, `reessai`), 2 modèles `_TEMPLATES/`, styles site.css, directives Opus §2bis-A. Pages A2 existantes non migrées (autorisé).
 - **Vitrine : bouton 📞 téléphone** (`tel:+1 831 277-8404`) ajouté à côté de Se connecter / e-mail (demande Eric : contact immédiat depuis smartphone après la démo).
 
@@ -130,11 +134,6 @@ _Demandes de gabarits/architecture. Ajouter une section « 🔧 Pour Fable — <
 - **6 audios EN de la vitrine** : Eric enregistre et dépose dans OneDrive `french\audio\` → **Opus déploie en autonomie** (routine §4 : copie vers `french/audio/`, retrait d'`AUDIO_ATTENDUS`, maj de la Recording List — les boutons 🔊 EN de bienvenue.html sont déjà câblés).
 
 _(rien d'autre)_
-
-## 🔧 Pour Fable — harmonisation des boutons (site entier)  [signalé par Opus 2026-08-23]
-Demande d'Eric : définir/appliquer un **style de bouton global** cohérent sur l'ensemble du site.
-État : les pages récentes (série A2 pronoms possessifs A2-L-002 + A2-E-007/008/009) utilisent déjà le standard `.t-play` (rond FR), `.t-en` (pilule EN), `.opt`, `.tree-btn`, `.tab`, plus le `button{min-height:44px;min-width:44px;font-size:18px}` global — donc rien de bloquant. Ce qu'il reste à faire (périmètre Fable/gabarits) : arbitrer un standard visuel unique (tailles, couleurs, états focus/hover/actif, accessibilité) et le propager aux anciennes pages/gabarits. Contrainte à préserver : `.opt.ok`/`.opt.ng` en `!important` (corrige le bug rouge/vert quand `audio.js` pose `.speaking` corail via `window.event`).
-
 
 ## 🔧 Pour Fable — bouton Print (imprimer.js) : à documenter dans la routine  [signalé par Opus 2026-09-05]
 Constat (Eric) : la leçon reconstruite A1-L-001 Être et la leçon A1-L-005 pronoms toniques n'avaient pas le bouton 🖨️ — `imprimer.js` n'était pas inclus, car il n'est **mentionné nulle part dans `docs/DIRECTIVES_ASSISTANT_CONTENU.md`**. Corrigé sur les deux pages (Opus a ajouté `<script type="module" src="/js/imprimer.js"></script>`). Demande : **ajouter à la routine §2 de la directive Opus** « inclure `imprimer.js` sur toute page leçon/exercice » (et idéalement l'intégrer aux modèles `_TEMPLATES/`), pour éviter l'oubli sur les futures pages.
