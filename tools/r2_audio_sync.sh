@@ -27,7 +27,7 @@ while IFS= read -r f; do
   # Mesures : crête + canaux
   vol=$(ffmpeg -hide_banner -i "$f" -af volumedetect -f null - 2>&1 \
         | sed -n 's/.*max_volume: \(-\?[0-9.]*\) dB.*/\1/p' | tail -1)
-  ch=$(ffprobe -v error -select_streams a:0 -show_entries stream=channels -of csv=p=0 "$f")
+  ch=$(ffprobe -v error -select_streams a:0 -show_entries stream=channels -of csv=p=0 "$f" | head -1 | tr -cd '0-9')   # tr : purge la virgule CSV parasite de certains ffprobe
   gain=$(python3 -c "print(round($TARGET_DB - ($vol), 2))")
   need=$(python3 -c "print(1 if abs($gain) > $TOL or $ch != 1 else 0)")
 
