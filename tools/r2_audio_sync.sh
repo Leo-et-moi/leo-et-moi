@@ -18,7 +18,7 @@ rclone copyto "r2:${BUCKET}/_sync/manifest.json" "$MAN" 2>/dev/null || true
 
 TARGET_DB=-2            # crête visée (standard Eric : normaliser à ≈ −2 dB)
 TOL=0.5                 # tolérance en dB (évite de ré-encoder pour rien)
-done_n=0; enc_n=0; copy_n=0; skip_n=0
+done_n=0; enc_n=0; copy_n=0; skip_n=0; fail_n=0
 
 while IFS= read -r f; do
   sha=$(sha256sum "$f" | cut -d' ' -f1)
@@ -26,7 +26,7 @@ while IFS= read -r f; do
   if [ "$old" = "$sha" ]; then skip_n=$((skip_n+1)); continue; fi
 
   # Mesures : crête + canaux
-  vol=$(ffmpeg -hide_banner -i "$f" -af volumedetect -f null - 2>&1 \
+  vol=$(ffmpeg -nostdin -hide_banner -i "$f" -af volumedetect -f null - 2>&1 \
         | sed -n 's/.*max_volume: \(-\?[0-9.]*\) dB.*/\1/p' | tail -1)
   ch=$(ffprobe -v error -select_streams a:0 -show_entries stream=channels -of csv=p=0 "$f" | head -1 | tr -cd '0-9')   # tr : purge la virgule CSV parasite de certains ffprobe
   gain=$(python3 -c "print(round($TARGET_DB - ($vol), 2))")
@@ -34,20 +34,22 @@ while IFS= read -r f; do
 
   out=/tmp/out.mp3
   if [ "$need" = "1" ]; then
-    ffmpeg -hide_banner -loglevel error -y -i "$f" -ac 1 -af "volume=${gain}dB" -b:a 128k "$out"
+    ffmpeg -nostdin -hide_banner -loglevel error -y -i "$f" -ac 1 -af "volume=${gain}dB" -b:a 128k "$out"
     # L'encodeur MP3 (LAME) peut surmoduler de 1 à 2 dB : contrôle + une passe
     # de correction depuis l'ORIGINAL si la crête sort de [-3 ; -1] dB.
-    post=$(ffmpeg -hide_banner -i "$out" -af volumedetect -f null - 2>&1 \
+    post=$(ffmpeg -nostdin -hide_banner -i "$out" -af volumedetect -f null - 2>&1 \
            | sed -n 's/.*max_volume: \(-\?[0-9.]*\) dB.*/\1/p' | tail -1)
     if [ "$(python3 -c "print(1 if abs(($post) - ($TARGET_DB)) > 1 else 0)")" = "1" ]; then
       gain=$(python3 -c "print(round($gain + ($TARGET_DB - ($post)), 2))")
-      ffmpeg -hide_banner -loglevel error -y -i "$f" -ac 1 -af "volume=${gain}dB" -b:a 128k "$out"
+      ffmpeg -nostdin -hide_banner -loglevel error -y -i "$f" -ac 1 -af "volume=${gain}dB" -b:a 128k "$out"
     fi
     enc_n=$((enc_n+1))
   else
     cp "$f" "$out"; copy_n=$((copy_n+1))   # déjà conforme : copie telle quelle (pas de perte générationnelle)
   fi
-  rclone copyto "$out" "r2:${BUCKET}/${f}"
+  if ! rclone copyto "$out" "r2:${BUCKET}/${f}"; then
+    echo "ECHEC upload : $f (sera repris au prochain passage)"; fail_n=$((fail_n+1)); continue
+  fi
   python3 -c "import json;m=json.load(open('$MAN'));m['$f']='$sha';json.dump(m,open('$MAN','w'),indent=0)"
   done_n=$((done_n+1))
   if [ $((done_n % 50)) -eq 0 ]; then
@@ -57,4 +59,5 @@ while IFS= read -r f; do
 done < <(git ls-files '*.mp3')
 
 rclone copyto "$MAN" "r2:${BUCKET}/_sync/manifest.json"
-echo "R2 sync terminé — traités: $done_n (ré-encodés: $enc_n, copiés conformes: $copy_n), inchangés: $skip_n"
+echo "R2 sync terminé — traités: $done_n (ré-encodés: $enc_n, copiés conformes: $copy_n), inchangés: $skip_n, échecs: $fail_n"
+[ "$fail_n" = "0" ] || exit 1
