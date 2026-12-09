@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>A2 : Quiz Les nombres &mdash; Leo-et-moi</title>
+<link rel="stylesheet" href="/css/site.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{--cream:#F5F0E8;--dark:#1B2845;--navyMid:#2C4A7C;--coral:#E8503A;--text:#1A2733;--slate:#4A6580;--divider:#D8DFE8;--white:#FFFFFF;--card:#EDE8DF;--nav-h:64px;--a2:#E07B39;--green:#1E7B45;--ltgreen:#E3F5EC;--red:#C0392B;--ltred:#FBE7E5;}
@@ -25,8 +26,6 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);line
 .q-audio.speaking{background:var(--dark);}
 .opts{display:flex;flex-wrap:wrap;gap:8px;}
 .opt{flex:1 1 calc(50% - 8px);min-width:120px;background:var(--cream);border:2px solid var(--divider);border-radius:10px;padding:12px;font-size:16px;font-weight:bold;color:var(--text);font-family:Arial,sans-serif;cursor:pointer;min-height:48px;}
-.opt.good{background:var(--ltgreen);border-color:var(--green);color:var(--green);}
-.opt.bad{background:var(--ltred);border-color:var(--red);color:var(--red);}
 .opt:disabled{cursor:default;}
 .hint-toggle{margin-top:10px;background:none;border:none;color:var(--navyMid);font-size:14px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif;padding:4px 0;}
 .hint-box{display:none;margin-top:8px;background:var(--cream);border-radius:8px;padding:10px;font-size:14px;color:var(--text);}
