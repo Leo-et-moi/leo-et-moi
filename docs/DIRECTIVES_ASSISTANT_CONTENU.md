@@ -74,10 +74,10 @@ Tout MP3 déposé par Eric doit être **normalisé avant export** (WavePad : Eff
 
 ## 3b-bis. Hébergement R2 — relancer la synchronisation après TOUT dépôt de MP3 (CRITIQUE depuis le 08/12/2026)
 
-Le site lit désormais tous les MP3 sur **`https://audio.leo-et-moi.com`** (Cloudflare R2), plus sur GitHub Pages — bascule : constante `AUDIO_BASE` de `js/audio.js` ; doc complète : `docs/MIGRATION_R2.md`. Les MP3 restent commités au dépôt (source de vérité, ta routine ne change pas), **mais un MP3 nouvellement commité est muet en ligne tant que la synchronisation n'a pas tourné**. Donc, après chaque déploiement qui ajoute ou remplace des MP3 :
+Le site lit désormais tous les MP3 sur **`https://audio.leo-et-moi.com`** (Cloudflare R2), plus sur GitHub Pages — bascule : constante `AUDIO_BASE` de `js/audio.js` ; doc complète : `docs/MIGRATION_R2.md`. Les MP3 restent commités au dépôt (source de vérité, ta routine ne change pas), et le workflow **« R2 audio sync » se déclenche automatiquement sur tout commit qui touche un `*.mp3`** (incrémental, quelques minutes ; relance manuelle possible via Actions ou `tools/r2-run.txt`). Pendant la fenêtre de synchronisation — ou si elle échoue — le lecteur **se replie automatiquement sur le chemin du site** : aucun clip muet. Donc, après chaque déploiement qui ajoute ou remplace des MP3 :
 
-1. Lance le workflow **« R2 audio sync »** (GitHub → Actions → R2 audio sync → Run workflow), ou commit un changement quelconque dans `tools/r2-run.txt`. Incrémental : seuls les fichiers nouveaux/modifiés sont traités (quelques secondes à quelques minutes).
-2. Vérifie ensuite **un** des nouveaux clips : `https://audio.leo-et-moi.com/<chemin du dépôt>` doit répondre.
+1. Vérifie dans **Actions** que le run « R2 audio sync » déclenché par ton commit est **vert**.
+2. Vérifie **un** des nouveaux clips : `https://audio.leo-et-moi.com/<chemin du dépôt>` doit répondre.
 3. La règle `?v=N` du §3b s'applique inchangée aux MP3 **remplacés** (cache 30 j).
 
 ## 3b. Remplacer un audio existant (anti-cache) — CRITIQUE depuis le 28/08
