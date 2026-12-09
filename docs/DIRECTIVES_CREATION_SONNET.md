@@ -38,6 +38,9 @@
 - **Consigne** : présentée dans un encadré **corail** avec son 🔊.
 - **Rédaction** : sous chaque zone de texte, trois boutons — **✓ Vocabulaire / 🔍 Orthographe / 📤 Soumettre à mon professeur**.
 - **Nommage des audios** : `<ID>_<usage><n>.mp3` (ex. `A2-L-001_c1.mp3`, `A2-E-004_q08.mp3`), et la version anglaise `<nom>_en.mp3`. **Format d'enregistrement : 128 kbps MONO, volume NORMALISÉ avant export** (WavePad : Effets → Normaliser à ≈ −2 dB) — décisions Eric des 20 et 26/07/2026, à rappeler dans chaque liste d'enregistrement que tu produis.
+- **Dossier audio** : range les clips dans un sous-dossier **`audio/`** (jamais `instr/`).
+- **Anglais = suffixe `_en` · français = nom de base** (n'ajoute **jamais** `_fr` au français) — le nommage correspond ainsi directement à la convention du site ; Opus n'a plus qu'à préfixer l'ID définitif.
+- **Bouton « 📤 Soumettre »** : laisse-le en **emplacement réservé clairement signalé** (un commentaire « à brancher par Opus » suffit) — c'est Opus qui le raccorde à `LEM.submitWriting`.
 
 ### Barre du haut — modèle unique du site (obligatoire depuis le 20/07/2026)
 
