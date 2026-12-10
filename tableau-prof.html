@@ -72,7 +72,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);line
   <a class="nav-item" href="index.html#progress"><span class="nav-icon">&#11088;</span><span class="nav-label">Progr&egrave;s</span></a>
 </nav>
 <script type="module">
-import { collection, getDocs, doc, setDoc, query, orderBy, limit, startAfter } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { collection, getDocs, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 var LVLCOLOR={a1:'#C0392B',a2:'#E07B39',b1:'#D4920A',b2:'#7CB82F',c1:'#27AE60',c2:'#1A5C38'};
 var LESSON_NAMES={
@@ -135,46 +135,6 @@ function positionParcours(level, lessons){
 var COMP_LABELS={listening:'🎧 Écoute',reading:'📖 Lecture',writing:'✍️ Écriture',speaking:'🗣️ Oral'};
 function fduree(sec){ if(typeof sec!=='number') return ''; var m=Math.floor(sec/60),s=sec%60; return ' · ⏱ '+m+' min '+(s<10?'0':'')+s; }
 
-
-var JRN={last:null,noms:{}};
-function jrnLigne(x){
-  var meta=CAT.byProgress[x.item]||CAT.byTest[x.item]||null;
-  var titre=meta?(((meta.niveau||'').toUpperCase())+' · '+String(meta.titre).replace('📖 ','')):x.item;
-  var quand=''; try{ quand=(x.date&&x.date.toDate)?x.date.toDate().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''; }catch(e){}
-  var ic=x.type==='fin'?'✅':(x.type==='redaction'?'✍️':'▶️');
-  var verbe=x.type==='fin'?'a terminé':(x.type==='redaction'?'a soumis une rédaction':'a ouvert');
-  var sc=(typeof x.score==='number'&&typeof x.total==='number')?(' — '+x.score+'/'+x.total):'';
-  return '<div class="jrn-row" data-uid="'+esc(x.uid)+'" style="display:flex;gap:10px;padding:7px 4px;border-top:1px solid #EEF1F5;font-size:15px;align-items:baseline;flex-wrap:wrap;">'
-    +'<span style="color:#4A6580;white-space:nowrap;">'+esc(quand)+'</span>'
-    +'<span style="font-weight:bold;color:#1B2845;white-space:nowrap;">'+esc(JRN.noms[x.uid]||x.eleve||'')+'</span>'
-    +'<span>'+ic+' '+verbe+' <b>'+esc(titre)+'</b>'+esc(sc)+'</span></div>';
-}
-async function jrnCharge(){
-  var col=collection(window.LEM.db,'activity');
-  var q = JRN.last ? query(col,orderBy('date','desc'),startAfter(JRN.last),limit(150))
-                   : query(col,orderBy('date','desc'),limit(150));
-  var qs=await getDocs(q);
-  var docs=qs.docs;
-  if(docs.length) JRN.last=docs[docs.length-1];
-  var h=''; docs.forEach(function(d){ h+=jrnLigne(d.data()||{}); });
-  return {html:h,n:docs.length};
-}
-/* ── 📒 Journal d'activité (12/09→10/12/2026) : chronologie début/fin/rédaction,
-   filtre par élève, pagination « Voir 150 de plus ». ── */
-async function blocJournal(students){
-  try{
-    JRN.noms={}; students.forEach(function(s){ JRN.noms[s.uid]=s.name||s.email; });
-    var first=await jrnCharge();
-    if(!first.n) return '';
-    var opts='<option value="">Tous les élèves</option>'+students.map(function(s){return '<option value="'+esc(s.uid)+'">'+esc(s.name||s.email)+'</option>';}).join('');
-    return '<div style="background:#fff;border:1px solid #D8DFE8;border-radius:14px;padding:16px;margin:18px 0;">'
-      +'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><h2 style="margin:0;font-size:19px;color:#1B2845;">📒 Journal d&rsquo;activit&eacute;</h2>'
-      +'<select id="jrnFiltre" style="min-height:40px;font-size:15px;border:1.5px solid #D8DFE8;border-radius:8px;padding:4px 8px;font-family:Arial;">'+opts+'</select></div>'
-      +'<div id="jrnRows" style="margin-top:10px;">'+first.html+'</div>'
-      +(first.n===150?'<button id="jrnPlus" class="btn-secondary" style="margin-top:10px;">⤵ Voir 150 de plus</button>':'')
-      +'</div>';
-  }catch(e){ return ''; }
-}
 
 ready(async function(){
   var content=document.getElementById('content');
@@ -416,15 +376,16 @@ function render(content, students){
   students.forEach(function(s){
     var lvl=(s.level||'a1').toLowerCase();
     var done=s.lessons.filter(function(l){return l.completed;}).length; totalDone+=done;
-    html+='<div class="stu">';
+    html+='<details class="stu">';
     var opts=['a1','a2','b1','b2','c1','c2'].map(function(n){
       return '<option value="'+n+'"'+(n===lvl?' selected':'')+'>'+n.toUpperCase()+'</option>';
     }).join('');
-    html+='<div class="stu-head"><span class="stu-name">'+esc(s.name||s.email||'(sans nom)')+'</span>'+
+    html+='<summary class="stu-head" style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;">'+
+          '<span style="color:#4A6580;">▸</span><span class="stu-name">'+esc(s.name||s.email||'(sans nom)')+'</span>'+
           '<span class="lvl-pill" style="background:'+(LVLCOLOR[lvl]||'#888')+'">'+lvl.toUpperCase()+'</span>'+
           '<label style="font-size:12px;color:var(--slate);margin-left:auto;">Niveau : '+
           '<select class="lvl-select" data-uid="'+esc(s.uid)+'" data-prev="'+lvl+'">'+opts+'</select></label>'+
-          '<span class="lvl-saved" id="saved-'+esc(s.uid)+'"></span></div>';
+          '<span class="lvl-saved" id="saved-'+esc(s.uid)+'"></span></summary>';
     var pos=positionParcours(lvl, s.lessons);
     html+='<div class="stu-meta">'+esc(s.email)+(pos?(' &nbsp;·&nbsp; '+pos):'')+'</div>';
     if(!s.lessons.length){
@@ -450,8 +411,8 @@ function render(content, students){
         });
         html+='</div>';
       }
-      // Détail par item REPLIÉ (option B, Eric 10/12/2026) — le journal porte la chronologie ;
-      // les rédactions restent toujours visibles.
+      // Fiche entière repliée depuis le bandeau (décision Eric 10/12/2026 soir) :
+      // le détail complet, revues et rédactions comprises, vit sous le pli.
       s.lessons.sort(function(a,b){ return (b.lastPracticed||0)-(a.lastPracticed||0); });
       var rowsHtml='', wHtml='', enCours=s.lessons.length-done;
       s.lessons.forEach(function(l){
@@ -466,43 +427,25 @@ function render(content, students){
               '<span class="lesson-meta">'+sc+' · '+st+fduree(l.dureeSec)+dt+'</span></div>';
         if(l.writings){ Object.keys(l.writings).forEach(function(k){
           var bloc='<div class="wblock"><div class="wtitle">✍️ '+esc(k)+' <span style="font-weight:normal;color:var(--slate);font-size:12px;">('+esc(nm)+')</span></div><div class="wtext">'+esc(l.writings[k])+'</div></div>';
-          // Les « Revue automatique » des tests sont du détail : repliées avec lui.
-          // Seules les vraies rédactions d'élèves restent toujours visibles.
-          if(k.indexOf('Revue automatique')===0) rowsHtml+=bloc; else wHtml+=bloc;
+          rowsHtml+=bloc;
         }); }
       });
-      html+='<details style="margin:6px 0;"><summary style="cursor:pointer;color:#1B2845;font-weight:bold;font-size:14px;padding:4px 0;">'+
-            done+' terminé(s)'+(enCours>0?(' · '+enCours+' en cours'):'')+' — voir le détail</summary>'+rowsHtml+'</details>'+wHtml;
+      html+='<div style="color:#1B2845;font-weight:bold;font-size:14px;padding:4px 0;">'+
+            done+' terminé(s)'+(enCours>0?(' · '+enCours+' en cours'):'')+'</div>'+rowsHtml+wHtml;
     }
-    html+='</div>';
+    html+='</details>';
   });
   content.innerHTML='<div class="summary">'+students.length+' élève(s) · '+totalDone+' exercice(s) terminé(s) au total</div>'+annonces(students)+html;
   Promise.all([blocGestion(), blocTests(), blocPreassign()]).then(function(blocs){
     content.insertAdjacentHTML('afterbegin', blocs[0]+blocs[1]+blocs[2]);
     cableGestion();
   });
-  blocJournal(students).then(function(h){
-    if(!h) return;
-    content.insertAdjacentHTML('beforeend', h);
-    var sel=document.getElementById('jrnFiltre');
-    function applique(){
-      var v=sel?sel.value:'';
-      document.querySelectorAll('.jrn-row').forEach(function(r){ r.style.display=(!v||r.getAttribute('data-uid')===v)?'flex':'none'; });
-    }
-    if(sel) sel.addEventListener('change', applique);
-    var plus=document.getElementById('jrnPlus');
-    if(plus) plus.addEventListener('click', async function(){
-      plus.disabled=true; plus.textContent='…';
-      try{
-        var lot=await jrnCharge();
-        document.getElementById('jrnRows').insertAdjacentHTML('beforeend', lot.html);
-        applique();
-        if(lot.n<150){ plus.remove(); } else { plus.disabled=false; plus.textContent='⤵ Voir 150 de plus'; }
-      }catch(e){ plus.textContent='Erreur — réessaie'; plus.disabled=false; }
-    });
-  });
   // Changement de niveau (les règles Firestore autorisent déjà le prof à écrire)
+  content.querySelectorAll('.stu-head label, .stu-head select').forEach(function(el){
+    el.addEventListener('click', function(e){ e.stopPropagation(); });
+  });
   content.querySelectorAll('.lvl-select').forEach(function(sel){
+    sel.addEventListener('click', function(e){ e.stopPropagation(); });
     sel.addEventListener('change', async function(){
       var uid=sel.getAttribute('data-uid'), nv=sel.value, prev=sel.getAttribute('data-prev');
       var fb=document.getElementById('saved-'+uid);
