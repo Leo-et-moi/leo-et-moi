@@ -72,7 +72,7 @@ Points de vigilance : ne jamais changer le nom ; vérifier le bon dossier ; form
 - **Zéro saisie clavier** (tout au clic), **sauf** exercices de rédaction.
 
 **Audio**
-- **Uniquement des MP3 enregistrés** (voix d'Eric / TTS payant). **Jamais** de `speechSynthesis` — le script de contrôle le vérifie. (4 anciennes pages Référence/A2 encore tolérées, en attente de décision.)
+- **Uniquement des fichiers MP3** : voix d'Eric par défaut ; **voix de synthèse admise uniquement sur demande explicite d'Eric** (règle du 10/12/2026 — jamais à l'initiative d'un assistant). **Jamais** de `speechSynthesis` dans les pages — le script de contrôle le vérifie. (4 anciennes pages Référence/A2 encore tolérées, en attente de décision.)
 - Chaque bouton 🔊 : re-clic = pause ; re-clic = reprise ; un autre bouton arrête le précédent ; jamais deux sons à la fois (`js/audio.js`).
 - Nouveaux audios : nommés `<ID>_<usage><n>.mp3` (ex. `A1-E-003_q01.mp3`). Les anciens gardent leur nom pour toujours.
 - **Format (décision Eric, 20/07/2026) : 128 kbps MONO** pour tous les nouveaux MP3 (la voix est mono ; ÷2 sur le poids, aucune perte perceptible — 1re application : B1-E-003, 33→14 Mo). Les fichiers existants ne sont pas retouchés (aucun gain dans l'historique Git). Archive des originaux : OneDrive `_TRANSFERTS_SONNET/instr`.
