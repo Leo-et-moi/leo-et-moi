@@ -16,6 +16,7 @@ _Fichier unique depuis le 14/07/2026 (fusion du backlog OneDrive et du canal du 
 - Accueil + Référence : `continue_instruction.mp3`, `ref_outils.mp3` (voir `_SOURCES\NOUVEAUX_AUDIOS_ACCUEIL.md`).
 - Résumé leçon A1 nombres : `a1_resume.mp3` + `a1_res_01→09` (textes à réécrire par Eric).
 - Leçon A2 impératif : le restant des `A2-L-001_*` (voir rapport `check_site.py`).
+- **Alphabet A1 (leçon A1-L-000 + exercices A1-E-010/011) — 33 audios, boutons déjà posés (demande d'Eric du 10/12/2026)** : 14 en français (voix d'Eric) et 19 en anglais (voix de synthèse fournies par Eric uniquement). Liste et textes : Google Doc « Alphabet A1 — proposition de modifications » + `MANIFESTE.md` du sas `2026-12-10-alphabet`. Noms déclarés dans `AUDIO_ATTENDUS` ; à retirer à l'installation (routine §4).
 - **🔊 Audio bilingue EN — décision d'Eric (13/07), EN PAUSE jusqu'à son retour** : à son retour, (1) lancer d'un coup A1+A2+B1 (boutons EN + enregistrements `_en.mp3`) ; (2) reconsidérer pour B2/C1/C2. Socle technique prêt (`.t-en`, `audioEn`).
 
 ## 3. Fonctionnalités à construire
@@ -134,12 +135,15 @@ _Demandes de gabarits/architecture. Ajouter une section « 🔧 Pour Fable — <
 
 - ~~📓 Générateur de « Cahier d'exercices de la semaine »~~ — **ANNULÉ définitivement par Eric (28/08/2026)** : proposé aux étudiants, jugé redondant avec le site par tous. Un cahier d'exercices **sous un modèle différent** pourra être réfléchi plus tard ; la spec du 27/07 est caduque.
 
-- **Généralisation du standard des boutons (B)** — standard validé le 28/08 ; déploiement par lots avec vérification à chaque lot : **Fable le repropose à la prochaine session.**
-- **Migration audio R2** — **Fable la repropose à la prochaine session.**
+- ~~**Généralisation du standard des boutons (B)**~~ — **FAIT les 09-10/12/2026** : voir l'entrée « Standard des boutons : GÉNÉRALISÉ AU SITE ENTIER » ci-dessus.
+- ~~**Migration audio R2**~~ — **FAIT, en service depuis le 08/12/2026** : voir l'entrée « Migration audio R2 — EN SERVICE » (section 4) et `docs/MIGRATION_R2.md`.
 - **Semaine 1 du parcours** — Eric y réfléchit (l'intégration des nouvelles leçons Alphabet/Adjectifs possessifs est en question) : **Fable la repropose à la prochaine session** ; le rappel automatique des 3 jours est mis en pause en attendant.
 - **6 audios EN de la vitrine** : Eric enregistre et dépose dans OneDrive `french\audio\` → **Opus déploie en autonomie** (routine §4 : copie vers `french/audio/`, retrait d'`AUDIO_ATTENDUS`, maj de la Recording List — les boutons 🔊 EN de bienvenue.html sont déjà câblés).
 
 _(rien d'autre)_
+
+## 🔧 Pour Fable — titres d'exercices du catalogue à harmoniser  [signalé par Opus 2026-12-10, décision d'Eric : « on harmonisera plus tard »]
+Six exercices portent le niveau dans leur titre de catalogue : A1-E-010, A1-E-011 (« Exercices A1 — L'alphabet : … »), A1-E-012, A1-E-013, A1-E-019, A1-E-020. Le modèle majoritaire est « Exercices — Thème : sous-titre », sans le niveau (porté par la pastille `lvl-tag`). Rien n'a été modifié ; à traiter avec Eric.
 
 ## 🔧 Pour Fable — centraliser la charte typographique de prononciation  [signalé par Opus 2026-09-10]
 Décision d'Eric (2026-09-09) : la **charte typographique de prononciation** (code couleur cohérent sur toutes les leçons) doit vivre au socle, pas dans le `<style>` de chaque page.

@@ -68,6 +68,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 .opt.sel-ok{background:var(--green) !important;color:#fff !important;border-color:var(--green) !important}
 .opt.sel-wrong{background:var(--coral) !important;color:#fff !important;border-color:var(--coral) !important}
 .opt.show-ok{background:var(--ltGreen) !important;border-color:var(--green) !important;color:var(--green) !important}
+.pt-nav{margin:26px 0 8px;border-top:2px solid #e2e2e2;padding-top:14px;}.pt-nav-h{font-weight:bold;color:#1B2845;margin-bottom:8px;font-size:14px;}.pt-nav-row{display:flex;gap:8px;flex-wrap:wrap;}.pt-nav-a{flex:1;min-width:130px;text-align:center;text-decoration:none;font-weight:bold;font-size:14px;padding:11px 10px;border-radius:12px;background:#EEF2F8;color:#1B2845;border:2px solid #d6deea;}.pt-nav-a.cur{background:#C0392B;color:#fff;border-color:#C0392B;}
 .exp{background:var(--ltGold);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;
   padding:10px 14px;font-size:14px;color:var(--text);line-height:1.5}
 
@@ -92,6 +93,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
     <div class="c-en">Choose the correct answer. How is this letter pronounced in French?</div>
     <div class="audio-row">
       <button class="abtn fr" onclick="A('audio/alpha_e1_consigne.mp3')">&#128266; FR</button>
+      <button class="abtn en" onclick="A('audio/alpha_e1_consigne_en.mp3')">&#128266; EN</button>
     </div>
   </div>
 
@@ -103,38 +105,40 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 <div class="qcm-q">Quelle lettre se prononce « bay » ?</div>
 <div class="qcm-q en">Which letter is pronounced "bay"?</div>
 <div class="qcm-opts">
-<button class="opt" data-val="B" onclick="ans(0,this;A('audio/lettre_B.mp3'))">B</button>
-<button class="opt" data-val="V" onclick="ans(0,this;A('audio/lettre_V.mp3'))">V</button>
-<button class="opt" data-val="P" onclick="ans(0,this;A('audio/lettre_P.mp3'))">P</button>
-<button class="opt" data-val="F" onclick="ans(0,this;A('audio/lettre_F.mp3'))">F</button>
+<button class="opt" data-val="B" onclick="ans(0,this);A('audio/lettre_B.mp3')">B</button>
+<button class="opt" data-val="V" onclick="ans(0,this);A('audio/lettre_V.mp3')">V</button>
+<button class="opt" data-val="P" onclick="ans(0,this);A('audio/lettre_P.mp3')">P</button>
+<button class="opt" data-val="F" onclick="ans(0,this);A('audio/lettre_F.mp3')">F</button>
 </div>
 <div class="exp" id="exp1" style="display:none">&#128161; B = [bay], V = [vay], P = [pay], F = [eff].</div>
 </div>
 <div class="qcm-item" id="q2">
 <div class="qcm-head">
 <span class="qnum">Q2</span>
+<button class="qhint-btn" onclick="A('audio/lettre_G.mp3')">&#128266;</button>
 </div>
 <div class="qcm-q">Quelle lettre se prononce « jay » ?</div>
 <div class="qcm-q en">Which letter is pronounced "jay"?</div>
 <div class="qcm-opts">
-<button class="opt" data-val="J" onclick="ans(1,this;A('audio/lettre_J.mp3'))">J</button>
-<button class="opt" data-val="G" onclick="ans(1,this;A('audio/lettre_G.mp3'))">G</button>
-<button class="opt" data-val="Y" onclick="ans(1,this;A('audio/lettre_Y.mp3'))">Y</button>
-<button class="opt" data-val="Z" onclick="ans(1,this;A('audio/lettre_Z.mp3'))">Z</button>
+<button class="opt" data-val="J" onclick="ans(1,this);A('audio/lettre_J.mp3')">J</button>
+<button class="opt" data-val="G" onclick="ans(1,this);A('audio/lettre_G.mp3')">G</button>
+<button class="opt" data-val="Y" onclick="ans(1,this);A('audio/lettre_Y.mp3')">Y</button>
+<button class="opt" data-val="Z" onclick="ans(1,this);A('audio/lettre_Z.mp3')">Z</button>
 </div>
 <div class="exp" id="exp2" style="display:none">&#128161; G = [jay] en français ! J = [jee], Y = [ee grec], Z = [zed].</div>
 </div>
 <div class="qcm-item" id="q3">
 <div class="qcm-head">
 <span class="qnum">Q3</span>
+<button class="qhint-btn" onclick="A('audio/lettre_R.mp3')">&#128266;</button>
 </div>
 <div class="qcm-q">Quelle lettre se prononce « air » ?</div>
 <div class="qcm-q en">Which letter is pronounced "air"?</div>
 <div class="qcm-opts">
-<button class="opt" data-val="A" onclick="ans(2,this;A('audio/lettre_A.mp3'))">A</button>
-<button class="opt" data-val="R" onclick="ans(2,this;A('audio/lettre_R.mp3'))">R</button>
-<button class="opt" data-val="E" onclick="ans(2,this;A('audio/lettre_E.mp3'))">E</button>
-<button class="opt" data-val="L" onclick="ans(2,this;A('audio/lettre_L.mp3'))">L</button>
+<button class="opt" data-val="A" onclick="ans(2,this);A('audio/lettre_A.mp3')">A</button>
+<button class="opt" data-val="R" onclick="ans(2,this);A('audio/lettre_R.mp3')">R</button>
+<button class="opt" data-val="E" onclick="ans(2,this);A('audio/lettre_E.mp3')">E</button>
+<button class="opt" data-val="L" onclick="ans(2,this);A('audio/lettre_L.mp3')">L</button>
 </div>
 <div class="exp" id="exp3" style="display:none">&#128161; R = [air], A = [ahh], E = [euh], L = [ell].</div>
 </div>
@@ -156,14 +160,15 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 <div class="qcm-item" id="q5">
 <div class="qcm-head">
 <span class="qnum">Q5</span>
+<button class="qhint-btn" onclick="A('audio/lettre_H.mp3')">&#128266;</button>
 </div>
 <div class="qcm-q">Quelle lettre se prononce « ash » ?</div>
 <div class="qcm-q en">Which letter is pronounced "ash"?</div>
 <div class="qcm-opts">
-<button class="opt" data-val="S" onclick="ans(4,this;A('audio/lettre_S.mp3'))">S</button>
-<button class="opt" data-val="A" onclick="ans(4,this;A('audio/lettre_A.mp3'))">A</button>
-<button class="opt" data-val="H" onclick="ans(4,this;A('audio/lettre_H.mp3'))">H</button>
-<button class="opt" data-val="F" onclick="ans(4,this;A('audio/lettre_F.mp3'))">F</button>
+<button class="opt" data-val="S" onclick="ans(4,this);A('audio/lettre_S.mp3')">S</button>
+<button class="opt" data-val="A" onclick="ans(4,this);A('audio/lettre_A.mp3')">A</button>
+<button class="opt" data-val="H" onclick="ans(4,this);A('audio/lettre_H.mp3')">H</button>
+<button class="opt" data-val="F" onclick="ans(4,this);A('audio/lettre_F.mp3')">F</button>
 </div>
 <div class="exp" id="exp5" style="display:none">&#128161; H = [ash] — mais attention : dans les mots, le H ne se prononce jamais !</div>
 </div>
@@ -176,7 +181,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 <div class="qcm-q en">How is "qu" pronounced in "quatre"?</div>
 <div class="qcm-opts">
 <button class="opt" data-val="[kw] comme en anglais" onclick="ans(5,this)">[kw] comme en anglais</button>
-<button class="opt" data-val="[k] seulement" onclick="ans(5,this)">[k] seulement</button>
+<button class="opt" data-val="[k]" onclick="ans(5,this)">[k]</button>
 <button class="opt" data-val="[kuh]" onclick="ans(5,this)">[kuh]</button>
 <button class="opt" data-val="[qu]" onclick="ans(5,this)">[qu]</button>
 </div>
@@ -213,6 +218,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 <div class="exp" id="exp8" style="display:none">&#128161; «Ui» = [wi]. Nuit = [nwee], lui = [lwee], huile = [weel].</div>
 </div>
 
+<nav class="pt-nav"><div class="pt-nav-h">Le parcours « L'alphabet » / The pathway:</div><div class="pt-nav-row"><a class="pt-nav-a" href="index.html">📖 Leçon</a><a class="pt-nav-a cur" href="exercice-1.html">✏️ Exercice 1</a><a class="pt-nav-a" href="exercice-2.html">✏️ Exercice 2</a></div></nav>
 </div>
 <script>
 
@@ -234,7 +240,7 @@ CORRECT[1] = 'G';
 CORRECT[2] = 'R';
 CORRECT[3] = 'dooble vay';
 CORRECT[4] = 'H';
-CORRECT[5] = '[k] seulement';
+CORRECT[5] = '[k]';
 CORRECT[6] = '[t]';
 CORRECT[7] = '[nwee]';
 
