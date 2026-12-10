@@ -59,6 +59,8 @@ _Demandes de gabarits/architecture. Ajouter une section « 🔧 Pour Fable — <
 
 ## ✅ Traitées (10/12 par Fable)
 
+- **Boutons de fin & notifications (demande Eric 12/09, livré 10/12).** E-mails de fin branchés sur le catalogue (titre complet, Leçon/Exercice/Test correct, durée, lien direct, score seulement si noté — fini les « Exercice : A1-L-005 / Score : — ») ; **journal d'activité** Firestore (collection `activity` : début/fin/rédaction) + section 📒 au tableau prof (150 derniers événements, filtre par élève) ; boutons de fin des 6 leçons unifiés (« ✅ J'ai fini la leçon · I finished the lesson »). Mécanismes inchangés (quiz auto, carte Terminé, 📤 rédactions). Décision d'Eric : pas d'e-mail de début, le journal suffit. Côté Eric FAIT le 10/12 : règles publiées dans la console Firebase + les 2 gabarits EmailJS nettoyés (sujets 📘/✍️).
+
 - **Harmonisation des boutons (site entier) — FAIT.** Voir l’entrée « Standard des boutons : GÉNÉRALISÉ » ci-dessus (section Décisions/⏳). Déploiement par lots avec validation d’Eric à chaque lot, check_site 0 erreur à chaque étape.
 
 ## ✅ Traitées (08/12 par Fable)
