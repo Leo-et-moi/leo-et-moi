@@ -59,6 +59,8 @@ _Demandes de gabarits/architecture. Ajouter une section « 🔧 Pour Fable — <
 
 ## ✅ Traitées (10/12 par Fable)
 
+- **Lot d'entretien (10/12)** : `oral.js` n'affiche plus « Voir les réponses » quand le bloc n'a pas de trous ; copies inline `.pick-both` retirées des 4 pages pronoms toniques (socle seul) ; bouton 🖨️ documenté dans la routine Opus (§2 point 3bis : garder les scripts du socle). Fond de cale inchangé (PWA, stats/question, diplômes, export Firestore, digest) — décision « plus tard » reconfirmée par Eric le 10/12.
+
 - **Boutons de fin & notifications (demande Eric 12/09, livré 10/12).** E-mails de fin branchés sur le catalogue (titre complet, Leçon/Exercice/Test correct, durée, lien direct, score seulement si noté — fini les « Exercice : A1-L-005 / Score : — ») ; **journal d'activité** Firestore (collection `activity` : début/fin/rédaction) + section 📒 au tableau prof (150 derniers événements, filtre par élève) ; boutons de fin des 6 leçons unifiés (« ✅ J'ai fini la leçon · I finished the lesson »). Mécanismes inchangés (quiz auto, carte Terminé, 📤 rédactions). Décision d'Eric : pas d'e-mail de début, le journal suffit. Côté Eric FAIT le 10/12 : règles publiées dans la console Firebase + les 2 gabarits EmailJS nettoyés (sujets 📘/✍️).
 
 - **Harmonisation des boutons (site entier) — FAIT.** Voir l’entrée « Standard des boutons : GÉNÉRALISÉ » ci-dessus (section Décisions/⏳). Déploiement par lots avec validation d’Eric à chaque lot, check_site 0 erreur à chaque étape.
@@ -137,10 +139,6 @@ _Demandes de gabarits/architecture. Ajouter une section « 🔧 Pour Fable — <
 
 _(rien d'autre)_
 
-## 🔧 Pour Fable — bouton Print (imprimer.js) : à documenter dans la routine  [signalé par Opus 2026-09-05]
-Constat (Eric) : la leçon reconstruite A1-L-001 Être et la leçon A1-L-005 pronoms toniques n'avaient pas le bouton 🖨️ — `imprimer.js` n'était pas inclus, car il n'est **mentionné nulle part dans `docs/DIRECTIVES_ASSISTANT_CONTENU.md`**. Corrigé sur les deux pages (Opus a ajouté `<script type="module" src="/js/imprimer.js"></script>`). Demande : **ajouter à la routine §2 de la directive Opus** « inclure `imprimer.js` sur toute page leçon/exercice » (et idéalement l'intégrer aux modèles `_TEMPLATES/`), pour éviter l'oubli sur les futures pages.
-
-
 ## 🔧 Pour Fable — centraliser la charte typographique de prononciation  [signalé par Opus 2026-09-10]
 Décision d'Eric (2026-09-09) : la **charte typographique de prononciation** (code couleur cohérent sur toutes les leçons) doit vivre au socle, pas dans le `<style>` de chaque page.
 Charte (classes actuelles, appliquées dans A1-L-001 Être et A1-L-002 Avoir) :
@@ -156,11 +154,6 @@ Note pédagogique (à arbitrer côté charte) : `.li` (liaison) et `.cf` (CaReFu
 - **Charte typographique Être/Avoir + corrections Avoir** — lot `2026-09-10-charte-typo` publié le 2026-09-10 (SHA-256 conformes au manifeste, `check_site` 0 erreur).
 - **Directives Opus : test de plume + protocole `_A_PUBLIER`** — lot `2026-09-10-protocole-publication` (amendement §0 test de plume + §5 panne d'atelier) publié le 2026-09-10.
 
-
-## 🔧 Pour Fable — oral.js : bouton « Voir les réponses » inutile sans trous  [signalé par Opus 2026-09-12]
-Constat (Eric) : dans les exercices oraux **sans trous** `{...}` (ex. Avoir A1-E-019 / A1-E-020, où `LeoOral.render` reçoit des phrases complètes), le gabarit `js/oral.js` affiche quand même, après enregistrement, le bouton « 👁 Voir les réponses / Show answers » (ligne ~42). Il ne révèle rien → inutile et déroutant.
-Contournement page-level appliqué par Opus (sans toucher au gabarit, conformément à §1) : CSS `.readbox .btn-secondary{display:none}` dans `exercice-formes.html` et `exercice-possession.html`.
-Demande (domaine gabarits) : dans `js/oral.js`, **n'afficher ce bouton que si le bloc contient au moins un trou** `{...}` (sinon le masquer). Ainsi les exercices à trous (A2-E-009…) le gardent, les autres non — et le contournement CSS pourra être retiré.
 
 ## 🔧 Pour Fable — charte prononciation : `.ac` réservé au é (PAS le â)  [signalé par Opus 2026-09-12]
 Précision d'Eric (2026-09-12) : le code couleur bleu accent `.ac` s'applique **au é uniquement**, JAMAIS au **â** (la prononciation ne change pas en français, a = â). La note « charte typographique » ci-dessus liste encore « accent (é, â) » → **à corriger** quand la charte sera portée dans `css/site.css` : `.ac` = é seulement. Opus a retiré `.ac` de tous les â de la leçon Avoir et de l'exercice 1 le 2026-09-12.
@@ -180,7 +173,4 @@ Contrat d'API à conserver :
 - Comportements : **multi-correct** (`nok` options `ok` ; au bon choix, toutes les `.opt.ok` se surlignent, bannière `.pick-both` si `nok>1`) ; **score 1ʳᵉ tentative** (`if(!card._w)score++`) ; **audio** via `window.playClip(audio, bouton)` ; mélange aléatoire des options ; carte verrouillée une fois résolue.
 - Classes CSS : `.dcard`, `.dc-q`, `.dc-tag`, `.blank`/`.blank.filled`, `.dc-opts`, `.opt`, `.opt.ok`, `.opt.ng`, `.pick-both`.
 Livrables : (1) `js/leopick.js` (API inchangée, à côté de damier/quiz/oral) ; (2) classes dans `css/site.css` ; (3) `_TEMPLATES/exercice-leopick.html` + ligne au `_TEMPLATES/LISEZ-MOI.md` ; (4) doc routine §2 de `DIRECTIVES_ASSISTANT_CONTENU.md` ; (5) à ton appréciation, exposer via `opts` les deux profils (**Damier maîtrise** : recommencer jusqu'à 100 %, score en fin, complétion à 100 % ; **Quiz « corrige la faute »** : single-correct, score final, pas de bandeau haut) ; (6) migration des 7 pages inline **après validation d'Eric** (HTML non caché → pas de `?v` ; `check_site.py` = 0 erreur avant push).
-
-## 🔧 Pour Fable — retirer les copies inline de .pick-both (doublon du socle)  [signalé par Opus 2026-10-05]
-Depuis la centralisation de LeoPick, `.pick-both` est au socle `css/site.css`. Les pages pronoms-toniques (`index.html`, `exercice-1.html`, `exercice-2.html`, et `exercice-3.html`) gardent encore une **définition inline identique** de `.pick-both` dans leur `<style>` — doublon inoffensif (mêmes valeurs) mais à nettoyer. Demande : retirer ces copies inline pour que la règle vienne uniquement du socle. Purement cosmétique, non urgent.
 
