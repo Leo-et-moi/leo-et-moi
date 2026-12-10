@@ -61,7 +61,7 @@ Les trois motifs de la série A2 possessifs sont désormais des **gabarits parta
 
 ## 3. Règles dures (jamais d'exception)
 
-- **Jamais de voix synthétique** (`speechSynthesis`) — le site en est 100 % exempt depuis le 10/07/2026, le script de contrôle le vérifie. Un bouton sans MP3 reste muet et se signale à Eric.
+- **Voix synthétique : uniquement sur demande explicite d'Eric (règle amendée le 10/12/2026).** Un enregistrement peut désormais être produit par voix de synthèse **si et seulement si Eric le demande pour ce lot précis** — **jamais à l'initiative d'un assistant**. Le résultat est un MP3 déposé comme un enregistrement normal (128 kbps mono, normalisé ≈ −2 dB, mêmes conventions de nommage). L'API `speechSynthesis` **dans les pages** reste interdite (le contrôle qualité la rejette) : la synthèse se fait hors site, en amont. Par défaut, sans demande d'Eric : MP3 enregistrés par Eric, et un bouton sans fichier reste muet et se signale.
 - **Jamais renommer un MP3 en ligne.** Remplacer (même nom) = OK et sans code.
 - **Écrire les fichiers entiers**, pas d'édition partielle (risque de troncature).
 - **GitHub = source de vérité** ; OneDrive = espace de travail d'Eric (`_SOURCES`), jamais une source de code.
