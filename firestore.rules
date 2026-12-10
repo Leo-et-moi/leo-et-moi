@@ -48,6 +48,14 @@ service cloud.firestore {
       allow write: if isOwner(uid);
     }
 
+    // ── ACTIVITY (journal d'activité du tableau prof, 10/12/2026) ──
+    // Un élève ajoute ses propres événements (début/fin/rédaction) ;
+    // seul le professeur lit ; personne ne modifie ni n'efface.
+    match /activity/{entry} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if isTeacher();
+    }
+
     // ── LESSONS (shared metadata) ────────────────────────────
     match /lessons/{lessonId} {
       // '_demo' est lisible SANS connexion : la vitrine publique et le mode
