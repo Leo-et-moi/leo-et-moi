@@ -28,6 +28,7 @@
       b.textContent = '⏺ Enregistrer / Record';
       var out = document.createElement('div');
       out.id = 'oral-out' + id;
+      var aTrous = (bl.lignes || []).some(function (l) { return /\{[^}]+\}/.test(l); });
       var st = {};
       b.onclick = function () {
         if (st.mr && st.mr.state === 'recording') { st.mr.stop(); return; }
@@ -39,8 +40,9 @@
             var u = URL.createObjectURL(new Blob(ch, { type: 'audio/webm' }));
             out.innerHTML = '<audio controls src="' + u + '"></audio>' +
               '<a class="dl" download="' + (opts.nomFichier || 'oral') + '_' + id + '.webm" href="' + u + '">⬇ Télécharger / Download</a>' +
-              '<div style="margin-top:8px"><button class="btn-secondary" style="border:none;">👁 Voir les réponses / Show answers</button></div>';
-            out.querySelector('.btn-secondary').onclick = function () {
+              (aTrous ? '<div style="margin-top:8px"><button class="btn-secondary" style="border:none;">👁 Voir les réponses / Show answers</button></div>' : '');
+            var vr = out.querySelector('.btn-secondary');
+            if (vr) vr.onclick = function () {
               document.querySelectorAll('#oral-p' + id + ' .hole').forEach(function (h) {
                 h.textContent = h.dataset.ans;
                 h.classList.add('shown');
