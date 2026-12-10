@@ -1,7 +1,7 @@
 // auth-guard.js — Phase 2: require login, inject sign-out, expose Firebase + progress helpers.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC9ZF5NapFmCImXttk8S22OjWoGCx2Ztqk",
@@ -41,6 +41,27 @@ const LESSON_NAMES = {
   'b1_interrogatifs':'B1 · Les interrogatifs',
   'b2_interrogatifs':'B2 · Les interrogatifs'
 };
+/* ── Catalogue pour les notifications (10/12/2026) : titre, niveau, type, lien.
+   Remplace la table manuelle ci-dessus, qui ne reste qu'en secours pour les
+   anciennes clés hors catalogue. ── */
+let _catReady = null;
+function loadCatalogMeta() {
+  if (_catReady) return _catReady;
+  _catReady = fetch(ROOT + 'catalog.json').then(r => r.json()).then((c) => {
+    const m = {};
+    const put = (it, type) => {
+      const meta = { titre: it.titre, niveau: (it.niveau || '').toUpperCase(), type: type, chemin: it.chemin || '', id: it.id };
+      if (it.progressId && !m[it.progressId]) m[it.progressId] = meta;
+      if (!m[it.id]) m[it.id] = meta;
+    };
+    (c.lecons || []).forEach(it => put(it, 'leçon'));
+    (c.exercices || []).forEach(it => put(it, 'exercice'));
+    (c.tests || []).forEach(it => put(it, 'test'));
+    return m;
+  }).catch(() => ({}));
+  return _catReady;
+}
+
 let _emailjsReady = null;
 function loadEmailJS() {
   if (_emailjsReady) return _emailjsReady;
@@ -70,7 +91,9 @@ const LEM = {
     try { const s = await getDoc(this._lessonRef(id)); prev = s.exists() ? s.data() : {}; } catch (e) {}
     await setDoc(this._lessonRef(id), partial, { merge: true });
     if (partial && partial.completed === true && !prev.completed) {
-      this._notifyComplete(id, Object.assign({}, prev, partial));
+      const d = Object.assign({}, prev, partial);
+      this._notifyComplete(id, d);
+      this._logActivity('fin', id, (typeof d.score === 'number' && typeof d.total === 'number') ? { score: d.score, total: d.total } : {});
     }
   },
   async _notifyComplete(id, data){
@@ -80,14 +103,42 @@ const LEM = {
       const ejs = await loadEmailJS();
       if (!ejs) return;
       const name = u.displayName || (this.user && this.user.email) || 'Un élève';
-      const exercise = (window.LEM_TITLES && window.LEM_TITLES[id]) || LESSON_NAMES[id] || id;
-      const score = (typeof data.score === 'number' && typeof data.total === 'number') ? (data.score + '/' + data.total) : '—';
+      const cat = await loadCatalogMeta();
+      const m = cat[id];
+      const titre = m ? (m.niveau + ' · ' + m.titre) : ((window.LEM_TITLES && window.LEM_TITLES[id]) || LESSON_NAMES[id] || id);
+      const type = m ? m.type : 'exercice';
+      const typeMaj = type === 'leçon' ? 'Leçon' : (type === 'test' ? 'Test' : 'Exercice');
+      const mins = (typeof data.dureeSec === 'number' && data.dureeSec > 0) ? (Math.max(1, Math.round(data.dureeSec / 60)) + ' min') : '';
+      const noté = (typeof data.score === 'number' && typeof data.total === 'number');
+      const score = noté ? (data.score + '/' + data.total + (mins ? ' · ' + mins : '')) : (mins || '');
+      const lien = (m && m.chemin) ? ('https://leo-et-moi.com/' + m.chemin) : '';
       const date = new Date().toLocaleString('fr-FR');
-      await ejs.send(EMAILJS.serviceId, EMAILJS.templateId, { student: name, exercise: exercise, score: score, date: date });
+      await ejs.send(EMAILJS.serviceId, EMAILJS.templateId, {
+        student: name,
+        exercise: typeMaj + ' « ' + titre + ' » (' + (m ? m.id : id) + ')',
+        score: score || '(non noté)',
+        date: date,
+        type: typeMaj, titre: titre, duree: mins, lien: lien
+      });
     } catch (e) { /* notification must never block the student */ }
+  },
+  /* ── Journal d'activité (demande Eric 12/09, livré 10/12/2026) : une ligne
+     Firestore par événement — début, fin, rédaction — lisible au tableau prof.
+     Ne doit jamais bloquer l'élève. ── */
+  async _logActivity(type, itemId, extra){
+    try {
+      const u = await this.getUser();
+      if (!u || u.role === 'teacher' || u.role === 'demo') return;
+      await addDoc(collection(db, 'activity'), Object.assign({
+        uid: auth.currentUser.uid,
+        eleve: u.displayName || (this.user && this.user.email) || '',
+        item: itemId, type: type, date: serverTimestamp()
+      }, extra || {}));
+    } catch (e) {}
   },
   async submitWriting(lessonId, lessonName, writings){
     try { await setDoc(this._lessonRef(lessonId), { writings: writings, writingsAt: Date.now() }, { merge: true }); } catch (e) { return false; }
+    this._logActivity('redaction', lessonId);
     try {
       if (EMAILJS.templateWriting) {
         const u = await this.getUser();
@@ -190,6 +241,8 @@ onAuthStateChanged(auth, (user) => {
   _readyUser = user;
   injectSignOut(user);
   verrouMaintenance();
+  { const itemId = document.body && document.body.dataset ? document.body.dataset.itemId : null;
+    if (itemId) LEM._logActivity('debut', itemId); }
   _readyCbs.forEach(cb => { try { cb(user); } catch (e) {} });
   document.dispatchEvent(new CustomEvent('lem-auth-ready', { detail: { user } }));
 });
