@@ -1,7 +1,7 @@
 // auth-guard.js — Phase 2: require login, inject sign-out, expose Firebase + progress helpers.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC9ZF5NapFmCImXttk8S22OjWoGCx2Ztqk",
@@ -91,9 +91,7 @@ const LEM = {
     try { const s = await getDoc(this._lessonRef(id)); prev = s.exists() ? s.data() : {}; } catch (e) {}
     await setDoc(this._lessonRef(id), partial, { merge: true });
     if (partial && partial.completed === true && !prev.completed) {
-      const d = Object.assign({}, prev, partial);
-      this._notifyComplete(id, d);
-      this._logActivity('fin', id, (typeof d.score === 'number' && typeof d.total === 'number') ? { score: d.score, total: d.total } : {});
+      this._notifyComplete(id, Object.assign({}, prev, partial));
     }
   },
   async _notifyComplete(id, data){
@@ -122,23 +120,8 @@ const LEM = {
       });
     } catch (e) { /* notification must never block the student */ }
   },
-  /* ── Journal d'activité (demande Eric 12/09, livré 10/12/2026) : une ligne
-     Firestore par événement — début, fin, rédaction — lisible au tableau prof.
-     Ne doit jamais bloquer l'élève. ── */
-  async _logActivity(type, itemId, extra){
-    try {
-      const u = await this.getUser();
-      if (!u || u.role === 'teacher' || u.role === 'demo') return;
-      await addDoc(collection(db, 'activity'), Object.assign({
-        uid: auth.currentUser.uid,
-        eleve: u.displayName || (this.user && this.user.email) || '',
-        item: itemId, type: type, date: serverTimestamp()
-      }, extra || {}));
-    } catch (e) {}
-  },
   async submitWriting(lessonId, lessonName, writings){
     try { await setDoc(this._lessonRef(lessonId), { writings: writings, writingsAt: Date.now() }, { merge: true }); } catch (e) { return false; }
-    this._logActivity('redaction', lessonId);
     try {
       if (EMAILJS.templateWriting) {
         const u = await this.getUser();
@@ -241,8 +224,6 @@ onAuthStateChanged(auth, (user) => {
   _readyUser = user;
   injectSignOut(user);
   verrouMaintenance();
-  { const itemId = document.body && document.body.dataset ? document.body.dataset.itemId : null;
-    if (itemId) LEM._logActivity('debut', itemId); }
   _readyCbs.forEach(cb => { try { cb(user); } catch (e) {} });
   document.dispatchEvent(new CustomEvent('lem-auth-ready', { detail: { user } }));
 });
