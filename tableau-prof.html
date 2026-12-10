@@ -465,7 +465,10 @@ function render(content, students){
         rowsHtml+='<div class="lesson-row"><span class="lesson-name">'+esc(nm)+'</span>'+
               '<span class="lesson-meta">'+sc+' · '+st+fduree(l.dureeSec)+dt+'</span></div>';
         if(l.writings){ Object.keys(l.writings).forEach(function(k){
-          wHtml+='<div class="wblock"><div class="wtitle">✍️ '+esc(k)+' <span style="font-weight:normal;color:var(--slate);font-size:12px;">('+esc(nm)+')</span></div><div class="wtext">'+esc(l.writings[k])+'</div></div>';
+          var bloc='<div class="wblock"><div class="wtitle">✍️ '+esc(k)+' <span style="font-weight:normal;color:var(--slate);font-size:12px;">('+esc(nm)+')</span></div><div class="wtext">'+esc(l.writings[k])+'</div></div>';
+          // Les « Revue automatique » des tests sont du détail : repliées avec lui.
+          // Seules les vraies rédactions d'élèves restent toujours visibles.
+          if(k.indexOf('Revue automatique')===0) rowsHtml+=bloc; else wHtml+=bloc;
         }); }
       });
       html+='<details style="margin:6px 0;"><summary style="cursor:pointer;color:#1B2845;font-weight:bold;font-size:14px;padding:4px 0;">'+
