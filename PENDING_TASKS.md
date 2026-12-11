@@ -16,7 +16,6 @@ _Fichier unique depuis le 14/07/2026 (fusion du backlog OneDrive et du canal du 
 - Accueil + Référence : `continue_instruction.mp3`, `ref_outils.mp3` (voir `_SOURCES\NOUVEAUX_AUDIOS_ACCUEIL.md`).
 - Résumé leçon A1 nombres : `a1_resume.mp3` + `a1_res_01→09` (textes à réécrire par Eric).
 - Leçon A2 impératif : le restant des `A2-L-001_*` (voir rapport `check_site.py`).
-- **Alphabet A1 (leçon A1-L-000 + exercices A1-E-010/011) — 33 audios, boutons déjà posés (demande d'Eric du 10/12/2026)** : 14 en français (voix d'Eric) et 19 en anglais (voix de synthèse fournies par Eric uniquement). Liste et textes : Google Doc « Alphabet A1 — proposition de modifications » + `MANIFESTE.md` du sas `2026-12-10-alphabet`. Noms déclarés dans `AUDIO_ATTENDUS` ; à retirer à l'installation (routine §4).
 - **🔊 Audio bilingue EN — décision d'Eric (13/07), EN PAUSE jusqu'à son retour** : à son retour, (1) lancer d'un coup A1+A2+B1 (boutons EN + enregistrements `_en.mp3`) ; (2) reconsidérer pour B2/C1/C2. Socle technique prêt (`.t-en`, `audioEn`).
 
 ## 3. Fonctionnalités à construire
@@ -50,6 +49,7 @@ _Fichier unique depuis le 14/07/2026 (fusion du backlog OneDrive et du canal du 
 
 ## ✅ Contenu publié (Opus)
 
+- **10/12/2026 — Alphabet A1 : les 33 audios installés** (14 FR voix d'Eric, 19 EN) dans `french/a1/00-alphabet/audio/`, pics harmonisés à ≈ −2 dB par Opus à la demande d'Eric (originaux conservés dans `_SOURCES\A1\A1-L-000-alphabet\audio\_originaux\`) ; noms retirés d'`AUDIO_ATTENDUS`.
 - **10/12/2026 — Alphabet A1 (leçon A1-L-000 + exercices A1-E-010/011) PUBLIÉ** via le sas `_A_PUBLIER` (lot renommé `PUBLIE-2026-12-10-alphabet`), commit `e9c6ce7` : consignes EN, partie 3C « c sans cédille », bug onclick Q1-Q5 réparé, barre parcours ; 33 audios déclarés dans `AUDIO_ATTENDUS` (voir §2). SHA-256 conformes au manifeste (dépôt et en ligne), `check_site` 0 erreur.
 - **12/09/2026 — Exercices Avoir A1-E-019 & A1-E-020 PUBLIÉS** (`french/a1/02-avoir/exercice-formes.html` + `exercice-possession.html`, moteur LeoPick/LeoOral des modèles Être A1-E-017/018). Ordre : ex1=A1-E-019, ex2=A1-E-020, **ex3=A1-E-002 conservé**. `catalog.json` : liens bidirectionnels A1-L-002 ↔ 019/020, publie:true. 23 audios d'exercice (`avoir_x1_c1..c4`, `avoir_x2_*`) enregistrés + déployés ; **5 audios EN de la leçon** (ln1_en, ln2_en, lz1_en, lz2_en, s_ils_peur_en) enfin enregistrés + déployés ; 2 audios leçon retravaillés (`avoir_l_n_silent_en`, `avoir_l_m_nous_avons_en`) redéployés avec cache-buster `?v=2`. check_site = 0 erreur, vérifié en ligne.
 
