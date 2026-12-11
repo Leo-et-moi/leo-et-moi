@@ -281,7 +281,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
         </div>
       </div>
       <div class="info-box">&#128161; Astuce : pense à <strong>CaReFuL</strong> (careful = prudent en anglais) !</div>
-      <div class="word-row" style="margin:10px 0"><button class="wbtn" onclick="A('audio/alpha_p2b_carl.mp3')"><span class="spk">🔊</span> <span style="text-align:left">Écoute les 4 consonnes : C comme dans bloc, R comme dans fer, F comme dans chef, L comme dans sel.<br><em style="font-size:13px;color:var(--slate)">Listen to the 4 consonants: C as in « bloc », R as in « fer », F as in « chef », L as in « sel ».</em></span></button><button class="wbtn-sm" onclick="A('audio/alpha_p2b_carl_en.mp3')">🔊 EN</button></div>
+      <div class="consigne"><button class="t-play" onclick="A('audio/alpha_p2b_carl.mp3')" aria-label="Écouter">🔊</button><div>Écoute les 4 consonnes : C comme dans bloc, R comme dans fer, F comme dans chef, L comme dans sel.<span class="en"><button class="t-en" onclick="A('audio/alpha_p2b_carl_en.mp3')" aria-label="English">🔊 EN</button>Listen to the 4 consonants: C as in « bloc », R as in « fer », F as in « chef », L as in « sel ».</span></div></div>
       <table class="carl-table">
         <tr><th>Consonne</th><th>Exemples — clique pour écouter</th><th>Son</th></tr>
         <tr>
@@ -349,7 +349,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           <button class="abtn en" onclick="A('audio/alpha_p2c_consigne_en.mp3')">🔊 EN</button>
         </div>
       </div>
-      <div class="word-row" style="margin:10px 0"><button class="wbtn" onclick="A('audio/alpha_p2c_mots.mp3')"><span class="spk">🔊</span> <span style="text-align:left">Écoute les 5 mots exceptions<br><em style="font-size:13px;color:var(--slate)">Listen to the 5 exception words</em></span></button><button class="wbtn-sm" onclick="A('audio/alpha_p2c_mots_en.mp3')">🔊 EN</button></div>
+      <div class="consigne"><button class="t-play" onclick="A('audio/alpha_p2c_mots.mp3')" aria-label="Écouter">🔊</button><div>Écoute les 5 mots exceptions<span class="en"><button class="t-en" onclick="A('audio/alpha_p2c_mots_en.mp3')" aria-label="English">🔊 EN</button>Listen to the 5 exception words</span></div></div>
       <table class="exc-table">
         <tr><th>Mot</th><th>Sens</th><th>Prononciation</th><th>Note</th><th></th></tr>
         <tr>
@@ -474,28 +474,20 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 
       <!-- 3C : c sans cédille -->
       <div class="sec-hdr">La lettre c sans cédille · The letter c without a cedilla</div>
-      <div class="consigne-box">
-        <div class="c-fr">Rappel : la lettre c (sans cédille) se prononce [s] lorsqu'elle est suivie des voyelles e, i ou y. Tu n'as donc pas besoin de cédille dans glace (devant le e), ni dans citron ou merci (devant le i), ni dans cycle (devant le y).</div>
-        <div class="c-en">Reminder: the letter c (without a cedilla) is pronounced [s] when it is followed by the vowels e, i, or y. So you don't need a cedilla in glace (before the e), citron or merci (before the i), or cycle (before the y).</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/A1-L-000_c_rappel.mp3')">🔊 FR</button>
-        </div>
-      </div>
-      <div class="word-row">
-        <button class="wbtn-sm" onclick="A('audio/alpha_p3b_glace.mp3')">🔊 glace</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p3b_citron.mp3')">🔊 citron</button>
-        <button class="wbtn-sm" onclick="A('audio/A1-L-000_merci.mp3')">🔊 merci</button>
-        <button class="wbtn-sm" onclick="A('audio/A1-L-000_cycle.mp3')">🔊 cycle</button>
-      </div>
-      <div class="acc-card" style="margin-bottom:14px;background:var(--coral);border-color:var(--coral);color:#fff">
+      <div class="acc-card" style="margin-bottom:14px;background:#F4A89C;border-color:#F4A89C">
         <div class="acc-card-hdr">
-          <span class="acc-sym" style="color:#fff">C</span>
-          <span class="acc-label" style="color:#fff">lettre c</span>
-          <span class="acc-sound" style="color:#fff">[s] devant e, i, y</span>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_leg_c.mp3')">🔊</button>
+          <span class="acc-sym" style="color:var(--navy)">C</span>
+          <span class="acc-label" style="color:var(--navy);font-weight:bold;font-size:15px">lettre c</span>
+          <span class="acc-sound" style="color:var(--navy)">[s] devant e, i, y</span>
         </div>
-        <div class="acc-desc" style="color:#fff;margin-bottom:2px">c (sans cédille) « c » se prononce « s ». Exemple : cerise, centre, France, cinéma, ciel, cinq, cygne, bicyclette, cylindre.</div>
-        <div class="acc-desc" style="color:rgba(255,255,255,.85);font-style:italic;font-size:13px">c (without a cedilla) is pronounced « s ». Examples: cerise, centre, France, cinéma, ciel, cinq, cygne, bicyclette, cylindre.</div>
+        <div class="acc-desc" style="color:var(--navy);display:flex;align-items:flex-start;gap:8px"><button class="t-play" onclick="A('audio/A1-L-000_c_rappel.mp3')" aria-label="Écouter">🔊</button><div>Rappel : la lettre c (sans cédille) se prononce [s] lorsqu'elle est suivie des voyelles e, i ou y. Tu n'as donc pas besoin de cédille dans glace (devant le e), ni dans citron ou merci (devant le i), ni dans cycle (devant le y).<span class="en" style="color:var(--navy)"><button class="t-en" onclick="A('audio/A1-L-000_c_rappel_en.mp3')" aria-label="English">🔊 EN</button>Reminder: the letter c (without a cedilla) is pronounced [s] when it is followed by the vowels e [pronounce euh], i, or y. So you don't need a cedilla in glace (before the e), citron or merci (before the i), or cycle (before the y).</span></div></div>
+        <div class="word-row">
+          <button class="wbtn-sm" onclick="A('audio/alpha_p3b_glace.mp3')">🔊 glace</button>
+          <button class="wbtn-sm" onclick="A('audio/alpha_p3b_citron.mp3')">🔊 citron</button>
+          <button class="wbtn-sm" onclick="A('audio/A1-L-000_merci.mp3')">🔊 merci</button>
+          <button class="wbtn-sm" onclick="A('audio/A1-L-000_cycle.mp3')">🔊 cycle</button>
+        </div>
+        <div class="acc-desc" style="color:var(--navy)">Autres exemples : cerise, centre, France, cinéma, ciel, cinq, cygne, bicyclette, cylindre.</div>
         <div class="acc-examples">
           <button class="wbtn-sm" onclick="A('audio/A1-L-000_cerise.mp3')">🔊 cerise</button>
           <button class="wbtn-sm" onclick="A('audio/A1-L-000_centre.mp3')">🔊 centre</button>
@@ -536,7 +528,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
         <button class="wbtn-sm" onclick="A('audio/alpha_p4a_quinze.mp3')">🔊 quinze [kanz]</button>
         <button class="wbtn-sm" onclick="A('audio/alpha_p4a_quatorze.mp3')">🔊 quatorze [katorz]</button>
       </div>
-      <div class="word-row" style="margin-top:10px;margin-bottom:14px"><button class="wbtn" onclick="A('audio/alpha_p4a_ex.mp3')"><span class="spk">🔊</span> <span style="text-align:left">Écoute tous les exemples<br><em style="font-size:13px;color:var(--slate)">Listen to all the examples</em></span></button><button class="wbtn-sm" onclick="A('audio/alpha_p4a_ex_en.mp3')">🔊 EN</button></div>
+      <div class="consigne"><button class="t-play" onclick="A('audio/alpha_p4a_ex.mp3')" aria-label="Écouter">🔊</button><div>Écoute tous les exemples<span class="en"><button class="t-en" onclick="A('audio/alpha_p4a_ex_en.mp3')" aria-label="English">🔊 EN</button>Listen to all the examples</span></div></div>
 
       <!-- 4B : R guttural + TH = [t] -->
       <div class="sec-hdr">R guttural · TH = [t]</div>
@@ -564,7 +556,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
         <button class="wbtn-sm" onclick="A('audio/alpha_p4b_cathedrale.mp3')">🔊 cathédrale [katedral]</button>
         <button class="wbtn-sm" onclick="A('audio/alpha_p4b_thon.mp3')">🔊 thon [ton]</button>
       </div>
-      <div class="word-row" style="margin-top:10px;margin-bottom:14px"><button class="wbtn" onclick="A('audio/alpha_p4b_ex.mp3')"><span class="spk">🔊</span> <span style="text-align:left">Écoute tous les exemples<br><em style="font-size:13px;color:var(--slate)">Listen to all the examples</em></span></button><button class="wbtn-sm" onclick="A('audio/alpha_p4b_ex_en.mp3')">🔊 EN</button></div>
+      <div class="consigne"><button class="t-play" onclick="A('audio/alpha_p4b_ex.mp3')" aria-label="Écouter">🔊</button><div>Écoute tous les exemples<span class="en"><button class="t-en" onclick="A('audio/alpha_p4b_ex_en.mp3')" aria-label="English">🔊 EN</button>Listen to all the examples</span></div></div>
 
       <!-- 4C : U = [ü] + UI = [wi] -->
       <div class="sec-hdr">U = [ü] · UI = [wi]</div>
@@ -594,7 +586,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
         <button class="wbtn-sm" onclick="A('audio/alpha_p4c_puisje.mp3')">🔊 puis-je ?</button>
       </div>
       <div class="info-box" style="margin-top:10px">&#128161; Phrase-clé UI : <em>Puis-je cuire les huîtres avec l'huile pour lui cette nuit ?</em></div>
-      <div class="word-row" style="margin-top:10px;margin-bottom:14px"><button class="wbtn" onclick="A('audio/alpha_p4c_ex.mp3?v=2')"><span class="spk">🔊</span> <span style="text-align:left">Écoute tous les exemples<br><em style="font-size:13px;color:var(--slate)">Listen to all the examples</em></span></button><button class="wbtn-sm" onclick="A('audio/alpha_p4c_ex_en.mp3')">🔊 EN</button></div>
+      <div class="consigne"><button class="t-play" onclick="A('audio/alpha_p4c_ex.mp3?v=2')" aria-label="Écouter">🔊</button><div>Répète la phrase-clé<span class="en"><button class="t-en" onclick="A('audio/alpha_p4c_ex_en.mp3')" aria-label="English">🔊 EN</button>Repeat the key phrase</span></div></div>
     </div>
 
     <!-- ══════════ TAB 5 — Les Sons Nasaux ════════════════════ -->
