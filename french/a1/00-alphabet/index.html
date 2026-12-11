@@ -185,7 +185,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
         <li><span>4</span> Règles Spéciales — <em>Special Rules</em></li>
         <li><span>5</span> Les Sons Nasaux — <em>Nasal Sounds</em></li>
       </ul>
-      <button class="start-btn" onclick="startCourse()">Commencer &#8594;</button>
+      <button class="start-btn" onclick="startCourse()">Commencer / Start &#8594;</button>
     </div>
   </div>
 
@@ -281,7 +281,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
         </div>
       </div>
       <div class="info-box">&#128161; Astuce : pense à <strong>CaReFuL</strong> (careful = prudent en anglais) !</div>
-      <div class="consigne"><button class="t-play" onclick="A('audio/alpha_p2b_carl.mp3')" aria-label="Écouter">🔊</button><div>Écoute les 4 consonnes : C comme dans bloc, R comme dans fer, F comme dans chef, L comme dans sel.<span class="en"><button class="t-en" onclick="A('audio/alpha_p2b_carl_en.mp3')" aria-label="English">🔊 EN</button>Listen to the 4 consonants: C as in « bloc », R as in « fer », F as in « chef », L as in « sel ».</span></div></div>
+      <div class="consigne" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p2b_carl.mp3')" aria-label="Écouter">🔊</button></span><div>Écoute les 4 consonnes : C comme dans bloc, R comme dans fer, F comme dans chef, L comme dans sel.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p2b_carl_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Listen to the 4 consonants: C as in « bloc », R as in « fer », F as in « chef », L as in « sel ».</div></div>
       <table class="carl-table">
         <tr><th>Consonne</th><th>Exemples — clique pour écouter</th><th>Son</th></tr>
         <tr>
@@ -349,7 +349,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           <button class="abtn en" onclick="A('audio/alpha_p2c_consigne_en.mp3')">🔊 EN</button>
         </div>
       </div>
-      <div class="consigne"><button class="t-play" onclick="A('audio/alpha_p2c_mots.mp3')" aria-label="Écouter">🔊</button><div>Écoute les 5 mots exceptions<span class="en"><button class="t-en" onclick="A('audio/alpha_p2c_mots_en.mp3')" aria-label="English">🔊 EN</button>Listen to the 5 exception words</span></div></div>
+      <div class="consigne" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p2c_mots.mp3')" aria-label="Écouter">🔊</button></span><div>Écoute les 5 mots exceptions</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p2c_mots_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Listen to the 5 exception words</div></div>
       <table class="exc-table">
         <tr><th>Mot</th><th>Sens</th><th>Prononciation</th><th>Note</th><th></th></tr>
         <tr>
@@ -401,6 +401,8 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           </div>
           <div class="acc-desc">e accent aigu se prononce « é ». Exemple : préparé, échange.</div>
           <div class="acc-examples">
+            <button class="wbtn-sm" onclick="A('audio/A1-L-000_prepare.mp3')">🔊 préparé</button>
+            <button class="wbtn-sm" onclick="A('audio/A1-L-000_echange.mp3')">🔊 échange</button>
             <button class="wbtn-sm" onclick="A('audio/alpha_p3a_ecouter.mp3')">🔊 écouter</button>
             <button class="wbtn-sm" onclick="A('audio/alpha_p3a_cafe.mp3')">🔊 café</button>
           </div>
@@ -427,15 +429,18 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           </div>
           <div class="acc-desc">e accent circonflexe se prononce « ê ». Exemple : même. a, o et i accent circonflexe « â », « ô », « î », ne modifient pas la prononciation. Exemple : châtain, drôle, île.</div>
           <div class="acc-examples">
-            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_meme.mp3')">🔊 même</button>
+            <button class="wbtn-sm" onclick="A('audio/A1-L-000_chatain.mp3')">🔊 châtain</button>
+            <button class="wbtn-sm" onclick="A('audio/A1-L-000_drole.mp3')">🔊 drôle</button>
+            <button class="wbtn-sm" onclick="A('audio/A1-L-000_ile.mp3')">🔊 île</button>
             <button class="wbtn-sm" onclick="A('audio/alpha_p3a_foret.mp3')">🔊 forêt</button>
+            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_meme.mp3')">🔊 même</button>
           </div>
         </div>
         <div class="acc-card">
           <div class="acc-card-hdr">
             <span class="acc-sym" style="color:#7B3FB5">Ë</span>
             <span class="acc-label">tréma</span>
-            <span class="acc-sound">sépare les voyelles</span>
+            <span class="acc-sound">sépare les syllabes</span>
             <button class="wbtn-sm" onclick="A('audio/A1-E-007_leg_trema.mp3')">🔊</button>
           </div>
           <div class="acc-desc">e, i et u tréma « ë », « ï », « ü », se prononcent en séparant les syllabes et en accentuant la prononciation. Exemples : noël, maïs, ambigüe.</div>
@@ -528,7 +533,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
         <button class="wbtn-sm" onclick="A('audio/alpha_p4a_quinze.mp3')">🔊 quinze [kanz]</button>
         <button class="wbtn-sm" onclick="A('audio/alpha_p4a_quatorze.mp3')">🔊 quatorze [katorz]</button>
       </div>
-      <div class="consigne"><button class="t-play" onclick="A('audio/alpha_p4a_ex.mp3')" aria-label="Écouter">🔊</button><div>Écoute tous les exemples<span class="en"><button class="t-en" onclick="A('audio/alpha_p4a_ex_en.mp3')" aria-label="English">🔊 EN</button>Listen to all the examples</span></div></div>
+      <div class="consigne" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p4a_ex.mp3')" aria-label="Écouter">🔊</button></span><div>Écoute tous les exemples</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p4a_ex_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Listen to all the examples</div></div>
 
       <!-- 4B : R guttural + TH = [t] -->
       <div class="sec-hdr">R guttural · TH = [t]</div>
@@ -556,7 +561,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
         <button class="wbtn-sm" onclick="A('audio/alpha_p4b_cathedrale.mp3')">🔊 cathédrale [katedral]</button>
         <button class="wbtn-sm" onclick="A('audio/alpha_p4b_thon.mp3')">🔊 thon [ton]</button>
       </div>
-      <div class="consigne"><button class="t-play" onclick="A('audio/alpha_p4b_ex.mp3')" aria-label="Écouter">🔊</button><div>Écoute tous les exemples<span class="en"><button class="t-en" onclick="A('audio/alpha_p4b_ex_en.mp3')" aria-label="English">🔊 EN</button>Listen to all the examples</span></div></div>
+      <div class="consigne" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p4b_ex.mp3')" aria-label="Écouter">🔊</button></span><div>Écoute tous les exemples</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p4b_ex_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Listen to all the examples</div></div>
 
       <!-- 4C : U = [ü] + UI = [wi] -->
       <div class="sec-hdr">U = [ü] · UI = [wi]</div>
@@ -586,7 +591,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
         <button class="wbtn-sm" onclick="A('audio/alpha_p4c_puisje.mp3')">🔊 puis-je ?</button>
       </div>
       <div class="info-box" style="margin-top:10px">&#128161; Phrase-clé UI : <em>Puis-je cuire les huîtres avec l'huile pour lui cette nuit ?</em></div>
-      <div class="consigne"><button class="t-play" onclick="A('audio/alpha_p4c_ex.mp3?v=2')" aria-label="Écouter">🔊</button><div>Répète la phrase-clé<span class="en"><button class="t-en" onclick="A('audio/alpha_p4c_ex_en.mp3')" aria-label="English">🔊 EN</button>Repeat the key phrase</span></div></div>
+      <div class="consigne" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p4c_ex.mp3?v=2')" aria-label="Écouter">🔊</button></span><div>Répète la phrase-clé</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p4c_ex_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Repeat the key phrase</div></div>
     </div>
 
     <!-- ══════════ TAB 5 — Les Sons Nasaux ════════════════════ -->
