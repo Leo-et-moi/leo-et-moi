@@ -170,14 +170,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
   <!-- ═══ INTRO SCREEN ════════════════════════════════════════ -->
   <div id="intro">
     <div class="intro-body">
-      <div class="consigne-box" style="margin-bottom:14px">
-        <div class="c-fr">Le cours est organisé en 5 parties, accessibles via une barre d'onglets de navigation. Chaque partie couvre un concept distinct.</div>
-        <div class="c-en">The course is organized in 5 parts, accessible via a tab navigation bar. Each part covers a distinct concept.</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_intro.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_intro_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start;margin-bottom:14px"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_intro.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">Le cours est organisé en 5 parties, accessibles via une barre d'onglets de navigation. Chaque partie couvre un concept distinct.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_intro_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">The course is organized in 5 parts, accessible via a tab navigation bar. Each part covers a distinct concept.</div></div>
       <ul class="intro-parts">
         <li><span>1</span> L'Alphabet — <em>The Alphabet</em></li>
         <li><span>2</span> Les Consonnes Finales — <em>Silent Final Consonants</em></li>
@@ -201,14 +194,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 
     <!-- ══════════ TAB 1 — L'Alphabet ════════════════════════ -->
     <div id="tab1" class="tab-panel active">
-      <div class="consigne-box">
-        <div class="c-fr">Écoute et répète chaque lettre de l'alphabet.</div>
-        <div class="c-en">Listen and repeat each letter of the alphabet.</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_p1_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_p1_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p1_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">Écoute et répète chaque lettre de l'alphabet.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p1_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">Listen and repeat each letter of the alphabet.</div></div>
       <!-- NOTE OPUS : Les 26 boutons lettres utilisent les fichiers du dossier
            C:\Users\ericp\OneDrive\DOCUMENT\001. Dialogues et 39 semaines\
            Niveau A1 Semaine 0_6\S0-Alphabet_Prononciation_Accent\Ecoute les lettres de l'alphabet
@@ -244,42 +230,21 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       <!-- NOTE OPUS : Fichier source du bouton ci-dessous : dossier
            S0-Alphabet_Prononciation_Accent\Ecoutez et répétez chaque lettre de l'alphabet
            Nommage utilisé ici : audio/alpha_complet.mp3 — à adapter. -->
-      <div class="consigne-box" style="margin:6px 0 8px">
-        <div class="c-fr">Écoute et répète les lettres de l'alphabet, appuie sur le bouton pause après chaque lettre.</div>
-        <div class="c-en">Listen to and repeat the letters of the alphabet; press the pause button after each letter.</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/A1-L-000_alphabet_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/A1-L-000_alphabet_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div><audio class="listen-bar" controls preload="none" src="audio/alpha_complet.mp3" style="width:100%;margin-bottom:6px"></audio>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start;margin:6px 0 8px"><span style="justify-self:center"><button class="t-play" onclick="A('audio/A1-L-000_alphabet_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">Écoute et répète les lettres de l'alphabet, appuie sur le bouton pause après chaque lettre.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/A1-L-000_alphabet_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">Listen to and repeat the letters of the alphabet; press the pause button after each letter.</div></div><audio class="listen-bar" controls preload="none" src="audio/alpha_complet.mp3" style="width:100%;margin-bottom:6px"></audio>
     </div>
 
     <!-- ══════════ TAB 2 — Les Consonnes Finales ══════════════ -->
     <div id="tab2" class="tab-panel">
       <!-- 2A : Règle générale -->
       <div class="sec-hdr">La règle générale · The general rule</div>
-      <div class="consigne-box">
-        <div class="c-fr">En français, les consonnes à la fin des mots ne se prononcent généralement pas.</div>
-        <div class="c-en">In French, consonants at the end of words are usually silent.</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_p2a_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_p2a_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p2a_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">En français, les consonnes à la fin des mots ne se prononcent généralement pas.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p2a_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">In French, consonants at the end of words are usually silent.</div></div>
       <div class="word-row">
-        <button class="wbtn" onclick="A('audio/alpha_p2a_ex1.mp3')"><span class="spk">🔊</span> Paris [pa-ree] · Londres [lon-drr]</button>
+        <span style="display:inline-flex;align-items:center;gap:8px"><button class="t-play" onclick="A('audio/alpha_p2a_ex1.mp3')" aria-label="Écouter">🔊</button><span>Paris [pa-ree] · Londres [lon-drr]</span></span>
       </div>
 
       <!-- 2B : Exceptions CARL -->
       <div class="sec-hdr">Les exceptions C, R, F, L · Exceptions C, R, F, L</div>
-      <div class="consigne-box">
-        <div class="c-fr">Mais attention ! Les consonnes C, R, F et L se prononcent souvent à la fin d'un mot.</div>
-        <div class="c-en">But watch out! The consonants C, R, F, and L are often pronounced at the end of a word.</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_p2b_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_p2b_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p2b_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">Mais attention ! Les consonnes C, R, F et L se prononcent souvent à la fin d'un mot.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p2b_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">But watch out! The consonants C, R, F, and L are often pronounced at the end of a word.</div></div>
       <div class="info-box">&#128161; Astuce : pense à <strong>CaReFuL</strong> (careful = prudent en anglais) !</div>
       <div class="consigne" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p2b_carl.mp3')" aria-label="Écouter">🔊</button></span><div>Écoute les 4 consonnes : C comme dans bloc, R comme dans fer, F comme dans chef, L comme dans sel.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p2b_carl_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Listen to the 4 consonants: C as in « bloc », R as in « fer », F as in « chef », L as in « sel ».</div></div>
       <table class="carl-table">
@@ -288,10 +253,10 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           <td><span class="carl-badge">C</span></td>
           <td>
             <div class="word-row">
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_truc.mp3')">🔊 truc</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_mastic.mp3')">🔊 mastic</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_clic.mp3')">🔊 clic</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_bloc.mp3')">🔊 bloc</button>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_truc.mp3')" aria-label="Écouter">🔊</button><span>truc</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_mastic.mp3')" aria-label="Écouter">🔊</button><span>mastic</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_clic.mp3')" aria-label="Écouter">🔊</button><span>clic</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_bloc.mp3')" aria-label="Écouter">🔊</button><span>bloc</span></span>
             </div>
           </td>
           <td>[k] se prononce</td>
@@ -300,12 +265,12 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           <td><span class="carl-badge">R</span></td>
           <td>
             <div class="word-row">
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_fer.mp3')">🔊 fer</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_car.mp3')">🔊 car</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_bar.mp3')">🔊 bar</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_four.mp3')">🔊 four</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_mur.mp3')">🔊 mur</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_ver.mp3')">🔊 ver</button>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_fer.mp3')" aria-label="Écouter">🔊</button><span>fer</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_car.mp3')" aria-label="Écouter">🔊</button><span>car</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_bar.mp3')" aria-label="Écouter">🔊</button><span>bar</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_four.mp3')" aria-label="Écouter">🔊</button><span>four</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_mur.mp3')" aria-label="Écouter">🔊</button><span>mur</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_ver.mp3')" aria-label="Écouter">🔊</button><span>ver</span></span>
             </div>
           </td>
           <td>[r] se prononce</td>
@@ -314,11 +279,11 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           <td><span class="carl-badge">F</span></td>
           <td>
             <div class="word-row">
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_boeuf.mp3')">🔊 bœuf</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_cerf.mp3')">🔊 cerf</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_chef.mp3')">🔊 chef</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_oeuf.mp3')">🔊 œuf</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_tarif.mp3')">🔊 tarif</button>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_boeuf.mp3')" aria-label="Écouter">🔊</button><span>bœuf</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_cerf.mp3')" aria-label="Écouter">🔊</button><span>cerf</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_chef.mp3')" aria-label="Écouter">🔊</button><span>chef</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_oeuf.mp3')" aria-label="Écouter">🔊</button><span>œuf</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_tarif.mp3')" aria-label="Écouter">🔊</button><span>tarif</span></span>
             </div>
           </td>
           <td>[f] se prononce</td>
@@ -327,12 +292,12 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           <td><span class="carl-badge">L</span></td>
           <td>
             <div class="word-row">
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_sel.mp3')">🔊 sel</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_journal.mp3')">🔊 journal</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_hotel.mp3')">🔊 hôtel</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_animal.mp3')">🔊 animal</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_sol.mp3')">🔊 sol</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p2b_fil.mp3')">🔊 fil</button>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_sel.mp3')" aria-label="Écouter">🔊</button><span>sel</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_journal.mp3')" aria-label="Écouter">🔊</button><span>journal</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_hotel.mp3')" aria-label="Écouter">🔊</button><span>hôtel</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_animal.mp3')" aria-label="Écouter">🔊</button><span>animal</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_sol.mp3')" aria-label="Écouter">🔊</button><span>sol</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p2b_fil.mp3')" aria-label="Écouter">🔊</button><span>fil</span></span>
             </div>
           </td>
           <td>[l] se prononce</td>
@@ -341,36 +306,29 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 
       <!-- 2C : Mots exceptions -->
       <div class="sec-hdr">Mots exceptions · Exception words</div>
-      <div class="consigne-box">
-        <div class="c-fr">Certains mots courants ont leur dernière lettre prononcée — mémorise-les !</div>
-        <div class="c-en">Some common words have their last letter pronounced — memorize them!</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_p2c_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_p2c_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p2c_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">Certains mots courants ont leur dernière lettre prononcée — mémorise-les !</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p2c_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">Some common words have their last letter pronounced — memorize them!</div></div>
       <div class="consigne" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p2c_mots.mp3')" aria-label="Écouter">🔊</button></span><div>Écoute les 5 mots exceptions</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p2c_mots_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Listen to the 5 exception words</div></div>
       <table class="exc-table">
         <tr><th>Mot</th><th>Sens</th><th>Prononciation</th><th>Note</th><th></th></tr>
         <tr>
           <td><strong>Août</strong></td><td>August</td><td>[oot]</td><td>Le « t » se prononce</td>
-          <td><button class="wbtn-sm" onclick="A('audio/alpha_p2c_aout.mp3')">🔊</button></td>
+          <td><button class="t-play" onclick="A('audio/alpha_p2c_aout.mp3')" aria-label="Écouter">🔊</button></td>
         </tr>
         <tr>
           <td><strong>Cinq</strong></td><td>Five</td><td>[sank]</td><td>Le « q » se prononce</td>
-          <td><button class="wbtn-sm" onclick="A('audio/alpha_p2c_cinq.mp3')">🔊</button></td>
+          <td><button class="t-play" onclick="A('audio/alpha_p2c_cinq.mp3')" aria-label="Écouter">🔊</button></td>
         </tr>
         <tr>
           <td><strong>Sept</strong></td><td>Seven</td><td>[set]</td><td>Le « p » est muet, le « t » se prononce</td>
-          <td><button class="wbtn-sm" onclick="A('audio/alpha_p2c_sept.mp3')">🔊</button></td>
+          <td><button class="t-play" onclick="A('audio/alpha_p2c_sept.mp3')" aria-label="Écouter">🔊</button></td>
         </tr>
         <tr>
           <td><strong>Huit</strong></td><td>Eight</td><td>[weet]</td><td>Le « t » se prononce</td>
-          <td><button class="wbtn-sm" onclick="A('audio/alpha_p2c_huit.mp3')">🔊</button></td>
+          <td><button class="t-play" onclick="A('audio/alpha_p2c_huit.mp3')" aria-label="Écouter">🔊</button></td>
         </tr>
         <tr>
           <td><strong>Neuf</strong></td><td>Nine</td><td>[nuf]</td><td>Le « f » se prononce</td>
-          <td><button class="wbtn-sm" onclick="A('audio/alpha_p2c_neuf.mp3')">🔊</button></td>
+          <td><button class="t-play" onclick="A('audio/alpha_p2c_neuf.mp3')" aria-label="Écouter">🔊</button></td>
         </tr>
       </table>
     </div>
@@ -383,28 +341,21 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 
       <!-- 3A : Accents sur E et tréma -->
       <div class="sec-hdr">Les accents sur E · Accents on E</div>
-      <div class="consigne-box">
-        <div class="c-fr">En français, les accents changent parfois le son d'une lettre ou le sens d'un mot.</div>
-        <div class="c-en">In French, accents sometimes change the sound of a letter or the meaning of a word.</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_p3a_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_p3a_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p3a_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">En français, les accents changent parfois le son d'une lettre ou le sens d'un mot.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p3a_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">In French, accents sometimes change the sound of a letter or the meaning of a word.</div></div>
       <div class="acc-grid">
         <div class="acc-card">
           <div class="acc-card-hdr">
             <span class="acc-sym" style="color:#B8820A">É</span>
             <span class="acc-label">accent aigu</span>
             <span class="acc-sound">[é]</span>
-            <button class="wbtn-sm" onclick="A('audio/A1-E-007_leg_aigu.mp3')">🔊</button>
+            <button class="t-play" onclick="A('audio/A1-E-007_leg_aigu.mp3')" aria-label="Écouter">🔊</button>
           </div>
           <div class="acc-desc">e accent aigu se prononce « é ». Exemple : préparé, échange.</div>
           <div class="acc-examples">
-            <button class="wbtn-sm" onclick="A('audio/A1-L-000_prepare.mp3')">🔊 préparé</button>
-            <button class="wbtn-sm" onclick="A('audio/A1-L-000_echange.mp3')">🔊 échange</button>
-            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_ecouter.mp3')">🔊 écouter</button>
-            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_cafe.mp3')">🔊 café</button>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_prepare.mp3')" aria-label="Écouter">🔊</button><span>préparé</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_echange.mp3')" aria-label="Écouter">🔊</button><span>échange</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3a_ecouter.mp3')" aria-label="Écouter">🔊</button><span>écouter</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3a_cafe.mp3')" aria-label="Écouter">🔊</button><span>café</span></span>
           </div>
         </div>
         <div class="acc-card">
@@ -412,12 +363,12 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
             <span class="acc-sym" style="color:#B5367A">È</span>
             <span class="acc-label">accent grave</span>
             <span class="acc-sound">[è]</span>
-            <button class="wbtn-sm" onclick="A('audio/A1-E-007_leg_grave.mp3')">🔊</button>
+            <button class="t-play" onclick="A('audio/A1-E-007_leg_grave.mp3')" aria-label="Écouter">🔊</button>
           </div>
           <div class="acc-desc">e accent grave se prononce « è ». Exemples : mère, père. a et u accent grave « à », « ù », ne modifient pas la prononciation. Exemple : à / où.</div>
           <div class="acc-examples">
-            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_pere.mp3')">🔊 père</button>
-            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_mere.mp3')">🔊 mère</button>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3a_pere.mp3')" aria-label="Écouter">🔊</button><span>père</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3a_mere.mp3')" aria-label="Écouter">🔊</button><span>mère</span></span>
           </div>
         </div>
         <div class="acc-card">
@@ -425,15 +376,15 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
             <span class="acc-sym" style="color:#1A8A7A">Ê</span>
             <span class="acc-label">accent circonflexe</span>
             <span class="acc-sound">[è]</span>
-            <button class="wbtn-sm" onclick="A('audio/A1-E-007_leg_circ.mp3')">🔊</button>
+            <button class="t-play" onclick="A('audio/A1-E-007_leg_circ.mp3')" aria-label="Écouter">🔊</button>
           </div>
           <div class="acc-desc">e accent circonflexe se prononce « ê ». Exemple : même. a, o et i accent circonflexe « â », « ô », « î », ne modifient pas la prononciation. Exemple : châtain, drôle, île.</div>
           <div class="acc-examples">
-            <button class="wbtn-sm" onclick="A('audio/A1-L-000_chatain.mp3')">🔊 châtain</button>
-            <button class="wbtn-sm" onclick="A('audio/A1-L-000_drole.mp3')">🔊 drôle</button>
-            <button class="wbtn-sm" onclick="A('audio/A1-L-000_ile.mp3')">🔊 île</button>
-            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_foret.mp3')">🔊 forêt</button>
-            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_meme.mp3')">🔊 même</button>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_chatain.mp3')" aria-label="Écouter">🔊</button><span>châtain</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_drole.mp3')" aria-label="Écouter">🔊</button><span>drôle</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_ile.mp3')" aria-label="Écouter">🔊</button><span>île</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3a_foret.mp3')" aria-label="Écouter">🔊</button><span>forêt</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3a_meme.mp3')" aria-label="Écouter">🔊</button><span>même</span></span>
           </div>
         </div>
         <div class="acc-card">
@@ -441,39 +392,32 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
             <span class="acc-sym" style="color:#7B3FB5">Ë</span>
             <span class="acc-label">tréma</span>
             <span class="acc-sound">sépare les syllabes</span>
-            <button class="wbtn-sm" onclick="A('audio/A1-E-007_leg_trema.mp3')">🔊</button>
+            <button class="t-play" onclick="A('audio/A1-E-007_leg_trema.mp3')" aria-label="Écouter">🔊</button>
           </div>
           <div class="acc-desc">e, i et u tréma « ë », « ï », « ü », se prononcent en séparant les syllabes et en accentuant la prononciation. Exemples : noël, maïs, ambigüe.</div>
           <div class="acc-examples">
-            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_noel.mp3')">🔊 noël</button>
-            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_mais.mp3')">🔊 maïs</button>
-            <button class="wbtn-sm" onclick="A('audio/alpha_p3a_ambigue.mp3')">🔊 ambigüe</button>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3a_noel.mp3')" aria-label="Écouter">🔊</button><span>noël</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3a_mais.mp3')" aria-label="Écouter">🔊</button><span>maïs</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3a_ambigue.mp3')" aria-label="Écouter">🔊</button><span>ambigüe</span></span>
           </div>
         </div>
       </div>
 
       <!-- 3B : Cédille -->
       <div class="sec-hdr">La cédille (ç) · The cedilla</div>
-      <div class="consigne-box">
-        <div class="c-fr">La cédille (ç) change le son c [k] en son s [s] devant a, o ou u.</div>
-        <div class="c-en">The cedilla (ç) changes the c sound [k] to an s sound [s] before a, o, or u.</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_p3b_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_p3b_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p3b_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">La cédille (ç) change le son c [k] en son s [s] devant a, o ou u.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p3b_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">The cedilla (ç) changes the c sound [k] to an s sound [s] before a, o, or u.</div></div>
       <div class="acc-card" style="margin-bottom:14px">
         <div class="acc-card-hdr">
           <span class="acc-sym" style="color:#E8503A">Ç</span>
           <span class="acc-label">cédille</span>
           <span class="acc-sound">[s] devant a, o, u</span>
-          <button class="wbtn-sm" onclick="A('audio/A1-E-007_leg_cedille.mp3')">🔊</button>
+          <button class="t-play" onclick="A('audio/A1-E-007_leg_cedille.mp3')" aria-label="Écouter">🔊</button>
         </div>
         <div class="acc-desc">c cédille « ç » se prononce « s ». Exemples : français, leçon.</div>
         <div class="acc-examples">
-          <button class="wbtn-sm" onclick="A('audio/alpha_p3b_francais.mp3')">🔊 français</button>
-          <button class="wbtn-sm" onclick="A('audio/alpha_p3b_garcon.mp3')">🔊 garçon</button>
-          <button class="wbtn-sm" onclick="A('audio/alpha_p3b_lecon.mp3')">🔊 leçon</button>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3b_francais.mp3')" aria-label="Écouter">🔊</button><span>français</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3b_garcon.mp3')" aria-label="Écouter">🔊</button><span>garçon</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3b_lecon.mp3')" aria-label="Écouter">🔊</button><span>leçon</span></span>
         </div>
       </div>
 
@@ -487,22 +431,22 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
         </div>
         <div class="acc-desc" style="color:var(--navy);display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/A1-L-000_c_rappel.mp3')" aria-label="Écouter">🔊</button></span><div>Rappel : la lettre c (sans cédille) se prononce [s] lorsqu'elle est suivie des voyelles e, i ou y. Tu n'as donc pas besoin de cédille dans glace (devant le e), ni dans citron ou merci (devant le i), ni dans cycle (devant le y).</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/A1-L-000_c_rappel_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="color:var(--navy);text-align:left">Reminder: the letter c (without a cedilla) is pronounced [s] when it is followed by the vowels e [pronounce euh], i, or y. So you don't need a cedilla in glace (before the e), citron or merci (before the i), or cycle (before the y).</div></div>
         <div class="word-row">
-          <button class="wbtn-sm" onclick="A('audio/alpha_p3b_glace.mp3')">🔊 glace</button>
-          <button class="wbtn-sm" onclick="A('audio/alpha_p3b_citron.mp3')">🔊 citron</button>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_merci.mp3')">🔊 merci</button>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_cycle.mp3')">🔊 cycle</button>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3b_glace.mp3')" aria-label="Écouter">🔊</button><span>glace</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p3b_citron.mp3')" aria-label="Écouter">🔊</button><span>citron</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_merci.mp3')" aria-label="Écouter">🔊</button><span>merci</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_cycle.mp3')" aria-label="Écouter">🔊</button><span>cycle</span></span>
         </div>
         <div class="acc-desc" style="color:var(--navy)">Autres exemples : cerise, centre, France, cinéma, ciel, cinq, cygne, bicyclette, cylindre.</div>
         <div class="acc-examples">
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_cerise.mp3')">🔊 cerise</button>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_centre.mp3')">🔊 centre</button>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_france.mp3')">🔊 France</button>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_cinema.mp3')">🔊 cinéma</button>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_ciel.mp3')">🔊 ciel</button>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_cinq.mp3')">🔊 cinq</button>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_cygne.mp3')">🔊 cygne</button>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_bicyclette.mp3')">🔊 bicyclette</button>
-          <button class="wbtn-sm" onclick="A('audio/A1-L-000_cylindre.mp3')">🔊 cylindre</button>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_cerise.mp3')" aria-label="Écouter">🔊</button><span>cerise</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_centre.mp3')" aria-label="Écouter">🔊</button><span>centre</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_france.mp3')" aria-label="Écouter">🔊</button><span>France</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_cinema.mp3')" aria-label="Écouter">🔊</button><span>cinéma</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_ciel.mp3')" aria-label="Écouter">🔊</button><span>ciel</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_cinq.mp3')" aria-label="Écouter">🔊</button><span>cinq</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_cygne.mp3')" aria-label="Écouter">🔊</button><span>cygne</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_bicyclette.mp3')" aria-label="Écouter">🔊</button><span>bicyclette</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/A1-L-000_cylindre.mp3')" aria-label="Écouter">🔊</button><span>cylindre</span></span>
         </div>
       </div>
     </div>
@@ -511,84 +455,63 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
     <div id="tab4" class="tab-panel">
       <!-- 4A : H muet + QU = [k] -->
       <div class="sec-hdr">H muet · QU = [k]</div>
-      <div class="consigne-box">
-        <div class="c-fr">Le « h » ne se prononce jamais en français. « Qu » se prononce toujours [k].</div>
-        <div class="c-en">The letter « h » is never pronounced in French. « Qu » is always pronounced [k].</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_p4a_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_p4a_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p4a_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">Le « h » ne se prononce jamais en français. « Qu » se prononce toujours [k].</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p4a_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">The letter « h » is never pronounced in French. « Qu » is always pronounced [k].</div></div>
       <div class="rule-box"><strong>H muet :</strong> Le H au début d'un mot ne se prononce pas.</div>
       <div class="word-row">
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4a_hotel.mp3')">🔊 hôtel [ohtel]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4a_homme.mp3')">🔊 homme [om]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4a_hopital.mp3')">🔊 hôpital [opital]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4a_horrible.mp3')">🔊 horrible [oribl]</button>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4a_hotel.mp3')" aria-label="Écouter">🔊</button><span>hôtel [ohtel]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4a_homme.mp3')" aria-label="Écouter">🔊</button><span>homme [om]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4a_hopital.mp3')" aria-label="Écouter">🔊</button><span>hôpital [opital]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4a_horrible.mp3')" aria-label="Écouter">🔊</button><span>horrible [oribl]</span></span>
       </div>
       <div class="rule-box" style="margin-top:10px"><strong>QU = [k] :</strong> La combinaison QU se prononce toujours [k], jamais [kw] comme en anglais.</div>
       <div class="word-row">
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4a_quatre.mp3')">🔊 quatre [katr]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4a_qui.mp3')">🔊 qui [ki]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4a_quinze.mp3')">🔊 quinze [kanz]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4a_quatorze.mp3')">🔊 quatorze [katorz]</button>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4a_quatre.mp3')" aria-label="Écouter">🔊</button><span>quatre [katr]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4a_qui.mp3')" aria-label="Écouter">🔊</button><span>qui [ki]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4a_quinze.mp3')" aria-label="Écouter">🔊</button><span>quinze [kanz]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4a_quatorze.mp3')" aria-label="Écouter">🔊</button><span>quatorze [katorz]</span></span>
       </div>
       <div class="consigne" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p4a_ex.mp3')" aria-label="Écouter">🔊</button></span><div>Écoute tous les exemples</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p4a_ex_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Listen to all the examples</div></div>
 
       <!-- 4B : R guttural + TH = [t] -->
       <div class="sec-hdr">R guttural · TH = [t]</div>
-      <div class="consigne-box">
-        <div class="c-fr">Le « r » français se prononce au fond de la gorge. « Th » se prononce [t], jamais comme en anglais.</div>
-        <div class="c-en">The French « r » is pronounced at the back of the throat. « Th » is pronounced [t], never like in English.</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_p4b_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_p4b_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p4b_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">Le « r » français se prononce au fond de la gorge. « Th » se prononce [t], jamais comme en anglais.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p4b_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">The French « r » is pronounced at the back of the throat. « Th » is pronounced [t], never like in English.</div></div>
       <div class="rule-box"><strong>R guttural :</strong> Prononce le R au fond de la gorge, pas avec la langue comme en anglais.</div>
       <div class="word-row">
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4b_travail.mp3')">🔊 travail</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4b_garage.mp3')">🔊 garage</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4b_carottes.mp3')">🔊 carottes</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4b_hiver.mp3')">🔊 hiver</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4b_printemps.mp3')">🔊 printemps</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4b_reserver.mp3')">🔊 réserver</button>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4b_travail.mp3')" aria-label="Écouter">🔊</button><span>travail</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4b_garage.mp3')" aria-label="Écouter">🔊</button><span>garage</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4b_carottes.mp3')" aria-label="Écouter">🔊</button><span>carottes</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4b_hiver.mp3')" aria-label="Écouter">🔊</button><span>hiver</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4b_printemps.mp3')" aria-label="Écouter">🔊</button><span>printemps</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4b_reserver.mp3')" aria-label="Écouter">🔊</button><span>réserver</span></span>
       </div>
       <div class="rule-box" style="margin-top:10px"><strong>TH = [t] :</strong> En français, TH se prononce comme un simple [t], pas comme le son anglais.</div>
       <div class="word-row">
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4b_the.mp3')">🔊 thé [té]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4b_theatre.mp3')">🔊 théâtre [téatr]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4b_cathedrale.mp3')">🔊 cathédrale [katedral]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4b_thon.mp3')">🔊 thon [ton]</button>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4b_the.mp3')" aria-label="Écouter">🔊</button><span>thé [té]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4b_theatre.mp3')" aria-label="Écouter">🔊</button><span>théâtre [téatr]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4b_cathedrale.mp3')" aria-label="Écouter">🔊</button><span>cathédrale [katedral]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4b_thon.mp3')" aria-label="Écouter">🔊</button><span>thon [ton]</span></span>
       </div>
       <div class="consigne" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p4b_ex.mp3')" aria-label="Écouter">🔊</button></span><div>Écoute tous les exemples</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p4b_ex_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Listen to all the examples</div></div>
 
       <!-- 4C : U = [ü] + UI = [wi] -->
       <div class="sec-hdr">U = [ü] · UI = [wi]</div>
-      <div class="consigne-box">
-        <div class="c-fr">« U » se prononce [ü] (comme dans « lune »). « UI » se prononce [wi] (comme « wee » en anglais).</div>
-        <div class="c-en">« U » is pronounced [ü] (like in « lune »). « UI » is pronounced [wi] (like "wee" in English).</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_p4c_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_p4c_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p4c_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">« U » se prononce [ü] (comme dans « lune »). « UI » se prononce [wi] (comme « wee » en anglais).</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p4c_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">« U » is pronounced [ü] (like in « lune »). « UI » is pronounced [wi] (like "wee" in English).</div></div>
       <div class="rule-box"><strong>U = [ü] :</strong> La voyelle « u » en français n'existe pas en anglais. Arrondis les lèvres et dis « u ».</div>
       <div class="word-row">
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_jus.mp3')">🔊 jus [jü]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_universite.mp3')">🔊 université</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_jupe.mp3')">🔊 jupe [jüp]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_musique.mp3')">🔊 musique</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_sur.mp3')">🔊 sur [sür]</button>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_jus.mp3')" aria-label="Écouter">🔊</button><span>jus [jü]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_universite.mp3')" aria-label="Écouter">🔊</button><span>université</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_jupe.mp3')" aria-label="Écouter">🔊</button><span>jupe [jüp]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_musique.mp3')" aria-label="Écouter">🔊</button><span>musique</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_sur.mp3')" aria-label="Écouter">🔊</button><span>sur [sür]</span></span>
       </div>
       <div class="rule-box" style="margin-top:10px"><strong>UI = [wi] :</strong> La combinaison UI se prononce comme « wee » en anglais.</div>
       <div class="word-row">
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_nuit.mp3')">🔊 nuit [nwi]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_lui.mp3')">🔊 lui [lwi]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_huile.mp3')">🔊 huile [wil]</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_cuire.mp3')">🔊 cuire</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_suivre.mp3')">🔊 suivre</button>
-        <button class="wbtn-sm" onclick="A('audio/alpha_p4c_puisje.mp3')">🔊 puis-je ?</button>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_nuit.mp3')" aria-label="Écouter">🔊</button><span>nuit [nwi]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_lui.mp3')" aria-label="Écouter">🔊</button><span>lui [lwi]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_huile.mp3')" aria-label="Écouter">🔊</button><span>huile [wil]</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_cuire.mp3')" aria-label="Écouter">🔊</button><span>cuire</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_suivre.mp3')" aria-label="Écouter">🔊</button><span>suivre</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p4c_puisje.mp3')" aria-label="Écouter">🔊</button><span>puis-je ?</span></span>
       </div>
       <div class="info-box" style="margin-top:10px">&#128161; Phrase-clé UI : <em>Puis-je cuire les huîtres avec l'huile pour lui cette nuit ?</em></div>
       <div class="consigne" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:8px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p4c_ex.mp3?v=2')" aria-label="Écouter">🔊</button></span><div>Répète la phrase-clé</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p4c_ex_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Repeat the key phrase</div></div>
@@ -596,14 +519,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 
     <!-- ══════════ TAB 5 — Les Sons Nasaux ════════════════════ -->
     <div id="tab5" class="tab-panel">
-      <div class="consigne-box">
-        <div class="c-fr">En français, certaines combinaisons de lettres produisent des sons nasaux. Regarde la vidéo.</div>
-        <div class="c-en">In French, certain letter combinations produce nasal sounds. Watch the video.</div>
-        <div class="audio-row">
-          <button class="abtn fr" onclick="A('audio/alpha_p5_consigne.mp3')">🔊 FR</button>
-          <button class="abtn en" onclick="A('audio/alpha_p5_consigne_en.mp3')">🔊 EN</button>
-        </div>
-      </div>
+      <div class="consigne-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/alpha_p5_consigne.mp3')" aria-label="Écouter">🔊</button></span><div class="c-fr">En français, certaines combinaisons de lettres produisent des sons nasaux. Regarde la vidéo.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/alpha_p5_consigne_en.mp3')" aria-label="English">🔊 EN</button></span><div class="c-en" style="margin-bottom:0">In French, certain letter combinations produce nasal sounds. Watch the video.</div></div>
 
       <!-- VIDEO EMBED -->
       <div class="video-wrap">
@@ -644,9 +560,9 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           <td>an · en · am · em</td>
           <td>
             <div class="word-row">
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_enfant.mp3')">🔊 enfant</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_temps.mp3')">🔊 temps</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_chambre.mp3')">🔊 chambre</button>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_enfant.mp3')" aria-label="Écouter">🔊</button><span>enfant</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_temps.mp3')" aria-label="Écouter">🔊</button><span>temps</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_chambre.mp3')" aria-label="Écouter">🔊</button><span>chambre</span></span>
             </div>
           </td>
         </tr>
@@ -655,10 +571,10 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           <td>in · im · ain · ein · un</td>
           <td>
             <div class="word-row">
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_pain.mp3')">🔊 pain</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_vin.mp3')">🔊 vin</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_main.mp3')">🔊 main</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_brun.mp3')">🔊 brun</button>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_pain.mp3')" aria-label="Écouter">🔊</button><span>pain</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_vin.mp3')" aria-label="Écouter">🔊</button><span>vin</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_main.mp3')" aria-label="Écouter">🔊</button><span>main</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_brun.mp3')" aria-label="Écouter">🔊</button><span>brun</span></span>
             </div>
           </td>
         </tr>
@@ -667,9 +583,9 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           <td>on · om</td>
           <td>
             <div class="word-row">
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_bon.mp3')">🔊 bon</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_maison.mp3')">🔊 maison</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_ombre.mp3')">🔊 ombre</button>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_bon.mp3')" aria-label="Écouter">🔊</button><span>bon</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_maison.mp3')" aria-label="Écouter">🔊</button><span>maison</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_ombre.mp3')" aria-label="Écouter">🔊</button><span>ombre</span></span>
             </div>
           </td>
         </tr>
@@ -678,9 +594,9 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
           <td>un · um</td>
           <td>
             <div class="word-row">
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_un.mp3')">🔊 un</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_parfum.mp3')">🔊 parfum</button>
-              <button class="wbtn-sm" onclick="A('audio/alpha_p5_lundi.mp3')">🔊 lundi</button>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_un.mp3')" aria-label="Écouter">🔊</button><span>un</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_parfum.mp3')" aria-label="Écouter">🔊</button><span>parfum</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px"><button class="t-play" onclick="A('audio/alpha_p5_lundi.mp3')" aria-label="Écouter">🔊</button><span>lundi</span></span>
             </div>
           </td>
         </tr>
