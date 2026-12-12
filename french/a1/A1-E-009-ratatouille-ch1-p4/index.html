@@ -312,6 +312,10 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 .qd-hint{font-size:13px;color:var(--slate);margin-top:6px;display:none}
 .qd-hint.show{display:block}
 .rec-wrap{margin-bottom:14px}
+/* Pilule audio des EXERCICES — même modèle que la leçon Alphabet (décision d'Eric 12/12 : pilule = exercices, 🔊 rond = consignes) */
+.wbtn-sm{border:2px solid var(--slate);background:var(--white);color:var(--dark);
+  border-radius:16px;padding:4px 12px;font-size:14px;font-family:Arial,sans-serif;
+  cursor:pointer;display:flex;align-items:center;gap:4px;min-height:36px}
 </style>
 </head>
 
@@ -686,7 +690,7 @@ var EXO_E = [
   {word:'français', pron:'fran·sè', file:'audio/A1-E-007_md_francais.mp3'}
 ];
 
-function repBtn(src) { return ' <button class="t-play" style="vertical-align:middle" onclick="A(\'' + src + '\')" aria-label="Écouter la bonne réponse">🔊</button>'; }
+function repBtn(src) { return ' <button class="wbtn-sm" style="display:inline-flex;vertical-align:middle;margin-left:6px" onclick="A(\'' + src + '\')" aria-label="Écouter la bonne réponse">🔊 Écouter</button>'; }
 
 function buildA() {
   return EXO_A.map(function(item, i) {
@@ -778,7 +782,7 @@ function ansD(i, k, btn) {
 function buildE() {
   return '<div class="md-grid">' + EXO_E.map(function(item) {
     return '<div class="md-card"><div class="md-info"><div class="md-word">' + esc(item.word) + '</div><div class="md-pron">[' + esc(item.pron) + ']</div></div>'
-      + '<button class="t-play" onclick="A(\'' + item.file + '\')" aria-label="Écouter ' + esc(item.word) + '">🔊</button></div>';
+      + '<button class="wbtn-sm" onclick="A(\'' + item.file + '\')" aria-label="Écouter ' + esc(item.word) + '">🔊</button></div>';
   }).join('') + '</div>';
 }
 
