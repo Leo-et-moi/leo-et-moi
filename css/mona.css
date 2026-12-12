@@ -1,0 +1,33 @@
+/* MONA — couleurs du codage de prononciation (voir js/mona.js et le skill
+   prononciation-couleur). Teintes foncées harmonisées (2026-08). */
+:root{
+  --aigu:#B8820A;--grave:#B5367A;--circ:#1A8A7A;--trema:#7B3FB5;
+  --cedille:#E8503A;--muet:#1E7B45;--liaison:#C0392B;--cf:#C0392B;--diff:#C4640A;
+}
+.ac-aigu{color:var(--aigu);font-weight:bold}
+.ac-grave{color:var(--grave);font-weight:bold}
+.ac-circ{color:var(--circ);font-weight:bold}
+.ac-trema{color:var(--trema);font-weight:bold}
+.ac-cedille{color:var(--cedille);font-weight:bold}
+.muet{color:var(--muet);font-weight:bold}
+.liaison{color:var(--liaison);font-weight:bold}
+.cf{color:var(--cf);font-weight:bold}
+.exc{color:var(--cf);font-weight:bold;text-decoration:underline;
+  text-decoration-thickness:2px;text-underline-offset:3px}
+.diff{color:var(--diff)}
+.diff[data-audio]{cursor:pointer}
+.d-pron{font-size:.68em;vertical-align:super;margin-left:1px;font-weight:normal}
+/* Étape « place les accents » : case NEUTRE (aucune couleur qui trahirait la réponse) */
+.acc-slot{display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.35em;padding:0 3px;margin:0 1px;line-height:1.3;
+  border:2px dashed #2C4A7C;border-radius:6px;color:#1B2845;font-weight:bold;
+  cursor:pointer;user-select:none}
+.acc-slot:focus-visible{outline:3px solid #2C4A7C;outline-offset:2px}
+.acc-slot.ok,.acc-slot.fixed{border-style:solid;border-color:var(--muet);
+  background:rgba(30,123,69,.13);color:var(--muet)}
+.acc-slot.wrong{border-style:solid;border-color:var(--liaison);
+  background:rgba(192,57,43,.13);color:var(--liaison)}
+/* Enchaînement consonantique : légende et exercices seulement (jamais dans le texte) */
+.ench{color:#2C4A7C;font-weight:bold}
+/* Mot insécable (voir MONA.render) */
+.mw{white-space:nowrap}

@@ -279,9 +279,44 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 .nav-icon{font-size:20px;line-height:1}
 .nav-label{font-size:10px;font-weight:bold;letter-spacing:.3px}
 </style>
-</head>
-<body data-item-id="A1-E-009">
 
+<link rel="stylesheet" href="/css/mona.css">
+<style>
+/* ═══ Ajouts 12/2026 : bandeau leçon, légende redessinée, réponses audio ═══ */
+.revoir{background:#FBF3E2;border:1px solid #D4920A;border-radius:12px;padding:12px 16px;margin:14px 0;font-size:16px;line-height:1.5}
+.revoir a{color:#2C4A7C;font-weight:bold}
+.revoir > .en{display:block;color:#4A6580;font-size:15px;margin-top:2px}
+.revoir .audio-row{margin-top:8px}
+.revoir .abtn.fr{border-color:#D4920A;color:#9A6A07}
+.instr-box .abtn.en{background:var(--slate);color:#fff;border-color:var(--slate)}
+.legend-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:10px 0 0;
+  padding:12px 16px;border:none;border-radius:12px;background:var(--coral);color:#fff;
+  font:bold 17px Arial,sans-serif;text-align:left;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.legend-toggle .lt-ico{font-size:24px;line-height:1}
+.legend-toggle .lt-txt{flex:1}
+.legend-toggle .lt-sub{display:block;font-weight:normal;font-size:14px;opacity:.95}
+.legend-toggle .lt-act{white-space:nowrap;background:rgba(255,255,255,.2);border-radius:16px;padding:4px 10px;font-size:14px}
+.legend-toggle:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
+.legend-box{margin-top:8px}
+.leg-sec{font-size:15px;font-weight:bold;color:var(--dark);margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--div)}
+.leg-sec:first-child{margin-top:0}
+.leg-sec .en{font-weight:normal;color:var(--slate);font-size:13px}
+.leg-sub{margin-left:28px}
+.leg-txt .ex{display:block;margin-top:2px}
+.exo-instr{background:rgba(232,80,58,.08);border-left:4px solid var(--coral);border-radius:8px;padding:10px 12px;margin:6px 0 12px}
+.exo-instr > .fr{font-size:15px;color:var(--text)}
+.exo-instr > .en{font-size:13px;color:var(--slate);margin:2px 0 8px}
+.exo-instr .abtn.fr{border-color:var(--coral);color:var(--coral)}
+.rep-spk{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:16px;
+  min-height:36px;padding:4px 12px;font-size:14px;font-weight:bold;cursor:pointer;margin-left:6px}
+.qd-opt.show-ok:not(:disabled),.qd-opt.sel-ok:not(:disabled){cursor:pointer}
+.qd-hint{font-size:13px;color:var(--slate);margin-top:6px;display:none}
+.qd-hint.show{display:block}
+.rec-wrap{margin-bottom:14px}
+</style>
+</head>
+
+<body data-item-id="A1-E-009">
 
 <header class="top-bar">
   <a href="../" class="back-btn" aria-label="Retour">←</a>
@@ -290,11 +325,15 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 </header>
 
 <main class="main" id="mainContent">
-  <div style="background:#FBF3E2;border:1px solid #D4920A;border-radius:12px;padding:12px 16px;margin:14px 0;font-size:16px;line-height:1.5">📖 Avant de commencer, revois la leçon : <a href="/french/a1/00-alphabet/index.html" style="color:#2C4A7C;font-weight:bold">L&#39;alphabet et la prononciation</a> · <span style="color:#5a6b7b">Before you start, review the lesson.</span></div>
+  <div class="revoir">📖 Avant de commencer, revois la leçon&nbsp;: <a href="/french/a1/00-alphabet/index.html">L'alphabet et la prononciation</a>
+    <span class="en">Before you start, review the lesson.</span>
+    <div class="audio-row">
+      <button class="abtn fr" onclick="A('audio/pro_revoir.mp3')">🔊&nbsp;FR</button>
+      <button class="abtn en" onclick="A('audio/pro_revoir_en.mp3')">🔊&nbsp;EN</button>
+    </div>
+  </div>
 
-  <!-- ══════════════════════════════════════════════════════════
-       EN-TÊTE
-  ══════════════════════════════════════════════════════════════ -->
+  <!-- ══════════════════ EN-TÊTE ══════════════════ -->
   <div class="hdr">
     <div><span class="hdr-chip">A1</span></div>
     <div class="hdr-series">
@@ -308,129 +347,63 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       <div class="instr-en">Follow the four steps in order: place the accents, read while listening, record yourself, then do the exercises.</div>
       <div class="audio-row">
         <button class="abtn fr" onclick="A('audio/A1-E-007_intro.mp3')">🔊&nbsp;FR</button>
-        
+        <button class="abtn en" onclick="A('audio/pro_intro_en.mp3')">🔊&nbsp;EN</button>
       </div>
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════════════════════
-       LÉGENDE
-  ══════════════════════════════════════════════════════════════ -->
-  <div class="leg-quick" aria-label="Légende des couleurs">
-    <span class="ac-aigu" title="accent aigu">é</span>
-    <span class="ac-grave" title="accent grave">è&nbsp;à&nbsp;ù</span>
-    <span class="ac-circ" title="accent circonflexe">ê</span>
-    <span class="ac-trema" title="tréma">ë</span>
-    <span class="ac-cedille" title="cédille">ç</span>
-    <span class="muet" title="lettre muette">s</span>
-    <span class="liaison" title="liaison">s&#x203F;</span>
-    <span class="diff" title="mot difficile">mot</span>
-  </div>
-  <button class="legend-toggle" onclick="toggleLeg()" id="legToggle" aria-expanded="false">
-    <span id="legLabel">&#128266; Consigne&nbsp;&middot;&nbsp;Instruction &mdash; &eacute;couter les accents&nbsp;&middot;&nbsp;Afficher / Show &#9662;</span>
+  <!-- ══════════════════ LÉGENDE (pliable : page d'exercice) ══════════════════ -->
+  <button class="legend-toggle" id="legToggle" aria-expanded="false" aria-controls="legBox">
+    <span class="lt-ico" aria-hidden="true">🎨</span>
+    <span class="lt-txt">Légende des couleurs<span class="lt-sub">Colour key</span></span>
+    <span class="lt-act" id="legAct">Afficher / Show ▾</span>
   </button>
-  <div class="legend-box" id="legBox" role="region" aria-label="Explication des couleurs">
-    <div class="leg-row">
-      <span class="leg-sw" style="background:var(--aigu)"></span>
-      <span class="leg-txt"><strong class="ac-aigu">e accent aigu</strong> se prononce «&nbsp;é&nbsp;». Ex.&nbsp;: préparé, échange.</span>
-      <button class="spk" onclick="A('audio/A1-E-007_leg_aigu.mp3')" aria-label="Écouter">🔊</button>
-    </div>
-    <div class="leg-row">
-      <span class="leg-sw" style="background:var(--grave)"></span>
-      <span class="leg-txt"><strong class="ac-grave">e accent grave</strong> se prononce «&nbsp;è&nbsp;». Ex.&nbsp;: mère, père. <em>à</em> et <em>ù</em> ne changent pas la prononciation.</span>
-      <button class="spk" onclick="A('audio/A1-E-007_leg_grave.mp3')" aria-label="Écouter">🔊</button>
-    </div>
-    <div class="leg-row">
-      <span class="leg-sw" style="background:var(--circ)"></span>
-      <span class="leg-txt"><strong class="ac-circ">e accent circonflexe</strong> se prononce «&nbsp;ê&nbsp;». Ex.&nbsp;: même. â, ô, î ne changent pas la prononciation.</span>
-      <button class="spk" onclick="A('audio/A1-E-007_leg_circ.mp3')" aria-label="Écouter">🔊</button>
-    </div>
-    <div class="leg-row">
-      <span class="leg-sw" style="background:var(--trema)"></span>
-      <span class="leg-txt"><strong class="ac-trema">e, i, u tréma</strong> (ë, ï, ü) : les syllabes se séparent. Ex.&nbsp;: Noël, maïs.</span>
-      <button class="spk" onclick="A('audio/A1-E-007_leg_trema.mp3')" aria-label="Écouter">🔊</button>
-    </div>
-    <div class="leg-row">
-      <span class="leg-sw" style="background:var(--cedille)"></span>
-      <span class="leg-txt"><strong class="ac-cedille">c cédille</strong> «&nbsp;ç&nbsp;» se prononce «&nbsp;s&nbsp;». Ex.&nbsp;: français, leçon.</span>
-      <button class="spk" onclick="A('audio/A1-E-007_leg_cedille.mp3')" aria-label="Écouter">🔊</button>
-    </div>
-    <div class="leg-row">
-      <span class="leg-sw" style="background:var(--muet)"></span>
-      <span class="leg-txt"><strong class="muet">Lettre muette</strong>&nbsp;: en vert gras, on ne la prononce pas. Ex.&nbsp;: le «&nbsp;s&nbsp;» de «&nbsp;bas&nbsp;».</span>
-      <button class="spk" onclick="A('audio/A1-E-007_leg_muet.mp3')" aria-label="Écouter">🔊</button>
-    </div>
-    <div class="leg-row">
-      <span class="leg-sw" style="background:var(--liaison)"></span>
-      <span class="leg-txt"><strong class="liaison">Liaison</strong>&nbsp;: en rouge gras avec &#x203F;. On prononce la consonne. Ex.&nbsp;: nous&#x203F;avons.</span>
-      <button class="spk" onclick="A('audio/A1-E-007_leg_liaison.mp3')" aria-label="Écouter">🔊</button>
-    </div>
-    <div class="leg-row">
-      <span class="leg-sw" style="background:var(--diff)"></span>
-      <span class="leg-txt"><strong class="diff">Mot difficile</strong>&nbsp;: en orange avec sa prononciation entre crochets — clique pour écouter. Ex.&nbsp;: les&#x203F;yeux [zieu].</span>
-      <button class="spk" onclick="A('audio/A1-E-007_leg_difficile.mp3')" aria-label="Écouter">🔊</button>
-    </div>
-  </div>
+  <div class="legend-box" id="legBox" role="region" aria-label="Légende des couleurs"><!-- rempli par le script --></div>
 
-  <!-- ══════════════════════════════════════════════════════════
-       STEPS PILLS
-  ══════════════════════════════════════════════════════════════ -->
+  <!-- ══════════════════ ÉTAPES ══════════════════ -->
   <div class="steps-nav" role="tablist">
-    <button class="step-pill active" id="pill1" onclick="goStep(1)" role="tab" aria-selected="true">
-      1<span class="pill-label">Accents</span>
-    </button>
-    <button class="step-pill" id="pill2" onclick="goStep(2)" role="tab" aria-selected="false">
-      2<span class="pill-label">Écouter</span>
-    </button>
-    <button class="step-pill" id="pill3" onclick="goStep(3)" role="tab" aria-selected="false">
-      3<span class="pill-label">Enregistrer</span>
-    </button>
-    <button class="step-pill" id="pill4" onclick="goStep(4)" role="tab" aria-selected="false">
-      4<span class="pill-label">Exercices</span>
-    </button>
+    <button class="step-pill active" id="pill1" onclick="goStep(1)" role="tab" aria-selected="true">1<span class="pill-label">Accents</span></button>
+    <button class="step-pill" id="pill2" onclick="goStep(2)" role="tab" aria-selected="false">2<span class="pill-label">Écouter</span></button>
+    <button class="step-pill" id="pill3" onclick="goStep(3)" role="tab" aria-selected="false">3<span class="pill-label">Enregistrer</span></button>
+    <button class="step-pill" id="pill4" onclick="goStep(4)" role="tab" aria-selected="false">4<span class="pill-label">Exercices</span></button>
   </div>
 
-  <!-- ══════════════════════════════════════════════════════════
-       ÉTAPE 1 — PLACE LES ACCENTS
-  ══════════════════════════════════════════════════════════════ -->
+  <!-- ══════════════════ ÉTAPE 1 — PLACE LES ACCENTS ══════════════════ -->
   <section class="etape show" id="e1" role="tabpanel">
     <div class="etape-hdr">
       <span class="etape-num">Étape&nbsp;1</span>
       <span class="etape-title">Place les accents&nbsp;·&nbsp;Add the missing accents to the passage</span>
     </div>
     <div class="instr-box">
-      <div class="instr-fr">À toi de placer les <b>accents</b>&nbsp;: tape sur chaque lettre colorée, elle change (e &rarr; é &rarr; è &rarr; ê&hellip;). Arrête-toi sur le bon accent, puis clique sur «&nbsp;Vérifier&nbsp;». Pas besoin de clavier&nbsp;! Les autres couleurs sont déjà là (vert = pour les lettres muettes, rouge = pour les liaisons).</div>
-      <div class="instr-en">Your job: place the <b>accents</b>. Tap each coloured letter, it cycles (e &rarr; é &rarr; è &rarr; ê&hellip;). Stop on the right one, then click «&nbsp;Check&nbsp;». No keyboard needed! The other colours are already there (green = silent letters, red = liaisons).</div>
+      <div class="instr-fr">À toi de placer les <b>accents</b>&nbsp;: tape sur chaque lettre encadrée, elle change (e &rarr; é &rarr; è &rarr; ê&hellip;). Arrête-toi sur le bon accent, puis clique sur «&nbsp;Vérifier&nbsp;». Pas besoin de clavier&nbsp;! Les autres couleurs sont déjà là (vert = lettres muettes, rouge = lettres à prononcer, orange = mots difficiles).</div>
+      <div class="instr-en">Your job: place the <b>accents</b>. Tap each boxed letter, it cycles (e &rarr; é &rarr; è &rarr; ê&hellip;). Stop on the right one, then click «&nbsp;Check&nbsp;». No keyboard needed! The other colours are already there (green = silent letters, red = letters to pronounce, orange = tricky words).</div>
       <div class="audio-row">
-        <button class="abtn fr" onclick="A('audio/A1-E-007_e1.mp3')">🔊&nbsp;FR</button>
-        
+        <button class="abtn fr" onclick="A('audio/pro_e1.mp3')">🔊&nbsp;FR</button>
+        <button class="abtn en" onclick="A('audio/pro_e1_en.mp3')">🔊&nbsp;EN</button>
       </div>
     </div>
-    <div class="text-block" id="text-step1"><!-- filled by JS --></div>
+    <div class="text-block" id="text-step1"><!-- rempli par le script --></div>
     <div class="verify-bar">
       <button class="btn-verify" onclick="verifyAccents()">✓ Vérifier · Check</button>
       <button class="btn-correct" onclick="showCorrection()">Correction</button>
     </div>
-    <div class="score-msg" id="scoreMsg" style="display:none"></div>
+    <div class="score-msg" id="scoreMsg" style="display:none" aria-live="polite"></div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════════
-       ÉTAPE 2 — LIS EN ÉCOUTANT
-  ══════════════════════════════════════════════════════════════ -->
+  <!-- ══════════════════ ÉTAPE 2 — LIS EN ÉCOUTANT ══════════════════ -->
   <section class="etape" id="e2" role="tabpanel">
     <div class="etape-hdr">
       <span class="etape-num">Étape&nbsp;2</span>
       <span class="etape-title">Lis en écoutant&nbsp;·&nbsp;Read while listening</span>
     </div>
     <div class="instr-box">
-      <div class="instr-fr">Écoute l'audio (&#9654; / &#10073;&#10073;) et lis à haute voix en même temps. <b style="color:var(--muet)">Ne prononce pas</b> les lettres vertes. <b style="color:var(--liaison)">Prononce la liaison</b> rouge (&#8255;). Les accents colorés t'aident à bien prononcer. <b style="color:var(--diff)">La couleur orange</b> signale les mots difficiles.</div>
-      <div class="instr-en">Play the audio (&#9654; / &#10073;&#10073;) and read aloud at the same time. <b style="color:var(--muet)">Do not pronounce</b> the green letters. <b style="color:var(--liaison)">Do pronounce</b> the red liaison (&#8255;). The coloured accents help you pronounce correctly. <b style="color:var(--diff)">Orange</b> marks the tricky words.</div>
+      <div class="instr-fr">Écoute l'audio (&#9654; / &#10073;&#10073;) et lis à haute voix en même temps. <b style="color:var(--muet)">Ne prononce pas</b> les lettres vertes. <b style="color:var(--liaison)">Prononce les lettres rouges</b>&nbsp;: les consonnes finales C, R, F, L et les liaisons (&#8255;). Les accents colorés t'aident à bien prononcer. <b style="color:var(--diff)">La couleur orange</b> signale les mots difficiles.</div>
+      <div class="instr-en">Play the audio (&#9654; / &#10073;&#10073;) and read aloud at the same time. <b style="color:var(--muet)">Do not pronounce</b> the green letters. <b style="color:var(--liaison)">Do pronounce the red letters</b>: final C, R, F, L and liaisons (&#8255;). The coloured accents help you pronounce correctly. <b style="color:var(--diff)">Orange</b> marks the tricky words.</div>
       <div class="audio-row">
-        <button class="abtn fr" onclick="A('audio/A1-E-007_e2.mp3')">🔊&nbsp;FR</button>
-        
+        <button class="abtn fr" onclick="A('audio/pro_e2.mp3')">🔊&nbsp;FR</button>
+        <button class="abtn en" onclick="A('audio/pro_e2_en.mp3')">🔊&nbsp;EN</button>
       </div>
     </div>
-    <div class="text-block" id="text-step2"><!-- filled by JS --></div>
     <div class="player-wrap">
       <div class="player-top">
         <button class="play-btn" id="playBtn" onclick="togglePlay()" aria-label="Lecture / Pause">▶</button>
@@ -438,16 +411,11 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       </div>
       <input type="range" class="seek-bar" id="seekBar" value="0" min="0" max="100" step="0.1"
              oninput="seekTo(this.value)" aria-label="Position dans l'audio">
-      <div class="nav-bar">
-        <button class="nav-btn" id="prevParaBtn" onclick="prevPara()" disabled aria-label="Paragraphe précédent">← Paragraphe préc.</button>
-        <button class="nav-btn" id="nextParaBtn" onclick="nextPara()" aria-label="Paragraphe suivant">Paragraphe suiv. →</button>
-      </div>
     </div>
+    <div class="text-block" id="text-step2"><!-- rempli par le script --></div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════════
-       ÉTAPE 3 — ENREGISTRE-TOI
-  ══════════════════════════════════════════════════════════════ -->
+  <!-- ══════════════════ ÉTAPE 3 — ENREGISTRE-TOI ══════════════════ -->
   <section class="etape" id="e3" role="tabpanel">
     <div class="etape-hdr">
       <span class="etape-num">Étape&nbsp;3</span>
@@ -458,25 +426,21 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       <div class="instr-en">Read the text aloud and record yourself. Listen back, then download your recording and send it to your teacher.</div>
       <div class="audio-row">
         <button class="abtn fr" onclick="A('audio/A1-E-007_e3.mp3')">🔊&nbsp;FR</button>
-        
+        <button class="abtn en" onclick="A('audio/pro_e3_en.mp3')">🔊&nbsp;EN</button>
       </div>
     </div>
-    <div class="text-block" id="text-step3"><!-- filled by JS --></div>
     <div class="rec-wrap">
-      <button class="btn-record idle" id="recBtn" onclick="toggleRecord()">
-        🔴&nbsp;Enregistrer&nbsp;·&nbsp;Record
-      </button>
+      <button class="btn-record idle" id="recBtn" onclick="toggleRecord()">🔴&nbsp;Enregistrer&nbsp;·&nbsp;Record</button>
       <div class="rec-controls" id="recControls" style="display:none">
         <button class="btn-listen" onclick="listenBack()">▶ Réécouter · Listen</button>
         <button class="btn-dl" onclick="downloadRec()">⬇ Télécharger · Download</button>
       </div>
       <p class="rec-note">🎤 Le navigateur demandera l'accès au microphone.&nbsp;·&nbsp;The browser will ask for mic access.</p>
     </div>
+    <div class="text-block" id="text-step3"><!-- rempli par le script --></div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════════
-       ÉTAPE 4 — EXERCICES
-  ══════════════════════════════════════════════════════════════ -->
+  <!-- ══════════════════ ÉTAPE 4 — EXERCICES ══════════════════ -->
   <section class="etape" id="e4" role="tabpanel">
     <div class="etape-hdr">
       <span class="etape-num">Étape&nbsp;4</span>
@@ -487,41 +451,60 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       <div class="instr-en">Click the right answer. Each exercise checks itself.</div>
       <div class="audio-row">
         <button class="abtn fr" onclick="A('audio/A1-E-007_e4.mp3')">🔊&nbsp;FR</button>
-        
+        <button class="abtn en" onclick="A('audio/pro_e4_en.mp3')">🔊&nbsp;EN</button>
       </div>
     </div>
 
     <div class="exo">
       <div class="exo-title">Exercice&nbsp;<span>A</span> — Muet ou prononcé&nbsp;?</div>
-      <div class="exo-sub">La lettre en rouge — muette ou prononcée dans ce contexte&nbsp;?</div>
-      <div id="exoA"><!-- filled by JS --></div>
+      <div class="exo-instr">
+        <div class="fr">La lettre en rouge est-elle muette ou prononcée dans ce contexte&nbsp;?</div>
+        <div class="en">Is the red letter silent or pronounced in this context?</div>
+        <div class="audio-row"><button class="abtn fr" onclick="A('audio/pro_exA.mp3')">🔊&nbsp;FR</button><button class="abtn en" onclick="A('audio/pro_exA_en.mp3')">🔊&nbsp;EN</button></div>
+      </div>
+      <div id="exoA"></div>
     </div>
 
     <div class="exo">
       <div class="exo-title">Exercice&nbsp;<span>B</span> — Liaisons</div>
-      <div class="exo-sub">Clique sur l'espace entre les deux mots pour placer &#x203F;, puis choisis le son.</div>
-      <div id="exoB"><!-- filled by JS --></div>
+      <div class="exo-instr">
+        <div class="fr">Clique sur l'espace entre les deux mots pour placer &#x203F;, puis choisis le son.</div>
+        <div class="en">Click the space between the two words to place &#x203F;, then choose the sound.</div>
+        <div class="audio-row"><button class="abtn fr" onclick="A('audio/pro_exB.mp3')">🔊&nbsp;FR</button><button class="abtn en" onclick="A('audio/pro_exB_en.mp3')">🔊&nbsp;EN</button></div>
+      </div>
+      <div id="exoB"></div>
     </div>
 
     <div class="exo">
-      <div class="exo-title">Exercice&nbsp;<span>C</span> — Type de liaison</div>
-      <div class="exo-sub">La liaison est-elle obligatoire, interdite ou facultative&nbsp;?</div>
-      <div id="exoC"><!-- filled by JS --></div>
+      <div class="exo-title">Exercice&nbsp;<span>C</span> — Liaison ou enchaînement&nbsp;?</div>
+      <div class="exo-instr">
+        <div class="fr">Liaison obligatoire, interdite, facultative — ou enchaînement&nbsp;?</div>
+        <div class="en">Required, forbidden or optional liaison — or linking?</div>
+        <div class="audio-row"><button class="abtn fr" onclick="A('audio/pro_exC.mp3')">🔊&nbsp;FR</button><button class="abtn en" onclick="A('audio/pro_exC_en.mp3')">🔊&nbsp;EN</button></div>
+      </div>
+      <div id="exoC"></div>
     </div>
 
     <div class="exo">
       <div class="exo-title">Exercice&nbsp;<span>D</span> — Homophones</div>
-      <div class="exo-sub">Quel mot se prononce pareil&nbsp;?</div>
-      <div id="exoD"><!-- filled by JS --></div>
+      <div class="exo-instr">
+        <div class="fr">Quel mot se prononce pareil&nbsp;? Clique sur la réponse verte pour l'écouter.</div>
+        <div class="en">Which word sounds the same? Click the green answer to hear it.</div>
+        <div class="audio-row"><button class="abtn fr" onclick="A('audio/pro_exD.mp3')">🔊&nbsp;FR</button><button class="abtn en" onclick="A('audio/pro_exD_en.mp3')">🔊&nbsp;EN</button></div>
+      </div>
+      <div id="exoD"></div>
     </div>
 
     <div class="exo">
       <div class="exo-title">Exercice&nbsp;<span>E</span> — Mots difficiles</div>
-      <div class="exo-sub">Clique sur 🔊 pour entendre chaque mot.</div>
-      <div id="exoE"><!-- filled by JS --></div>
+      <div class="exo-instr">
+        <div class="fr">Clique sur 🔊 pour entendre chaque mot, puis répète chaque mot à voix haute.</div>
+        <div class="en">Click 🔊 to hear each word, then repeat each word aloud.</div>
+        <div class="audio-row"><button class="abtn fr" onclick="A('audio/pro_exE.mp3')">🔊&nbsp;FR</button><button class="abtn en" onclick="A('audio/pro_exE_en.mp3')">🔊&nbsp;EN</button></div>
+      </div>
+      <div id="exoE"></div>
     </div>
 
-    
     <button class="done-btn" id="doneBtn" onclick="exerciceTermine()">
       ✅ Exercice terminé — clique ici&nbsp;·&nbsp;Exercise finished — click here
     </button>
@@ -529,340 +512,153 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       Bravo&nbsp;! 🎉<br>Exercice complété.&nbsp;·&nbsp;Great job! Exercise completed.
     </div>
   </section>
-
 </main>
 
-
 <nav class="bottom-nav" aria-label="Navigation principale">
-  <a href="/french/a1/" class="nav-item">
-    <span class="nav-icon">🏠</span>
-    <span class="nav-label">A1</span>
-  </a>
-  <a href="#" class="nav-item">
-    <span class="nav-icon">📚</span>
-    <span class="nav-label">Leçons</span>
-  </a>
-  <a href="#" class="nav-item active" aria-current="page">
-    <span class="nav-icon">🗣️</span>
-    <span class="nav-label">Pronon.</span>
-  </a>
-  <a href="#" class="nav-item">
-    <span class="nav-icon">⭐</span>
-    <span class="nav-label">Progrès</span>
-  </a>
+  <a href="/french/a1/" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">A1</span></a>
+  <a href="#" class="nav-item"><span class="nav-icon">📚</span><span class="nav-label">Leçons</span></a>
+  <a href="#" class="nav-item active" aria-current="page"><span class="nav-icon">🗣️</span><span class="nav-label">Pronon.</span></a>
+  <a href="#" class="nav-item"><span class="nav-icon">⭐</span><span class="nav-label">Progrès</span></a>
 </nav>
 
+<script src="/js/mona.js"></script>
 <script>
 'use strict';
-
-/* ═══════════════════════════════════════════════════════════════
-   AUDIO — AUCUNE VOIX SYNTHÉTIQUE. Tous les audios sont des MP3
-   enregistrés par Eric. Jamais de voix synthétique.
-   Chemins audio relatifs au fichier HTML (dossier audio/).
-   ─ Fichiers partagés depuis A1-E-007 : voir CONTENU_POUR_OPUS.md
-   ─ Nouveaux fichiers p.4 : p4_titre.mp3, p4_md_*.mp3
-═══════════════════════════════════════════════════════════════ */
-let _aud = null, _audSrc = '';
+/* AUDIO — aucune voix synthétique : tous les audios sont des MP3 enregistrés par Eric. */
+var _aud = null, _audSrc = '';
 function A(src) {
   if (!src) return;
   if (_aud) {
     if (_audSrc === src) { if (_aud.paused) { _aud.play().catch(function(){}); } else { _aud.pause(); } return; }
     _aud.pause();
   }
-  _aud = new Audio(src);
-  _audSrc = src;
+  _aud = new Audio(src); _audSrc = src;
   _aud.play().catch(function(){});
 }
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
-/* ═══════════════════════════════════════════════════════════════
-   STEP NAVIGATION
-═══════════════════════════════════════════════════════════════ */
-var _step = 1;
+/* ═══ NAVIGATION ENTRE ÉTAPES ═══ */
 function goStep(n) {
-  _step = n;
   [1,2,3,4].forEach(function(i) {
-    var sec = document.getElementById('e'+i);
-    var pill = document.getElementById('pill'+i);
+    var sec = document.getElementById('e'+i), pill = document.getElementById('pill'+i);
     sec.classList.toggle('show', i===n);
     pill.classList.toggle('active', i===n);
     pill.setAttribute('aria-selected', i===n ? 'true' : 'false');
   });
   window.scrollTo({top:0, behavior:'smooth'});
-  if (n===2) highlightPara();
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   LEGEND TOGGLE
-═══════════════════════════════════════════════════════════════ */
-function toggleLeg() {
-  var box = document.getElementById('legBox');
-  var lbl = document.getElementById('legLabel');
-  var btn = document.getElementById('legToggle');
-  var open = box.classList.toggle('show');
-  lbl.innerHTML = '&#128266; Consigne&nbsp;&middot;&nbsp;Instruction &mdash; &eacute;couter les accents&nbsp;&middot;&nbsp;' + (open ? 'Masquer / Hide &#9652;' : 'Afficher / Show &#9662;');
-  btn.setAttribute('aria-expanded', open);
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   TEXT PARSER — CODED NOTATION → HTML
-   Notation :
-     {x}        → lettre muette (x = la lettre)
-     ^C‿^       → liaison (C‿ entre chevrons, ‿ = U+203F)
-     <mot|pron> → mot difficile (mot peut contenir {x})
-     é è ê…     → accent coloré / slot interactif (step 1)
-═══════════════════════════════════════════════════════════════ */
-var AC_TYPE = {
-  'é':'aigu','É':'aigu',
-  'è':'grave','à':'grave','ù':'grave',
-  'È':'grave','À':'grave','Ù':'grave',
-  'ê':'circ','â':'circ','û':'circ','î':'circ','ô':'circ',
-  'Ê':'circ','Â':'circ','Û':'circ','Î':'circ','Ô':'circ',
-  'ë':'trema','ï':'trema',
-  'ç':'cedille','Ç':'cedille',
-  'œ':'ligature','Œ':'ligature'
-};
-var AC_CYCLE = {
-  'é':['è','ê','e','é'],  // é
-  'è':['é','ê','e','è'],  // è
-  'ê':['é','è','e','ê'],  // ê
-  'É':['È','Ê','E','É'],  // É
-  'à':['a','â','à'],           // à
-  'â':['à','a','â'],           // â
-  'ç':['c','ç'],                     // ç
-  'Ç':['C','Ç'],                     // Ç
-  'ù':['u','ù'],                     // ù
-  'Ù':['U','Ù'],                     // Ù
-  'œ':['oe','œ']                     // œ
-};
-
-var SLOTS = {};
-var _sn = 0;
-var _verified = false;
-
-function esc(s) {
-  return String(s)
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;');
-}
-
-function mkSlot(ch) {
-  var type = AC_TYPE[ch];
-  var cycle = AC_CYCLE[ch];
-  if (!cycle) { return '<span class="ac-'+type+'">'+esc(ch)+'</span>'; }
-  var ci = cycle.indexOf(ch);
-  var si;
-  do { si = Math.floor(Math.random()*cycle.length); } while(si===ci && cycle.length>1);
-  var id = 's'+(_sn++);
-  SLOTS[id] = {correct:ch, cycle:cycle, idx:si};
-  return '<span class="acc-slot '+type+'" id="'+id+'" onclick="tap(\''+id+'\')" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\'||event.key===\' \')tap(\''+id+'\')">'+esc(cycle[si])+'</span>';
-}
-
-function mkColor(ch) {
-  var type = AC_TYPE[ch];
-  return type ? '<span class="ac-'+type+'">'+esc(ch)+'</span>' : esc(ch);
-}
-
-function parseInner(s, step1) {
-  var h='', i=0;
-  while(i<s.length) {
-    if(s[i]==='{') {
-      var j=s.indexOf('}',i+1);
-      if(j!==-1) { h+='<span class="muet">'+esc(s.slice(i+1,j))+'</span>'; i=j+1; continue; }
-    }
-    var ch=s[i];
-    h += AC_TYPE[ch] ? (step1 ? mkSlot(ch) : mkColor(ch)) : esc(ch);
-    i++;
-  }
-  return h;
-}
-
-var MD_AUDIO = {
-  'auteur':'audio/p4_md_auteur.mp3',
-  'plusieurs':'audio/p4_md_plusieurs.mp3',
-  'émotion':'audio/p4_md_emotion.mp3',
-  'professeur':'audio/p4_md_professeur.mp3',
-  'sciences':'audio/p4_md_sciences.mp3',
-  'naturelles':'audio/p4_md_naturelles.mp3',
-  'humain':'audio/p4_md_humain.mp3',
-  'particulier':'audio/p4_md_particulier.mp3',
-  'matière':'audio/p4_md_matiere.mp3',
-  'fier':'audio/p4_md_fier.mp3',
-  'dépêche-toi':'audio/p4_md_depechetoi.mp3',
-  'emmener':'audio/p4_md_emmener.mp3',
-  'aéroport':'audio/p4_md_aeroport.mp3',
-  "t'inquiète":'audio/p4_md_tinquiete.mp3',
-  'preniez':'audio/p4_md_preniez.mp3',
-  'liasse':'audio/p4_md_liasse.mp3',
-  'économisé':'audio/p4_md_economise.mp3',
-  "aujourd'hui":'audio/A1-E-007_md_aujourdhui.mp3',
-  'sœur':'audio/A1-E-007_md_soeur.mp3',
-  'français':'audio/A1-E-007_md_francais.mp3'
-};
-
-function getMdKey(mot) {
-  return mot.replace(/\{([^}]+)\}/g,'$1').toLowerCase().trim();
-}
-
-function parseCoded(str, step1, noAudio) {
-  var h='', i=0;
-  while(i<str.length) {
-    // <mot|pron> mot difficile
-    if(str[i]==='<') {
-      var pi=str.indexOf('|',i+1), ci=str.indexOf('>',i+1);
-      if(pi!==-1 && ci!==-1 && pi<ci) {
-        var mot=str.slice(i+1,pi), pron=str.slice(pi+1,ci);
-        var key=getMdKey(mot);
-        var src=MD_AUDIO[key]||'';
-        var inner=parseInner(mot,step1);
-        var onclick=(!noAudio && src)?' onclick="A(this.dataset.audio)"':'';
-        var data=(!noAudio && src)?' data-audio="'+src+'"':'';
-        var cls='diff'+(noAudio?' noaudio':'');
-        h+='<span class="'+cls+'"'+data+onclick+'>'+inner+'<span class="d-pron"> ['+esc(pron)+']</span></span>';
-        i=ci+1; continue;
-      }
-    }
-    // {x} muet
-    if(str[i]==='{') {
-      var j=str.indexOf('}',i+1);
-      if(j!==-1) { h+='<span class="muet">'+esc(str.slice(i+1,j))+'</span>'; i=j+1; continue; }
-    }
-    // ^C‿^ liaison (‿ = U+203F inside the carets)
-    if(str[i]==='^') {
-      var k=str.indexOf('^',i+1);
-      if(k!==-1) { h+='<span class="liaison">'+esc(str.slice(i+1,k))+'</span>'; i=k+1; continue; }
-    }
-    var ch=str[i];
-    h += AC_TYPE[ch] ? (step1 ? mkSlot(ch) : mkColor(ch)) : esc(ch);
-    i++;
-  }
-  return h;
-}
-
-/* Coded text — 7 paragraphs
-   Undertie = U+203F (&#x203F;) used directly inside ^…^ for liaison */
+/* ═══ TEXTE CODÉ (skill prononciation-couleur, affiché par js/mona.js) ═══ */
 var PARAS = [
-  "Mon père Arthur es{t} poète. I^l‿^e^st‿^<auteur|o\xb7teur> de <plusieurs|plu\xb7zyeur> livre{s}. I^l‿^a écri{t} douze livre{s} sur le mariage, la douleur, le courage e{t} la beauté. I^l‿^exprime beaucou{p} d'<émotion|é\xb7mo\xb7syon> dan{s} se{s} douze livre{s}.",
-  "Ma mère es{t} <professeur|pro\xb7fe\xb7seur> de <sciences|syans> <naturelles|na\xb7tu\xb7rel>. Elle étudie le cor{ps} <humain|u\xb7man>, en <particulier|par\xb7ti\xb7ku\xb7lyé> le ventre. Se^s‿^étude{s} concern{ent} la présence de <matière|ma\xb7tyèr> dan{s} le cor{ps} <humain|u\xb7man>.",
-  "Je sui{s} trè{s} <fier|fyé> de me{s} parent{s}. Ça fai{t} 40 an{s} qu'il{s} son{t} marié{s} cette année. Me{s} parent{s} sav{ent} parler françai{s}. Il{s} nou{s} parl{ent} en françai{s} pour qu'on pratique.",
-  "Mon père entre dan{s} ma chambre, il me regarde. Voi{s} que je ne sui{s} pa{s} encore habillé. Daniel, <dépêche-toi|dé\xb7pèsh\xb7twa> ! Nou{s} voulon{s} vou^s‿^<emmener|am\xb7né> à l'<aéropor{t}|a\xb7é\xb7ro\xb7por>. Je sui^s‿^obligé d'aller au bureau <aujourd'hui|o\xb7jour\xb7dwi>. Je n'ai pa{s} beaucou{p} de tem{ps}.",
-  "Ne <t'inquiète|tan\xb7kyèt> pa{s}, papa. Je m'habille tou{t} de suite.",
-  "Où es{t} ta <sœur|seur> ? Elle es{t} dan{s} sa chambre.",
-  "Mon père va dan{s} la chambre de ma <sœur|seur> pour parler ave^c‿^elle. Julie le regarde. Bonjour papa, tu veu{x} quelque chose ? Oui, Julie. Ton frère e^st‿^en train de s'habiller. Je veu{x} que vou{s} <preniez|pre\xb7nyé> ça. Mon père lui montre une <liasse|lyass> de billet{s}. Julie es{t} trè{s} surprise. C'es{t} beaucou{p} d'argen{t}, di^t‿^elle. Ta mère e{t} moi, nou^s‿^avon{s} beaucou{p} <économisé|é\xb7ko\xb7no\xb7mi\xb7zé>. Nou{s} voulon{s} payer une partie de votre voyage en France."
+  "Mon père Arthur es{t} poète. I[l] es{t} <auteu[r]|o·teur> de <plusieur{s}|plu·zyeur> livre{s}. I[l] a écri{t} douze livre{s} su[r] le mariage, la douleu[r], le courage e{t} la beauté. I[l] exprime beaucou{p} d'<émotion|é·mo·syon> dan{s} ses douze livre{s}.",
+  "Ma mère es{t} professeu[r] de <science{s}|syans> naturelle{s}. Elle étudie le cor{ps} <humain|u·min>, en particulier le ventre. Se^s‿^étude{s} concern{ent} la présence de matière dan{s} le cor{ps} <humain|u·min>.",
+  "Je sui{s} trè{s} fie[r] de mes parent{s}. Ça fai{t} 40 an{s} (quarante an{s}) qu'il{s} son{t} marié{s} cette année. Mes parent{s} sav{ent} parler françai{s}. Il{s} nou{s} parl{ent} en françai{s} pou[r] qu'on pratique.",
+  "Mon père entre dan{s} ma chambre, i[l] me regarde. Voi{s} que je ne sui{s} pa{s} encore <habillé|a·bi·yé>. Daniel, dépêche-toi ! Nou{s} voulon{s} vou^s‿^<emmener|an·me·né> à l'aéropor{t}. Je sui{s} obligé d'aller au bureau <aujourd'hui|o·jour·dwi>. Je n'ai pa{s} beaucou{p} de tem{ps}.",
+  "Ne <t'inquiète|tin·kyèt> pa{s}, papa. Je m'<habille|a·biy> tou{t} de suite.",
+  "Où es{t} ta <sœur|seur> ? Elle es{t} dan{s} sa chambre.",
+  "Mon père va dan{s} la chambre de ma <sœur|seur> pou[r] parler ave[c] elle. Julie le regarde. Bonjou[r] papa, tu veu{x} quelque chose ? Oui, Julie. Ton frère es{t} en train de s'<habiller|a·bi·yé>. Je veu{x} que vou{s} prenie{z} ça. Mon père lui montre une liasse de <billet{s}|bi·yè>. Julie es{t} trè{s} surprise. C'es{t} beaucou{p} d'argen{t}, di^t-‿^elle. Ta mère e{t} moi, nou^s‿^avon{s} beaucou{p} économisé. Nou{s} voulon{s} payer une partie de votre <voyage|vwa·yaj> en France."
 ];
 
-/* ═══════════════════════════════════════════════════════════════
-   STEP 1 — TAP-TO-CYCLE ACCENT SLOTS
-═══════════════════════════════════════════════════════════════ */
-function tap(id) {
-  var slot = SLOTS[id];
-  if (!slot) return;
-  var el = document.getElementById(id);
-  if (!el || el.classList.contains('fixed')) return;
-  slot.idx = (slot.idx + 1) % slot.cycle.length;
-  el.textContent = slot.cycle[slot.idx];
-  if (_verified) {
-    var ok = slot.cycle[slot.idx] === slot.correct;
-    el.classList.toggle('ok', ok);
-    el.classList.toggle('wrong', !ok);
-  }
+/* Mots difficiles cliquables à l'étape 1 (clé = mot sans balises, sans « t' ») */
+var MD_AUDIO = {
+  'auteur':'audio/p4_md_auteur.mp3', 'plusieurs':'audio/p4_md_plusieurs.mp3',
+  'émotion':'audio/p4_md_emotion.mp3', 'sciences':'audio/p4_md_sciences.mp3',
+  'humain':'audio/p4_md_humain.mp3', 'habillé':'audio/p4_md_habille.mp3',
+  'habiller':'audio/p4_md_habille.mp3', 'habille':'audio/p4_md_habille_present.mp3',
+  'emmener':'audio/p4_md_emmener.mp3', "aujourd'hui":'audio/A1-E-007_md_aujourdhui.mp3',
+  'inquiète':'audio/p4_md_tinquiete.mp3', 'sœur':'audio/A1-E-007_md_soeur.mp3',
+  'billets':'audio/p4_md_billets.mp3', 'voyage':'audio/p4_md_voyage.mp3'
+};
+
+/* ═══ LÉGENDE ═══ ⟦…⟧ = exemple écrit en notation, rendu par le moteur */
+var LEGEND = [
+ {sec:'Les accents', en:'Accents'},
+ {sw:'var(--aigu)', txt:'<b class="ac-aigu">é accent aigu</b> — «&nbsp;é&nbsp;» fermé. Ex.&nbsp;: ⟦préparé⟧, ⟦échange⟧.', a:'audio/pro_leg_aigu.mp3'},
+ {sw:'var(--grave)', txt:'<b class="ac-grave">è accent grave</b> — «&nbsp;è&nbsp;» ouvert. Ex.&nbsp;: ⟦mère⟧, ⟦père⟧. L\'accent grave sur le ⟦à⟧ et le ⟦ù⟧ ne change pas la prononciation. Ex.&nbsp;: ⟦à⟧ moi, ⟦où⟧ vas-tu&nbsp;?', a:'audio/pro_leg_grave.mp3'},
+ {sw:'var(--circ)', txt:'<b class="ac-circ">ê accent circonflexe</b> — se prononce comme l\'accent grave (è). Ex.&nbsp;: ⟦même⟧. L\'accent circonflexe sur le ⟦â⟧, ⟦ô⟧, ⟦î⟧ ne change pas la prononciation. Ex.&nbsp;: ⟦âge⟧, ⟦âne⟧, ⟦contrôle⟧, ⟦diplôme⟧, ⟦chaîne⟧, ⟦dîner⟧.', a:'audio/pro_leg_circ.mp3'},
+ {sw:'var(--trema)', txt:'<b class="ac-trema">ë, ï, ü, ÿ tréma</b> — sépare les syllabes. Ex.&nbsp;: ⟦Noël⟧, ⟦maïs⟧, ⟦ambigüe⟧, ⟦L\'Haÿ-les-Roses⟧.', a:'audio/pro_leg_trema.mp3'},
+ {sw:'var(--cedille)', txt:'<b class="ac-cedille">ç cédille</b> — «&nbsp;s&nbsp;». Ex.&nbsp;: ⟦françai{s}⟧, ⟦leçon⟧.', a:'audio/pro_leg_cedille.mp3'},
+ {sec:'Les lettres', en:'Letters'},
+ {sw:'var(--muet)', txt:'<b class="muet">vert</b> — lettre muette&nbsp;: on ne la prononce pas. Ex.&nbsp;: ⟦ba{s}⟧, ⟦livre{s}⟧.', a:'audio/pro_leg_muet.mp3'},
+ {sw:'var(--cf)', txt:'<b class="cf">rouge</b> — consonne finale C, R, F, L prononcée (règle CaReFuL). Ex.&nbsp;: ⟦ave[c]⟧, ⟦su[r]⟧, ⟦neu[f]⟧, ⟦i[l]⟧.', a:'audio/pro_leg_careful.mp3'},
+ {sw:'var(--cf)', txt:'<b class="exc">rouge souligné</b> — exception&nbsp;: la finale se prononce alors qu\'elle devrait être muette. Ex.&nbsp;: ⟦bu[t]⟧.', a:'audio/pro_leg_exception.mp3'},
+ {sec:'Les liaisons <span class="liaison">‿</span>', en:'Liaisons — red, before a vowel or a silent h'},
+ {sw:'var(--liaison)', txt:'<b class="liaison">rouge ‿</b> — liaison, devant une voyelle&nbsp;: la consonne muette se prononce et la voyelle qui la reçoit passe en rouge.', a:'audio/pro_leg_liaison.mp3'},
+ {sub:1, txt:'Le son <b>[z]</b> (avec s, x, z). Ex.&nbsp;: ⟦nou^s‿^avon{s}⟧ (nou-zavons), ⟦deu^x‿^enfant{s}⟧ (deu-zenfants).', a:'audio/pro_leg_liaison_z.mp3'},
+ {sub:1, txt:'Le son <b>[t]</b> (avec t, d). Ex.&nbsp;: ⟦c\'es^t‿^important⟧ (c\'es-timportant), ⟦un gran^d‿^homme⟧ (un gran-tomme — le d devient toujours [t] à l\'oral).', a:'audio/pro_leg_liaison_t.mp3'},
+ {sub:1, txt:'Le son <b>[n]</b> (avec n). Ex.&nbsp;: ⟦u^n‿^ami⟧ (u-nami), ⟦mo^n‿^école⟧ (mo-nécole).', a:'audio/pro_leg_liaison_n.mp3'},
+ {sub:1, txt:'Le son <b>[r]</b> (avec r, entre l\'adjectif et le nom). Ex.&nbsp;: ⟦le dernie^r‿^hiver⟧ (le dernié-river).', a:'audio/pro_leg_liaison_r.mp3'},
+ {sub:1, txt:'Le son <b>[v]</b> (avec f — seulement dans «&nbsp;neuf heures&nbsp;» et «&nbsp;neuf ans&nbsp;»). Ex.&nbsp;: ⟦neu^f‿^heure{s}⟧ (neu-veures), ⟦neu^f‿^an{s}⟧ (neu-vans).', a:'audio/pro_leg_liaison_v.mp3'},
+ {sub:1, txt:'Le son <b>[p]</b> (avec p — seulement avec «&nbsp;trop&nbsp;» et «&nbsp;beaucoup&nbsp;»). Ex.&nbsp;: ⟦tro^p‿^heureux⟧ (tro-peureux), ⟦beaucou^p‿^aimé⟧ (beaucou-paimé).', a:'audio/pro_leg_liaison_p.mp3'},
+ {sub:1, txt:'Devant un <b>h muet</b>, on fait la liaison comme devant une voyelle (le h reste vert). Ex.&nbsp;: ⟦le^s‿^homme{s}⟧ (lé-zommes), ⟦u^n‿^hôtel⟧ (u-nôtel). Attention&nbsp;: devant un <b>h aspiré</b>, la liaison est interdite&nbsp;: les | héros, des | haricots.', a:'audio/pro_leg_liaison_h.mp3'},
+ {sub:1, txt:'Devant un <b>nombre</b>&nbsp;: liaison devant «&nbsp;un&nbsp;» et devant un h muet. Ex.&nbsp;: ⟦le^s‿^un{s}⟧ ([z]), ⟦troi^s‿^heure{s}⟧ ([z]). Pas de liaison devant «&nbsp;huit&nbsp;» et «&nbsp;onze&nbsp;»&nbsp;: les | huit, les | onze.', a:'audio/pro_leg_liaison_nombres.mp3'},
+ {sec:'Les enchaînements <span class="ench">‿</span>', en:'Linking'},
+ {sw:'#2C4A7C', txt:'<b class="ench">Enchaînement</b> — la consonne finale se prononce déjà&nbsp;; elle glisse sur la voyelle du mot suivant. Pas de signe dans le texte. Ex.&nbsp;: ave<span class="ench">c‿e</span>lle, i<span class="ench">l‿a</span>, quaran<span class="ench">te‿a</span>ns (karan-tan), neu<span class="ench">f‿e</span>nfants (neu-fenfants), ce<span class="ench">t‿e</span>space.', a:'audio/pro_leg_enchainement.mp3'},
+ {sec:'Les mots difficiles', en:'Tricky words'},
+ {sw:'var(--diff)', txt:'<b class="diff">orange</b> — mot difficile + prononciation entre crochets. Ex.&nbsp;: ⟦<sœur|seur>⟧, ⟦le^s‿^<yeux|zieu>⟧.', a:'audio/pro_leg_difficile.mp3'}
+];
+function legendHTML() {
+  return LEGEND.map(function(r) {
+    if (r.sec) return '<div class="leg-sec">' + r.sec + ' <span class="en">· ' + r.en + '</span></div>';
+    var t = r.txt.replace(/⟦(.*?)⟧/g, function(m, c) { return MONA.render(c); });
+    return '<div class="leg-row' + (r.sub ? ' leg-sub' : '') + '">'
+      + (r.sub ? '' : '<span class="leg-sw" style="background:' + r.sw + '"></span>')
+      + '<span class="leg-txt">' + t + '</span>'
+      + '<button class="spk" onclick="A(\'' + r.a + '\')" aria-label="Écouter">🔊</button></div>';
+  }).join('');
+}
+function toggleLeg() {
+  var box = document.getElementById('legBox'), btn = document.getElementById('legToggle');
+  var open = box.classList.toggle('show');
+  document.getElementById('legAct').textContent = open ? 'Masquer / Hide ▴' : 'Afficher / Show ▾';
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
+/* ═══ ÉTAPE 1 — PLACER LES ACCENTS (cases neutres) ═══ */
+function drawStep1() {
+  MONA.reset();
+  document.getElementById('text-step1').innerHTML = PARAS.map(function(p) {
+    return '<p>' + MONA.render(p, {mode:'place', audio:MD_AUDIO}) + '</p>';
+  }).join('');
+}
 function verifyAccents() {
-  _verified = true;
-  var total=0, correct=0;
-  Object.keys(SLOTS).forEach(function(id) {
-    var slot=SLOTS[id], el=document.getElementById(id);
-    if (!el) return;
-    total++;
-    var cur=slot.cycle[slot.idx];
-    var ok=(cur===slot.correct);
-    el.classList.toggle('ok',ok);
-    el.classList.toggle('wrong',!ok);
-    if(ok) correct++;
-  });
-  var msg=document.getElementById('scoreMsg');
-  msg.textContent = correct+' / '+total+' — '+(correct===total ? 'Parfait ! 🎉' : 'Essaie encore ou regarde la correction.');
-  msg.style.display='block';
+  var r = MONA.verify(), msg = document.getElementById('scoreMsg');
+  msg.textContent = r.ok + ' / ' + r.total + ' — ' + (r.ok === r.total ? 'Parfait ! 🎉 · Perfect!' : 'Essaie encore ou regarde la correction. · Try again or see the correction.');
+  msg.style.display = 'block';
 }
-
 function showCorrection() {
-  _verified = true;
-  Object.keys(SLOTS).forEach(function(id) {
-    var slot=SLOTS[id], el=document.getElementById(id);
-    if (!el) return;
-    var ci=slot.cycle.indexOf(slot.correct);
-    slot.idx=ci;
-    el.textContent=slot.correct;
-    el.classList.remove('ok','wrong');
-    el.classList.add('fixed');
-  });
-  var msg=document.getElementById('scoreMsg');
-  msg.textContent='Voici la correction — tous les accents sont en place.';
-  msg.style.display='block';
+  MONA.correct();
+  var msg = document.getElementById('scoreMsg');
+  msg.textContent = 'Voici la correction — tous les accents sont en place. · Here is the correction.';
+  msg.style.display = 'block';
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   STEP 2 — AUDIO PLAYER + PARAGRAPH NAVIGATION
-═══════════════════════════════════════════════════════════════ */
+/* ═══ ÉTAPE 2 — LECTEUR AUDIO ═══ */
 var PLAYER = null;
-var _curPara = 0;
-
 function initPlayer() {
   if (PLAYER) return;
   PLAYER = new Audio('audio/ratatouille_ch1_p4.mp3');
   PLAYER.addEventListener('timeupdate', updateSeekBar);
   PLAYER.addEventListener('loadedmetadata', updateSeekBar);
-  PLAYER.addEventListener('ended', function() {
-    document.getElementById('playBtn').textContent = '▶';
-  });
+  PLAYER.addEventListener('ended', function() { document.getElementById('playBtn').textContent = '▶'; });
 }
-
 function togglePlay() {
   initPlayer();
-  if (PLAYER.paused) {
-    PLAYER.play().catch(function(){});
-    document.getElementById('playBtn').textContent = '⏸';
-  } else {
-    PLAYER.pause();
-    document.getElementById('playBtn').textContent = '▶';
-  }
+  if (PLAYER.paused) { PLAYER.play().catch(function(){}); document.getElementById('playBtn').textContent = '⏸'; }
+  else { PLAYER.pause(); document.getElementById('playBtn').textContent = '▶'; }
 }
-
 function updateSeekBar() {
   if (!PLAYER) return;
   var pct = PLAYER.duration ? (PLAYER.currentTime / PLAYER.duration) * 100 : 0;
   document.getElementById('seekBar').value = pct;
-  document.getElementById('timeDisplay').textContent = fmtT(PLAYER.currentTime)+' / '+fmtT(PLAYER.duration||0);
+  document.getElementById('timeDisplay').textContent = fmtT(PLAYER.currentTime) + ' / ' + fmtT(PLAYER.duration || 0);
 }
+function seekTo(val) { initPlayer(); if (PLAYER.duration) PLAYER.currentTime = (val / 100) * PLAYER.duration; }
+function fmtT(t) { if (!isFinite(t)) return '0:00'; return Math.floor(t / 60) + ':' + (Math.floor(t % 60) + '').padStart(2, '0'); }
 
-function seekTo(val) {
-  initPlayer();
-  if (PLAYER.duration) PLAYER.currentTime = (val/100) * PLAYER.duration;
-}
-
-function fmtT(t) {
-  if (!isFinite(t)) return '0:00';
-  return Math.floor(t/60)+':'+(Math.floor(t%60)+'').padStart(2,'0');
-}
-
-function highlightPara() {
-  var paras = document.querySelectorAll('#text-step2 .para');
-  paras.forEach(function(el, i) {
-    el.classList.toggle('para-active', i===_curPara);
-  });
-  var target = document.getElementById('p2-'+_curPara);
-  if (target) target.scrollIntoView({behavior:'smooth', block:'nearest'});
-  document.getElementById('prevParaBtn').disabled = _curPara===0;
-  document.getElementById('nextParaBtn').disabled = _curPara===PARAS.length-1;
-}
-
-function prevPara() { if(_curPara>0){_curPara--; highlightPara();} }
-function nextPara() { if(_curPara<PARAS.length-1){_curPara++; highlightPara();} }
-
-/* ═══════════════════════════════════════════════════════════════
-   STEP 3 — MEDIARECORDER
-═══════════════════════════════════════════════════════════════ */
+/* ═══ ÉTAPE 3 — ENREGISTREMENT (MediaRecorder, aucun envoi serveur) ═══ */
 var MR=null, MR_chunks=[], MR_blob=null, MR_stream=null, _listenAud=null;
 
 function toggleRecord() {
@@ -904,259 +700,180 @@ function downloadRec() {
   setTimeout(function(){URL.revokeObjectURL(url);},2000);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   EXERCISE DATA
-═══════════════════════════════════════════════════════════════ */
+/* ═══ EXERCICES — chaque bonne réponse a son audio ═══ */
 var EXO_A = [
-  {before:'livre',hl:'s',after:'',correct:'muet',explain:'Le « s » final de « livres » est muet.'},
-  {before:'cor',hl:'ps',after:'',correct:'muet',explain:'« corps » se prononce [kor] — le « p » et le « s » sont muets.'},
-  {before:'il es',hl:'t',after:' auteur',correct:'prononcé',explain:'Liaison ! Le « t » de « est » se prononce [t] devant « auteur ».'},
-  {before:'fai',hl:'t',after:'',correct:'muet',explain:'Le « t » de « fait » est muet.'},
-  {before:'tem',hl:'ps',after:'',correct:'muet',explain:'« temps » se prononce [tan] — le « p » et le « s » sont muets.'},
-  {before:'ave',hl:'c',after:' elle',correct:'prononcé',explain:'Liaison ! Le « c » de « avec » se prononce [k] devant « elle ».'}
+  {before:'livre', hl:'s', after:'', correct:'muet', explain:'Le «&nbsp;s&nbsp;» final de «&nbsp;livres&nbsp;» est muet.', audio:'audio/p4_rep_livres.mp3'},
+  {before:'cor', hl:'ps', after:'', correct:'muet', explain:'«&nbsp;corps&nbsp;» se prononce [kor]&nbsp;: le «&nbsp;p&nbsp;» et le «&nbsp;s&nbsp;» sont muets.', audio:'audio/p4_rep_corps.mp3'},
+  {before:'se', hl:'s', after:' études', correct:'prononcé', explain:'Liaison obligatoire (déterminant + nom)&nbsp;: le «&nbsp;s&nbsp;» de «&nbsp;ses&nbsp;» se prononce [z] devant «&nbsp;études&nbsp;».', audio:'audio/p4_rep_ses_etudes.mp3'},
+  {before:'fai', hl:'t', after:'', correct:'muet', explain:'Le «&nbsp;t&nbsp;» de «&nbsp;fait&nbsp;» est muet.', audio:'audio/p4_rep_fait.mp3'},
+  {before:'tem', hl:'ps', after:'', correct:'muet', explain:'«&nbsp;temps&nbsp;» se prononce [tan]&nbsp;: le «&nbsp;p&nbsp;» et le «&nbsp;s&nbsp;» sont muets.', audio:'audio/p4_rep_temps.mp3'},
+  {before:'ave', hl:'c', after:' elle', correct:'prononcé', explain:'Le «&nbsp;c&nbsp;» de «&nbsp;avec&nbsp;» se prononce toujours (règle CaReFuL). Devant «&nbsp;elle&nbsp;», il glisse sur la voyelle&nbsp;: c\'est un enchaînement, pas une liaison.', audio:'audio/p4_rep_avec_elle.mp3'}
 ];
-
 var EXO_B = [
-  {w1:'nous',w2:'avons',letter:'s',sound:'z'},
-  {w1:'il est',w2:'auteur',letter:'t',sound:'t'},
-  {w1:'est',w2:'en train',letter:'t',sound:'t'},
-  {w1:'vous',w2:'emmener',letter:'s',sound:'z'},
-  {w1:'avec',w2:'elle',letter:'c',sound:'k'},
-  {w1:'dit',w2:'elle',letter:'t',sound:'t'}
+  {w1:'nous', w2:'avons', sound:'z', audio:'audio/p4_rep_nous_avons.mp3'},
+  {w1:'vous', w2:'emmener', sound:'z', audio:'audio/p4_rep_vous_emmener.mp3'},
+  {w1:'ses', w2:'études', sound:'z', audio:'audio/p4_rep_ses_etudes.mp3'},
+  {w1:'dit-', w2:'elle', sound:'t', audio:'audio/p4_rep_dit_elle.mp3'}
 ];
-var _bState = {}; // i → bool (liaison placed)
-
+var B_SOUNDS = ['z','t','n','r'];
 var EXO_C = [
-  {q:'nous avons',type:'obligatoire',explain:'Pronom sujet + verbe → liaison obligatoire.'},
-  {q:'avec elle',type:'obligatoire',explain:'Préposition + mot à initiale vocalique → liaison obligatoire.'},
-  {q:'en français',type:'interdite',explain:'« en » + consonne (f) → liaison interdite.'},
-  {q:'mes parents',type:'interdite',explain:'Possessif + consonne (p) → liaison interdite.'}
+  {q:'nous avons', type:'obligatoire', explain:'Pronom sujet + verbe → liaison obligatoire&nbsp;: nous‿avons [z].', audio:'audio/p4_rep_nous_avons.mp3'},
+  {q:'le corps humain', type:'interdite', explain:'Après un nom singulier, la liaison est interdite&nbsp;: le corps | humain.', audio:'audio/p4_rep_corps_humain.mp3'},
+  {q:'il est auteur', type:'facultative', explain:'Après le verbe «&nbsp;être&nbsp;», la liaison est facultative&nbsp;: il est auteur ou il est‿auteur.', audio:'audio/p4_rep_il_est_auteur.mp3'},
+  {q:'pas encore', type:'facultative', explain:'Après «&nbsp;pas&nbsp;», la liaison est facultative&nbsp;: pas encore ou pas‿encore.', audio:'audio/p4_rep_pas_encore.mp3'},
+  {q:'avec elle', type:'enchaînement', explain:'Le «&nbsp;c&nbsp;» de «&nbsp;avec&nbsp;» se prononce déjà&nbsp;: il glisse sur «&nbsp;elle&nbsp;». C\'est un enchaînement, pas une liaison.', audio:'audio/p4_rep_avec_elle.mp3'},
+  {q:'il a', type:'enchaînement', explain:'Le «&nbsp;l&nbsp;» de «&nbsp;il&nbsp;» se prononce déjà&nbsp;: il glisse sur «&nbsp;a&nbsp;». C\'est un enchaînement.', audio:'audio/p4_rep_il_a.mp3'}
 ];
-
+var C_TYPES = [['obligatoire','Obligatoire'],['interdite','Interdite'],['facultative','Facultative'],['enchaînement','Enchaînement']];
 var EXO_D = [
-  {word:'père',sound:'[pèr]',opts:['paire','Pierre','peur'],correct:'paire',hom:'p4_hom_paire'},
-  {word:'est / et',sound:'[é]',opts:['ai','a','ou'],correct:'ai',hom:'p4_hom_ai'},
-  {word:'veux',sound:'[vø]',opts:['vu','veut','vœu'],correct:'veut',hom:'p4_hom_veut'},
-  {word:'temps',sound:'[tan]',opts:['tond','tant','ton'],correct:'tant',hom:'p4_hom_tant'},
-  {word:'au bureau',sound:'[o]',opts:['à','eau','ou'],correct:'eau',hom:'p4_hom_eau'}
+  {word:'père', sound:'[pèr]', opts:['paire','Pierre','peur'], correct:'paire', hom:'audio/p4_hom_paire.mp3'},
+  {word:'et', sound:'[é]', opts:['ai','a','ou'], correct:'ai', hom:'audio/p4_hom_ai.mp3'},
+  {word:'veux', sound:'[veu]', opts:['vu','veut','vous'], correct:'veut', hom:'audio/p4_hom_veut.mp3'},
+  {word:'temps', sound:'[tan]', opts:['tond','tant','ton'], correct:'tant', hom:'audio/p4_hom_tant.mp3'},
+  {word:'au', sound:'[o]', opts:['à','eau','ou'], correct:'eau', hom:'audio/p4_hom_eau.mp3'}
 ];
-
 var EXO_E = [
-  {word:'auteur',pron:'o\xb7teur',file:'p4_md_auteur'},
-  {word:'plusieurs',pron:'plu\xb7zyeur',file:'p4_md_plusieurs'},
-  {word:'émotion',pron:'é\xb7mo\xb7syon',file:'p4_md_emotion'},
-  {word:'professeur',pron:'pro\xb7fe\xb7seur',file:'p4_md_professeur'},
-  {word:'sciences',pron:'syans',file:'p4_md_sciences'},
-  {word:'naturelles',pron:'na\xb7tu\xb7rel',file:'p4_md_naturelles'},
-  {word:'humain',pron:'u\xb7man',file:'p4_md_humain'},
-  {word:'particulier',pron:'par\xb7ti\xb7ku\xb7lyé',file:'p4_md_particulier'},
-  {word:'matière',pron:'ma\xb7tyèr',file:'p4_md_matiere'},
-  {word:'fier',pron:'fyé',file:'p4_md_fier'},
-  {word:'dépêche-toi',pron:'dé\xb7pèsh\xb7twa',file:'p4_md_depechetoi'},
-  {word:'emmener',pron:'am\xb7né',file:'p4_md_emmener'},
-  {word:'aéroport',pron:'a\xb7é\xb7ro\xb7por',file:'p4_md_aeroport'},
-  {word:"t'inquiète",pron:'tan\xb7kyèt',file:'p4_md_tinquiete'},
-  {word:'preniez',pron:'pre\xb7nyé',file:'p4_md_preniez'},
-  {word:'liasse',pron:'lyass',file:'p4_md_liasse'},
-  {word:'économisé',pron:'é\xb7ko\xb7no\xb7mi\xb7zé',file:'p4_md_economise'},
-  {word:"aujourd'hui",pron:'o\xb7jour\xb7dwi',file:'A1-E-007_md_aujourdhui'},
-  {word:'sœur',pron:'seur',file:'A1-E-007_md_soeur'},
-  {word:'français',pron:'fran\xb7sè',file:'A1-E-007_md_francais'}
+  {word:'auteur', pron:'o·teur', file:'audio/p4_md_auteur.mp3'},
+  {word:'plusieurs', pron:'plu·zyeur', file:'audio/p4_md_plusieurs.mp3'},
+  {word:'émotion', pron:'é·mo·syon', file:'audio/p4_md_emotion.mp3'},
+  {word:'sciences', pron:'syans', file:'audio/p4_md_sciences.mp3'},
+  {word:'humain', pron:'u·min', file:'audio/p4_md_humain.mp3'},
+  {word:'habillé', pron:'a·bi·yé', file:'audio/p4_md_habille.mp3'},
+  {word:'emmener', pron:'an·me·né', file:'audio/p4_md_emmener.mp3'},
+  {word:"aujourd'hui", pron:'o·jour·dwi', file:'audio/A1-E-007_md_aujourdhui.mp3'},
+  {word:"t'inquiète", pron:'tin·kyèt', file:'audio/p4_md_tinquiete.mp3'},
+  {word:'sœur', pron:'seur', file:'audio/A1-E-007_md_soeur.mp3'},
+  {word:'billets', pron:'bi·yè', file:'audio/p4_md_billets.mp3'},
+  {word:'voyage', pron:'vwa·yaj', file:'audio/p4_md_voyage.mp3'},
+  {word:'français', pron:'fran·sè', file:'audio/A1-E-007_md_francais.mp3'}
 ];
 
-/* ═══════════════════════════════════════════════════════════════
-   EXERCISE BUILDERS
-═══════════════════════════════════════════════════════════════ */
+function repBtn(src) { return '<button class="rep-spk" onclick="A(\'' + src + '\')" aria-label="Écouter la bonne réponse">🔊 Écouter</button>'; }
+
 function buildA() {
-  return EXO_A.map(function(item,i){
-    return '<div class="qa-item">'
-      +'<div class="qa-q">'+esc(item.before)+'<span class="hl">'+esc(item.hl)+'</span>'+esc(item.after)+'</div>'
-      +'<div class="qa-btns">'
-      +'<button class="qa-btn" onclick="ansA('+i+',\'muet\',this)">Muet</button>'
-      +'<button class="qa-btn" onclick="ansA('+i+',\'prononcé\',this)">Prononcé</button>'
-      +'</div>'
-      +'<div class="qa-explain" id="aExp'+i+'">'+esc(item.explain)+'</div>'
-      +'</div>';
+  return EXO_A.map(function(item, i) {
+    return '<div class="qa-item"><div class="qa-q">' + esc(item.before) + '<span class="hl">' + esc(item.hl) + '</span>' + esc(item.after) + '</div>'
+      + '<div class="qa-btns"><button class="qa-btn" data-v="muet" onclick="ansA(' + i + ',\'muet\',this)">Muet</button>'
+      + '<button class="qa-btn" data-v="prononcé" onclick="ansA(' + i + ',\'prononcé\',this)">Prononcé</button></div>'
+      + '<div class="qa-explain" id="aExp' + i + '">' + item.explain + repBtn(item.audio) + '</div></div>';
   }).join('');
 }
-
-function ansA(i,ans,btn) {
-  var item=EXO_A[i];
-  var btns=btn.parentElement.querySelectorAll('.qa-btn');
-  btns.forEach(function(b){b.disabled=true;});
-  btn.classList.add(ans===item.correct?'sel-ok':'sel-wrong');
-  if(ans!==item.correct) {
-    btns.forEach(function(b){
-      if(b.textContent.toLowerCase()===item.correct) b.classList.add('show-ok');
-    });
-  }
-  document.getElementById('aExp'+i).classList.add('show');
+function ansA(i, ans, btn) {
+  var item = EXO_A[i], btns = btn.parentElement.querySelectorAll('.qa-btn');
+  btns.forEach(function(b) { b.disabled = true; });
+  btn.classList.add(ans === item.correct ? 'sel-ok' : 'sel-wrong');
+  if (ans !== item.correct) btns.forEach(function(b) { if (b.dataset.v === item.correct) b.classList.add('show-ok'); });
+  document.getElementById('aExp' + i).classList.add('show');
+  A(item.audio);
 }
 
+var _bState = {};
 function buildB() {
-  return EXO_B.map(function(item,i){
-    return '<div class="qb-item">'
-      +'<div class="qb-words">'
-      +esc(item.w1)
-      +'<span class="qb-gap" id="gap'+i+'" onclick="tapGap('+i+')" role="button" tabindex="0">&nbsp;</span>'
-      +esc(item.w2)
-      +'</div>'
-      +'<div class="qb-sounds" id="snd'+i+'" style="display:none">'
-      +'<span class="lbl">Son :</span>'
-      +'<button class="qb-sound" onclick="ansB('+i+',\'z\',this)">[z]</button>'
-      +'<button class="qb-sound" onclick="ansB('+i+',\'t\',this)">[t]</button>'
-      +'<button class="qb-sound" onclick="ansB('+i+',\'k\',this)">[k]</button>'
-      +'<button class="qb-sound" onclick="ansB('+i+',\'n\',this)">[n]</button>'
-      +'</div>'
-      +'<div class="qa-explain" id="bExp'+i+'"></div>'
-      +'</div>';
+  return EXO_B.map(function(item, i) {
+    return '<div class="qb-item"><div class="qb-words">' + esc(item.w1)
+      + '<span class="qb-gap" id="gap' + i + '" onclick="tapGap(' + i + ')" role="button" tabindex="0">&nbsp;</span>' + esc(item.w2) + '</div>'
+      + '<div class="qb-sounds" id="snd' + i + '" style="display:none"><span class="lbl">Son :</span>'
+      + B_SOUNDS.map(function(s) { return '<button class="qb-sound" data-v="' + s + '" onclick="ansB(' + i + ',\'' + s + '\',this)">[' + s + ']</button>'; }).join('')
+      + '</div><div class="qa-explain" id="bExp' + i + '"></div></div>';
   }).join('');
 }
-
 function tapGap(i) {
-  var gap=document.getElementById('gap'+i);
-  if(gap.classList.contains('locked')) return;
-  _bState[i]=!_bState[i];
-  if(_bState[i]) {
-    gap.textContent='‿';
-    gap.classList.add('active');
-    document.getElementById('snd'+i).style.display='flex';
-  } else {
-    gap.innerHTML='&nbsp;';
-    gap.classList.remove('active');
-    document.getElementById('snd'+i).style.display='none';
-  }
+  var gap = document.getElementById('gap' + i);
+  if (gap.classList.contains('locked')) return;
+  _bState[i] = !_bState[i];
+  if (_bState[i]) { gap.textContent = '‿'; gap.classList.add('active'); document.getElementById('snd' + i).style.display = 'flex'; }
+  else { gap.innerHTML = '&nbsp;'; gap.classList.remove('active'); document.getElementById('snd' + i).style.display = 'none'; }
 }
-
-function ansB(i,sound,btn) {
-  var item=EXO_B[i];
-  var gap=document.getElementById('gap'+i);
-  var btns=btn.parentElement.querySelectorAll('.qb-sound');
-  btns.forEach(function(b){b.disabled=true;});
+function ansB(i, sound, btn) {
+  var item = EXO_B[i], gap = document.getElementById('gap' + i), btns = btn.parentElement.querySelectorAll('.qb-sound');
+  btns.forEach(function(b) { b.disabled = true; });
   gap.classList.add('locked');
-  var ok=(sound===item.sound && _bState[i]);
-  btn.classList.add(ok?'sel-ok':'sel-wrong');
-  if(!ok) {
-    btns.forEach(function(b){
-      if(b.textContent==='['+item.sound+']') b.classList.add('show-ok');
-    });
-    if(!_bState[i]) gap.style.color='var(--coral)';
-  } else {
-    gap.style.color='var(--green)';
-  }
-  document.getElementById('bExp'+i).textContent=item.w1+'‿'+item.w2+' — son ['+item.sound+']';
-  document.getElementById('bExp'+i).classList.add('show');
+  var ok = (sound === item.sound && _bState[i]);
+  btn.classList.add(ok ? 'sel-ok' : 'sel-wrong');
+  if (!ok) btns.forEach(function(b) { if (b.dataset.v === item.sound) b.classList.add('show-ok'); });
+  gap.style.color = ok ? 'var(--green)' : 'var(--coral)';
+  var e = document.getElementById('bExp' + i);
+  e.innerHTML = esc(item.w1) + '‿' + esc(item.w2) + ' — son [' + item.sound + ']' + repBtn(item.audio);
+  e.classList.add('show');
+  A(item.audio);
 }
 
 function buildC() {
-  return EXO_C.map(function(item,i){
-    return '<div class="qa-item">'
-      +'<div class="qa-q">« '+esc(item.q)+' »</div>'
-      +'<div class="qa-btns">'
-      +'<button class="qa-btn" onclick="ansC('+i+',\'obligatoire\',this)">Obligatoire</button>'
-      +'<button class="qa-btn" onclick="ansC('+i+',\'interdite\',this)">Interdite</button>'
-      +'<button class="qa-btn" onclick="ansC('+i+',\'facultative\',this)">Facultative</button>'
-      +'</div>'
-      +'<div class="qa-explain" id="cExp'+i+'">'+esc(item.explain)+'</div>'
-      +'</div>';
+  return EXO_C.map(function(item, i) {
+    return '<div class="qa-item"><div class="qa-q">«&nbsp;' + esc(item.q) + '&nbsp;»</div><div class="qa-btns">'
+      + C_TYPES.map(function(t) { return '<button class="qa-btn" data-v="' + t[0] + '" onclick="ansC(' + i + ',\'' + t[0] + '\',this)">' + t[1] + '</button>'; }).join('')
+      + '</div><div class="qa-explain" id="cExp' + i + '">' + item.explain + repBtn(item.audio) + '</div></div>';
   }).join('');
 }
-
-function ansC(i,ans,btn) {
-  var item=EXO_C[i];
-  var btns=btn.parentElement.querySelectorAll('.qa-btn');
-  btns.forEach(function(b){b.disabled=true;});
-  btn.classList.add(ans===item.type?'sel-ok':'sel-wrong');
-  if(ans!==item.type) {
-    btns.forEach(function(b){
-      if(b.textContent.toLowerCase()===item.type) b.classList.add('show-ok');
-    });
-  }
-  document.getElementById('cExp'+i).classList.add('show');
+function ansC(i, ans, btn) {
+  var item = EXO_C[i], btns = btn.parentElement.querySelectorAll('.qa-btn');
+  btns.forEach(function(b) { b.disabled = true; });
+  btn.classList.add(ans === item.type ? 'sel-ok' : 'sel-wrong');
+  if (ans !== item.type) btns.forEach(function(b) { if (b.dataset.v === item.type) b.classList.add('show-ok'); });
+  document.getElementById('cExp' + i).classList.add('show');
+  A(item.audio);
 }
 
+/* D : la réponse verte reste cliquable et joue l'audio, même après une erreur */
 function buildD() {
-  return EXO_D.map(function(item,i){
-    return '<div class="qd-item">'
-      +'<div class="qd-q"><span class="qd-word">'+esc(item.word)+'</span><span class="qd-sound"> '+esc(item.sound)+'</span> — Quel mot se prononce pareil ?</div>'
-      +'<div class="qd-opts">'
-      +item.opts.map(function(opt){
-        var isCorrect = (opt === item.correct);
-        var clickFn = 'ansD('+i+',\''+esc(opt)+'\',this)';
-        if (isCorrect && item.hom) { clickFn += ';A(\'audio/'+esc(item.hom)+'.mp3\')'; }
-        return '<button class="qd-opt" onclick="'+clickFn+'">'+esc(opt)+'</button>';
-      }).join('')
-      +'</div>'
-      +'</div>';
+  return EXO_D.map(function(item, i) {
+    return '<div class="qd-item"><div class="qd-q"><span class="qd-word">' + esc(item.word) + '</span><span class="qd-sound"> ' + esc(item.sound) + '</span> — Quel mot se prononce pareil&nbsp;?</div>'
+      + '<div class="qd-opts">' + item.opts.map(function(opt, k) { return '<button class="qd-opt" onclick="ansD(' + i + ',' + k + ',this)">' + esc(opt) + '</button>'; }).join('') + '</div>'
+      + '<div class="qd-hint" id="dHint' + i + '">Clique sur la réponse verte pour l\'écouter. · Click the green answer to hear it.</div></div>';
   }).join('');
 }
-
-function ansD(i,ans,btn) {
-  var item=EXO_D[i];
-  var btns=btn.parentElement.querySelectorAll('.qd-opt');
-  btns.forEach(function(b){b.disabled=true;});
-  btn.classList.add(ans===item.correct?'sel-ok':'sel-wrong');
-  if(ans!==item.correct) {
-    btns.forEach(function(b){
-      if(b.textContent===item.correct) b.classList.add('show-ok');
-    });
+var _dDone = {};
+function ansD(i, k, btn) {
+  var item = EXO_D[i], opt = item.opts[k];
+  if (_dDone[i]) { if (opt === item.correct) A(item.hom); return; }
+  _dDone[i] = true;
+  var btns = btn.parentElement.querySelectorAll('.qd-opt');
+  btns.forEach(function(b) { if (b.textContent !== item.correct) b.disabled = true; });
+  if (opt === item.correct) { btn.classList.add('sel-ok'); A(item.hom); }
+  else {
+    btn.classList.add('sel-wrong');
+    btns.forEach(function(b) { if (b.textContent === item.correct) b.classList.add('show-ok'); });
+    document.getElementById('dHint' + i).classList.add('show');
   }
 }
 
 function buildE() {
-  return '<div class="md-grid">'
-    +EXO_E.map(function(item){
-      return '<div class="md-card">'
-        +'<div class="md-info">'
-        +'<div class="md-word">'+esc(item.word)+'</div>'
-        +'<div class="md-pron">['+esc(item.pron)+']</div>'
-        +'</div>'
-        +'<button class="md-spk" data-audio="audio/'+esc(item.file)+'.mp3" onclick="A(this.dataset.audio)" aria-label="Écouter '+esc(item.word)+'">🔊</button>'
-        +'</div>';
-    }).join('')
-    +'</div>';
+  return '<div class="md-grid">' + EXO_E.map(function(item) {
+    return '<div class="md-card"><div class="md-info"><div class="md-word">' + esc(item.word) + '</div><div class="md-pron">[' + esc(item.pron) + ']</div></div>'
+      + '<button class="md-spk" onclick="A(\'' + item.file + '\')" aria-label="Écouter ' + esc(item.word) + '">🔊</button></div>';
+  }).join('') + '</div>';
 }
 
 function exerciceTermine() {
-  if (window.LEM && window.LEM.setLesson) {
-    window.LEM.setLesson('A1-E-009', {completed:true});
-  }
-  document.getElementById('doneBtn').disabled=true;
-  document.getElementById('doneMsg').style.display='block';
-  document.getElementById('doneMsg').scrollIntoView({behavior:'smooth',block:'nearest'});
+  if (window.LEM && window.LEM.setLesson) window.LEM.setLesson('A1-E-009', {completed:true});
+  document.getElementById('doneBtn').disabled = true;
+  document.getElementById('doneMsg').style.display = 'block';
+  document.getElementById('doneMsg').scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   INIT
-═══════════════════════════════════════════════════════════════ */
+/* ═══ INITIALISATION ═══ */
 document.addEventListener('DOMContentLoaded', function() {
-  // Render Step 1 text (accent slots, difficult word audio ON)
-  var s1 = document.getElementById('text-step1');
-  s1.innerHTML = PARAS.map(function(p,i){
-    return '<p>'+parseCoded(p,true,false)+'</p>';
-  }).join('');
-
-  // Render Step 2 text (full coded display, difficult word audio OFF)
-  var s2 = document.getElementById('text-step2');
-  s2.innerHTML = PARAS.map(function(p,i){
-    return '<p class="para" id="p2-'+i+'">'+parseCoded(p,false,true)+'</p>';
-  }).join('');
-
-  // Render Step 3 text (for reading while recording, difficult word audio OFF)
-  var s3 = document.getElementById('text-step3');
-  s3.innerHTML = PARAS.map(function(p,i){
-    return '<p>'+parseCoded(p,false,true)+'</p>';
-  }).join('');
-
-  // Build exercises
+  document.getElementById('legBox').innerHTML = legendHTML();
+  document.getElementById('legToggle').addEventListener('click', toggleLeg);
+  drawStep1();
+  var t1 = document.getElementById('text-step1');
+  t1.addEventListener('click', function(e) {
+    var s = e.target.closest('.acc-slot'); if (s) { MONA.tap(s.id); return; }
+    var d = e.target.closest('.diff[data-audio]'); if (d) A(d.dataset.audio);
+  });
+  t1.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var s = e.target.closest('.acc-slot'), d = e.target.closest('.diff[data-audio]');
+    if (s) { e.preventDefault(); MONA.tap(s.id); } else if (d) { e.preventDefault(); A(d.dataset.audio); }
+  });
+  var full = PARAS.map(function(p) { return '<p>' + MONA.render(p) + '</p>'; }).join('');
+  document.getElementById('text-step2').innerHTML = full;
+  document.getElementById('text-step3').innerHTML = full;
   document.getElementById('exoA').innerHTML = buildA();
   document.getElementById('exoB').innerHTML = buildB();
   document.getElementById('exoC').innerHTML = buildC();
   document.getElementById('exoD').innerHTML = buildD();
   document.getElementById('exoE').innerHTML = buildE();
-
-  // Init paragraph navigation
-  highlightPara();
 });
 </script>
 <script type="module" src="/js/auth-guard.js"></script>

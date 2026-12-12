@@ -13,8 +13,9 @@ description: Applique le codage couleur de prononciation « Léo-et-moi » (syst
 ## Ce que je produis (format constant)
 1. Le TEXTE BALISÉ en notation Léo-et-moi, ligne par ligne, prêt à coller dans
    le moteur du site (c'est lui qui applique les couleurs).
-2. Une liste « ⚠️ À vérifier » — liaisons facultatives et finales incertaines,
-   laissées NON marquées, pour qu'Eric tranche à l'oreille sur l'audio.
+2. Une liste « ⚠️ À vérifier » — finales incertaines et cas douteux, laissés NON
+   marqués, pour qu'Eric tranche à l'oreille sur l'audio. Les liaisons
+   facultatives n'y figurent PAS (elles ne sont jamais codées — voir Liaisons).
 3. La liste des mots difficiles repérés, avec leur prononciation.
 
 ## Notation d'entrée (étapes, dans l'ordre)
@@ -102,32 +103,41 @@ s'applique systématiquement aux textes futurs.
   donne l'étymologie).
 
 ## Liaisons — lesquelles coder + quel son
-- Obligatoires (coder) : déterminant + nom (le^s‿^amis, un‿^ami) ; pronom sujet
+- Obligatoires (coder) : déterminant + nom (le^s‿^amis, u^n‿^ami) ; pronom sujet
   + verbe (nou^s‿^avon{s}, il^s‿^ont, o^n‿^a) ; **adjectif antéposé + nom, y
   compris devant un h muet** (de petit^s‿^enfants, haute^s‿^herbe{s}) ;
   préposition/adverbe monosyllabique + mot (e^n‿^échange, trè^s‿^aimable,
   che^z‿^eux, tan^t‿^attendu{s}).
 - Interdites : après « et » (jamais) ; après un nom singulier ; devant un
   h aspiré ; après une ponctuation.
-- Facultatives : après « être » (il est‿allé), verbe + complément → en cas de
-  doute, NE PAS coder → « ⚠️ À vérifier ».
-- Ne PAS coder l'enchaînement (consonne déjà prononcée) : « une ombre »,
-  « elle arrive » ne sont pas des liaisons.
-- **« cet » devant voyelle ou h muet** : le « t » final se prononce toujours
-  /sɛt/ (ex. « dans cet espace », « cet homme »). **Le signaler visuellement
-  comme la liaison t** (rouge, son [t]) → notation `ce^t‿^espace`,
-  `ce^t‿^homme` (décision d'Eric : montrer l'enchaînement à l'élève). NE PAS le
-  marquer muet. NB terminologie : c'est stricto sensu un **enchaînement
-  consonantique** (le « t » fait partie de la graphie du démonstratif masculin
-  devant voyelle, par opposition à « ce » devant consonne, ex. « ce livre »), et
-  non une liaison au sens strict ; on réutilise seulement le marquage rouge de la
-  liaison t. La voyelle reçue passe elle aussi en rouge (cet‿**e**space).
+- Facultatives : après « être » (il est‿allé, je suis‿obligé, c'est‿important),
+  verbe + complément, adverbe + mot (beaucoup‿aimé, trop‿heureux) → **NE JAMAIS
+  les coder dans le texte**, même si elles sont entendues sur l'audio, et ne pas
+  les signaler dans « ⚠️ À vérifier » (décision d'Eric, 12/12/2026). Elles
+  peuvent servir d'EXEMPLES dans la légende.
+- **Inversion verbe-pronom** (dit-elle, vont-ils, prend-il) : liaison
+  obligatoire → coder en GARDANT le trait d'union, le signe ‿ après le tiret :
+  `di^t-‿^elle` (affiché « dit-‿elle »), `von^t-‿^ils`, `pren^d-‿^il` (d → [t]).
+  Le « t » euphonique écrit (a-t-il, va-t-elle) se prononce déjà : non codé.
+- Ne PAS coder l'enchaînement (consonne déjà prononcée) dans le texte : voir la
+  section « Enchaînements consonantiques » ci-dessous.
 - Devant h muet : liaison faite (elle^s‿^son^t‿^heureuses, sur le t).
-- Son de la liaison : S, X, Z → « z » (nou^s‿^avons [z]) · T, D → « t »
-  (o^n‿^attend [t]) · N → « n » nasal (o^n‿^est [n]) · G → « k ».
+- Son de la liaison : S, X, Z → « z » (nou^s‿^avons, deu^x‿^enfants) · T, D →
+  « t » (c'es^t‿^important ; un gran^d‿^homme, le d devient toujours [t]) ·
+  N → « n » (u^n‿^ami, mo^n‿^école) · R → « r » (le dernie^r‿^hiver,
+  le premie^r‿^étage : adjectif + nom) · F → « v », SEULEMENT dans
+  neu^f‿^heures et neu^f‿^ans (ailleurs, « neuf » + voyelle = enchaînement en
+  [f] : neuf enfants) · P → « p », seulement avec trop et beaucoup
+  (tro^p‿^heureux, beaucou^p‿^aimé — facultatives) · G → « k » (rare).
+- **Nombres** : 8 (huit) et 11 (onze) se comportent comme un h aspiré — PAS de
+  liaison ni d'élision (« les | huit », « le | onze »). Liaison normale devant
+  « un » pronom (le^s‿^uns) et devant un h muet (troi^s‿^heures).
+  Un nombre écrit en CHIFFRES n'est pas codé ; on ajoute sa forme en lettres
+  entre parenthèses, SANS trait d'union entre le nombre et le nom
+  (« 40 ans (quarante ans) »).
 - **Couleur de la liaison (décision d'Eric)** : la consonne de liaison ET la
   **voyelle qui la reçoit** (1re lettre du mot suivant) sont TOUTES DEUX en
-  **rouge/gras**. Ex. cet‿**e**space, les‿**a**bîmes, un‿**o**bstacle. Si cette
+  **rouge/gras**. Ex. les‿**a**mis, les‿**a**bîmes, un‿**o**bstacle. Si cette
   voyelle porte un accent, le rouge de liaison PRIME (les‿**é**toiles → é rouge).
   - **Mot difficile qui suit** : la règle de la liaison rouge s'applique quand
     même — la **voyelle reçue passe en ROUGE** ; le RESTE du mot difficile garde
@@ -135,10 +145,23 @@ s'applique systématiquement aux textes futurs.
     orange), ce^s‿^**e**aux.
   - **Devant un h muet** : la liaison se fait avec la voyelle QUI SUIT le « h » ;
     le **« h » muet est marqué en VERT** (lettre muette) et cette voyelle en
-    ROUGE. Ex. cet‿horizon → « t‿ » rouge, « h » vert, « o » rouge, « rizon »
-    orange.
+    ROUGE. Ex. les‿horizons → « s‿ » rouge, « h » vert, « o » rouge, « rizons »
+    orange (le^s‿^<horizons|o·ri·zon>).
 - Règle d'or : ne coder que les liaisons réellement prononcées, seulement devant
   voyelle ou h muet ; trancher à l'oreille sur l'audio d'Eric.
+
+## Enchaînements consonantiques (légende et exercices — PAS dans le texte)
+Décision d'Eric (12/12/2026). **Critère** : la consonne finale SE PRONONCE DÉJÀ
+quand le mot est dit seul, et elle glisse sur la voyelle du mot suivant. À
+distinguer de la liaison, où la consonne est MUETTE dans le mot seul.
+- Exemples : ave**c‿e**lle, i**l‿a**, e**lle‿é**tudie, ce**tte‿a**nnée,
+  quaran**te‿a**ns, neu**f‿e**nfants [f], ce**t‿e**space / ce**t‿h**omme
+  (« cet » : le t se prononce toujours [sèt]).
+- **Dans le texte : NE PAS les marquer** (ni ‿, ni rouge de liaison). La règle
+  CaReFuL continue de s'appliquer aux finales C/R/F/L : « ave[c] elle »,
+  « i[l] a ».
+- Ils sont expliqués dans la **légende** (section à part, après les liaisons) et
+  travaillés dans les **exercices**.
 
 ## Mots difficiles — critères (les cas clairement trompeurs seulement)
 Graphie qui trompe vraiment un lecteur A1 : yeux→zieu, sœur→seur,
@@ -183,10 +206,18 @@ difficile avant de coder) :
   https://vitrinelinguistique.oqlf.gouv.qc.ca (norme québécoise).
 
 ## Correspondance couleurs (appliquée par le moteur) + sons
-aigu = jaune (é = son fermé « é ») · grave = rose (è, à) · circonflexe = turquoise
-(ê, â) · tréma = violet (ë, ï) · cédille = orange (ç = « s ») · lettre muette =
-vert gras · liaison = rouge gras · CaReFuL (C/R/F/L prononcé, .cf) = rouge gras ·
-mot difficile = orange.
+aigu = jaune (é = son fermé « é ») · grave = rose (è ; à, ù) · circonflexe =
+turquoise (ê ; â, ô, î, û) · tréma = violet (ë, ï, ü, ÿ — sépare les syllabes) ·
+cédille = orange (ç = « s ») · lettre muette = vert gras · liaison = rouge gras ·
+CaReFuL (C/R/F/L prononcé, .cf) = rouge gras · exception (.exc) = rouge gras
+SOULIGNÉ · mot difficile = orange.
+- à, ù, â, ô, î, û gardent leur couleur ; la légende précise qu'au niveau A1 ils
+  **ne changent pas la prononciation** (question d'orthographe). Ils restent à
+  placer à l'étape 1.
+- **Étape 1 (placer les accents)** : toutes les cases sont en **pointillé
+  NEUTRE, sans couleur** — une case colorée trahirait le bon accent. Les
+  couleurs apparaissent à l'étape 2.
+- **Moteur** : `js/mona.js` (notation complète ci-dessus).
 Variables : --aigu:#B8820A; --grave:#B5367A; --circ:#1A8A7A; --trema:#7B3FB5;
 --cedille:#E8503A; --muet:#1E7B45; --liaison:#C0392B; --cf:#C0392B; --diff:#C4640A.
 
@@ -200,9 +231,10 @@ je/ne/le/la/de/que + voyelle → j'/n'/l'/d'/qu' (j'ai, j'aime). Coder le texte
       NON codées (noir) ;
       « G » final muet ; « -ent »/« -aient » marqués en entier ; aucun « e » muet
       final.
-- [ ] Liaisons codées devant voyelle/h muet ; aucune après « et » ; enchaînement
-      non codé — SAUF « cet » + voyelle/h muet, dont le « t » est marqué comme
-      liaison t (rouge ‿).
+- [ ] Liaisons OBLIGATOIRES seulement, devant voyelle/h muet ; aucune après
+      « et » ; aucune liaison facultative ; inversions codées avec le tiret
+      (di^t-‿^elle) ; aucun enchaînement (cet, avec, il, quarante…) codé.
+- [ ] Nombres en chiffres non codés, forme en lettres ajoutée entre parenthèses.
 - [ ] Liaison : consonne ET voyelle reçue en rouge (accent surclassé ; mot
       difficile qui suit → voyelle reçue rouge + reste orange ; devant h muet →
       « h » vert, voyelle suivante rouge).

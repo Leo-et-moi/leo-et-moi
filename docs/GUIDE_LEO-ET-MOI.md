@@ -31,6 +31,10 @@ Trois couches, trois fichiers de données à la racine du dépôt :
 
 Tout le reste en découle automatiquement : compteurs des niveaux, listes de leçons/exercices/tests, bandeaux « 📖 revois la leçon » et « ✏️ exercices liés », carte « Ma journée », échauffement/révision adaptatifs, tableau de bord prof.
 
+**Gabarits nommés (pour les désigner sans ambiguïté) :**
+- **Moteur Mona** — `js/mona.js` + `css/mona.css` (12/2026). Affiche le texte balisé selon le skill `prononciation-couleur` : accents colorés, muettes vertes, finales C/R/F/L rouges, exceptions soulignées, liaisons rouges avec voyelle reçue, mots difficiles orange ; étape « place les accents » en cases neutres. Utilisé par la série PRO-NON-CIA-TION (référence : A1-E-009, Ratatouille p. 4).
+- **Surlignage audio-texte** (*Text–Listening Auto-highlight*) — **à construire le jour où un cours en aura besoin** (décision d'Eric, 12/12/2026) : pendant la lecture d'un audio long, le paragraphe (ou la phrase) en cours se colore automatiquement. Il faudra pour chaque texte les temps de début de chaque paragraphe (détectables à partir des silences de l'audio, puis vérifiés à l'oreille par Eric). Non utilisé sur la p. 4 (retiré à la refonte).
+
 **Ajouter une leçon ou un exercice = 3 gestes :** copier le modèle `_TEMPLATES/` dans `french/<niveau>/<ID>-<slug>/`, remplir le contenu, ajouter l'entrée au `catalog.json`. Rien d'autre à toucher.
 
 **Créer un test = 1 entrée** dans la section `tests` du catalogue (titre, sources, nombre de questions, durée ou non). Eric décide de la pédagogie ; le tirage, le score, le chrono et la notification sont automatiques.

@@ -124,3 +124,15 @@ En pratique, la liste d'enregistrement d'un chapitre tient en quelques lignes.
 
 ### 9.8 Leçon parente (2026-08-05)
 La série a désormais une **leçon parente** : **A1-L-000 « L'alphabet et la prononciation »** (`french/a1/00-alphabet/`). Chaque exercice de la série (présent et à venir) porte en tête le bandeau **« 📖 Avant de commencer, revois la leçon → L'alphabet et la prononciation »** (lien vers `/french/a1/00-alphabet/index.html`) et, au catalogue, `lecons:["A1-L-000"]` — **lien bidirectionnel obligatoire** : ajouter aussi l'exercice à `A1-L-000.exercices` (sinon `check_site` signale un lien asymétrique). Appliqué à A1-E-007 et A1-E-009.
+
+## 10. Refonte de décembre 2026 — la p. 4 (A1-E-009) devient le modèle
+Décisions d'Eric (11-12/12/2026). Elles **priment** sur les points 3, 4, 5 et 9.7 ci-dessus en cas de conflit ; la p. 3 (A1-E-007) sera alignée plus tard.
+- **Codage** : suivre le skill `prononciation-couleur` (version 12/2026) — finales C/R/F/L prononcées en rouge, voyelle qui reçoit la liaison en rouge, **liaisons facultatives jamais codées**, enchaînements consonantiques **jamais marqués dans le texte** (légende et exercices seulement), inversion avec tiret (`di^t-‿^elle`), nombre en chiffres suivi de sa forme en lettres entre parenthèses.
+- **Moteur** : `js/mona.js` + `css/mona.css` (plus de moteur recopié dans chaque page).
+- **Étape 1** : cases en **pointillé neutre, sans couleur** (une couleur trahirait le bon accent) ; à, ù, â, ô, î restent à placer (orthographe).
+- **Légende** : **ouverte** dans une **leçon** ; **pliable** (Afficher / Show ↔ Masquer / Hide), **fermée à l'arrivée**, dans un **exercice**, sous un **bandeau corail bien visible** « 🎨 Légende des couleurs · Colour key ». Sections : accents · lettres (muette, CaReFuL, exception) · liaisons (sons [z] [t] [n] [r] [v] [p], h muet, nombres) · enchaînements · mots difficiles ; chaque ligne a son 🔊 FR (`pro_leg_*.mp3`).
+- **Bandeau « 📖 Avant de commencer, revois la leçon »** : FR + EN, avec 🔊 FR et 🔊 EN (`pro_revoir.mp3`, `pro_revoir_en.mp3`).
+- **Toutes les consignes** (étapes et exercices A–E) : FR + EN avec 🔊 FR **et** 🔊 EN. Préfixe `pro_` = audio commun à la série (copié dans chaque chapitre).
+- **Étape 2** : lecteur **au-dessus** du texte ; plus de boutons « paragraphe précédent / suivant ». **Étape 3** : bouton Enregistrer **au-dessus** du texte.
+- **Exercices** : chaque bonne réponse a son audio (`p<P>_rep_*.mp3`) ; C propose « obligatoire / interdite / facultative / enchaînement » ; D : la réponse verte reste cliquable et joue l'audio même après une erreur ; E : « répète chaque mot à voix haute ».
+
