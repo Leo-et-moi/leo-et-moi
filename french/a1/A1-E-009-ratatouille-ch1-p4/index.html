@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Ratatouille Ch.1 p.4 — PRO-NON-CIA-TION avec LÉO · A1</title>
+<link rel="stylesheet" href="/css/site.css">
 <style>
 /* ═══ RESET ══════════════════════════════════════════════════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -285,7 +286,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 /* ═══ Ajouts 12/2026 : bandeau leçon, légende redessinée, réponses audio ═══ */
 .revoir{background:#FBF3E2;border:1px solid #D4920A;border-radius:12px;padding:12px 16px;margin:14px 0;font-size:16px;line-height:1.5}
 .revoir a{color:#2C4A7C;font-weight:bold}
-.revoir > .en{display:block;color:#4A6580;font-size:15px;margin-top:2px}
+.revoir .en{color:#4A6580;font-size:15px}
 .revoir .audio-row{margin-top:8px}
 .revoir .abtn.fr{border-color:#D4920A;color:#9A6A07}
 .instr-box .abtn.en{background:var(--slate);color:#fff;border-color:var(--slate)}
@@ -300,15 +301,13 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 .legend-box{margin-top:8px}
 .leg-sec{font-size:15px;font-weight:bold;color:var(--dark);margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--div)}
 .leg-sec:first-child{margin-top:0}
-.leg-sec .en{font-weight:normal;color:var(--slate);font-size:13px}
+.leg-sec .en{display:inline;text-align:left;font-weight:normal;color:var(--slate);font-size:13px}
 .leg-sub{margin-left:28px}
 .leg-txt .ex{display:block;margin-top:2px}
 .exo-instr{background:rgba(232,80,58,.08);border-left:4px solid var(--coral);border-radius:8px;padding:10px 12px;margin:6px 0 12px}
 .exo-instr > .fr{font-size:15px;color:var(--text)}
 .exo-instr > .en{font-size:13px;color:var(--slate);margin:2px 0 8px}
 .exo-instr .abtn.fr{border-color:var(--coral);color:var(--coral)}
-.rep-spk{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:16px;
-  min-height:36px;padding:4px 12px;font-size:14px;font-weight:bold;cursor:pointer;margin-left:6px}
 .qd-opt.show-ok:not(:disabled),.qd-opt.sel-ok:not(:disabled){cursor:pointer}
 .qd-hint{font-size:13px;color:var(--slate);margin-top:6px;display:none}
 .qd-hint.show{display:block}
@@ -325,31 +324,18 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 </header>
 
 <main class="main" id="mainContent">
-  <div class="revoir">📖 Avant de commencer, revois la leçon&nbsp;: <a href="/french/a1/00-alphabet/index.html">L'alphabet et la prononciation</a>
-    <span class="en">Before you start, review the lesson.</span>
-    <div class="audio-row">
-      <button class="abtn fr" onclick="A('audio/pro_revoir.mp3')">🔊&nbsp;FR</button>
-      <button class="abtn en" onclick="A('audio/pro_revoir_en.mp3')">🔊&nbsp;EN</button>
-    </div>
-  </div>
+  <div class="revoir" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_revoir.mp3')" aria-label="Écouter">🔊</button></span><div>📖 Avant de commencer, revois la leçon&nbsp;: <a href="/french/a1/00-alphabet/index.html">L'alphabet et la prononciation</a></div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_revoir_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Before you start, review the lesson.</div></div>
 
   <!-- ══════════════════ EN-TÊTE ══════════════════ -->
   <div class="hdr">
     <div><span class="hdr-chip">A1</span></div>
     <div class="hdr-series">
       PRO-NON-CIA-TION avec LÉO
-      <button class="spk spk-sm" onclick="A('audio/A1-E-007_titre.mp3')" aria-label="Écouter le titre de la série">🔊</button>
+      <button class="t-play" onclick="A('audio/A1-E-007_titre.mp3')" aria-label="Écouter le titre de la série">🔊</button>
     </div>
     <div class="hdr-sub">Exercice de lecture avec aide d'écoute&nbsp;·&nbsp;Reading exercise with listening support</div>
     <div class="hdr-title">La Ratatouille Folle — Chapitre&nbsp;1&nbsp;: La Préparation&nbsp;·&nbsp;p.&nbsp;4</div>
-    <div class="instr-box">
-      <div class="instr-fr">Suis les quatre étapes dans l'ordre&nbsp;: place les accents, lis en écoutant, enregistre-toi, puis fais les exercices.</div>
-      <div class="instr-en">Follow the four steps in order: place the accents, read while listening, record yourself, then do the exercises.</div>
-      <div class="audio-row">
-        <button class="abtn fr" onclick="A('audio/A1-E-007_intro.mp3')">🔊&nbsp;FR</button>
-        <button class="abtn en" onclick="A('audio/pro_intro_en.mp3')">🔊&nbsp;EN</button>
-      </div>
-    </div>
+    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/A1-E-007_intro.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">Suis les quatre étapes dans l'ordre&nbsp;: place les accents, lis en écoutant, enregistre-toi, puis fais les exercices.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_intro_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Follow the four steps in order: place the accents, read while listening, record yourself, then do the exercises.</div></div>
   </div>
 
   <!-- ══════════════════ LÉGENDE (pliable : page d'exercice) ══════════════════ -->
@@ -374,14 +360,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       <span class="etape-num">Étape&nbsp;1</span>
       <span class="etape-title">Place les accents&nbsp;·&nbsp;Add the missing accents to the passage</span>
     </div>
-    <div class="instr-box">
-      <div class="instr-fr">À toi de placer les <b>accents</b>&nbsp;: tape sur chaque lettre encadrée, elle change (e &rarr; é &rarr; è &rarr; ê&hellip;). Arrête-toi sur le bon accent, puis clique sur «&nbsp;Vérifier&nbsp;». Pas besoin de clavier&nbsp;! Les autres couleurs sont déjà là (vert = lettres muettes, rouge = lettres à prononcer, orange = mots difficiles).</div>
-      <div class="instr-en">Your job: place the <b>accents</b>. Tap each boxed letter, it cycles (e &rarr; é &rarr; è &rarr; ê&hellip;). Stop on the right one, then click «&nbsp;Check&nbsp;». No keyboard needed! The other colours are already there (green = silent letters, red = letters to pronounce, orange = tricky words).</div>
-      <div class="audio-row">
-        <button class="abtn fr" onclick="A('audio/pro_e1.mp3')">🔊&nbsp;FR</button>
-        <button class="abtn en" onclick="A('audio/pro_e1_en.mp3')">🔊&nbsp;EN</button>
-      </div>
-    </div>
+    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_e1.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">À toi de placer les <b>accents</b>&nbsp;: tape sur chaque lettre encadrée, elle change (e &rarr; é &rarr; è &rarr; ê&hellip;). Arrête-toi sur le bon accent, puis clique sur «&nbsp;Vérifier&nbsp;». Pas besoin de clavier&nbsp;! Les autres couleurs sont déjà là (vert = lettres muettes, rouge = lettres à prononcer, orange = mots difficiles).</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_e1_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Your job: place the <b>accents</b>. Tap each boxed letter, it cycles (e &rarr; é &rarr; è &rarr; ê&hellip;). Stop on the right one, then click «&nbsp;Check&nbsp;». No keyboard needed! The other colours are already there (green = silent letters, red = letters to pronounce, orange = tricky words).</div></div>
     <div class="text-block" id="text-step1"><!-- rempli par le script --></div>
     <div class="verify-bar">
       <button class="btn-verify" onclick="verifyAccents()">✓ Vérifier · Check</button>
@@ -396,14 +375,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       <span class="etape-num">Étape&nbsp;2</span>
       <span class="etape-title">Lis en écoutant&nbsp;·&nbsp;Read while listening</span>
     </div>
-    <div class="instr-box">
-      <div class="instr-fr">Écoute l'audio (&#9654; / &#10073;&#10073;) et lis à haute voix en même temps. <b style="color:var(--muet)">Ne prononce pas</b> les lettres vertes. <b style="color:var(--liaison)">Prononce les lettres rouges</b>&nbsp;: les consonnes finales C, R, F, L et les liaisons (&#8255;). Les accents colorés t'aident à bien prononcer. <b style="color:var(--diff)">La couleur orange</b> signale les mots difficiles.</div>
-      <div class="instr-en">Play the audio (&#9654; / &#10073;&#10073;) and read aloud at the same time. <b style="color:var(--muet)">Do not pronounce</b> the green letters. <b style="color:var(--liaison)">Do pronounce the red letters</b>: final C, R, F, L and liaisons (&#8255;). The coloured accents help you pronounce correctly. <b style="color:var(--diff)">Orange</b> marks the tricky words.</div>
-      <div class="audio-row">
-        <button class="abtn fr" onclick="A('audio/pro_e2.mp3')">🔊&nbsp;FR</button>
-        <button class="abtn en" onclick="A('audio/pro_e2_en.mp3')">🔊&nbsp;EN</button>
-      </div>
-    </div>
+    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_e2.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">Écoute l'audio (&#9654; / &#10073;&#10073;) et lis à haute voix en même temps. <b style="color:var(--muet)">Ne prononce pas</b> les lettres vertes. <b style="color:var(--liaison)">Prononce les lettres rouges</b>&nbsp;: les consonnes finales C, R, F, L et les liaisons (&#8255;). Les accents colorés t'aident à bien prononcer. <b style="color:var(--diff)">La couleur orange</b> signale les mots difficiles.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_e2_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Play the audio (&#9654; / &#10073;&#10073;) and read aloud at the same time. <b style="color:var(--muet)">Do not pronounce</b> the green letters. <b style="color:var(--liaison)">Do pronounce the red letters</b>: final C, R, F, L and liaisons (&#8255;). The coloured accents help you pronounce correctly. <b style="color:var(--diff)">Orange</b> marks the tricky words.</div></div>
     <div class="player-wrap">
       <div class="player-top">
         <button class="play-btn" id="playBtn" onclick="togglePlay()" aria-label="Lecture / Pause">▶</button>
@@ -421,14 +393,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       <span class="etape-num">Étape&nbsp;3</span>
       <span class="etape-title">Enregistre-toi&nbsp;·&nbsp;Record yourself</span>
     </div>
-    <div class="instr-box">
-      <div class="instr-fr">Lis le texte à haute voix et enregistre-toi. Réécoute-toi, puis télécharge ton enregistrement et envoie-le à ton professeur.</div>
-      <div class="instr-en">Read the text aloud and record yourself. Listen back, then download your recording and send it to your teacher.</div>
-      <div class="audio-row">
-        <button class="abtn fr" onclick="A('audio/A1-E-007_e3.mp3')">🔊&nbsp;FR</button>
-        <button class="abtn en" onclick="A('audio/pro_e3_en.mp3')">🔊&nbsp;EN</button>
-      </div>
-    </div>
+    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/A1-E-007_e3.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">Lis le texte à haute voix et enregistre-toi. Réécoute-toi, puis télécharge ton enregistrement et envoie-le à ton professeur.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_e3_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Read the text aloud and record yourself. Listen back, then download your recording and send it to your teacher.</div></div>
     <div class="rec-wrap">
       <button class="btn-record idle" id="recBtn" onclick="toggleRecord()">🔴&nbsp;Enregistrer&nbsp;·&nbsp;Record</button>
       <div class="rec-controls" id="recControls" style="display:none">
@@ -446,62 +411,35 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       <span class="etape-num">Étape&nbsp;4</span>
       <span class="etape-title">Exercices&nbsp;·&nbsp;Exercises</span>
     </div>
-    <div class="instr-box">
-      <div class="instr-fr">Clique sur la bonne réponse. Chaque exercice se corrige tout seul.</div>
-      <div class="instr-en">Click the right answer. Each exercise checks itself.</div>
-      <div class="audio-row">
-        <button class="abtn fr" onclick="A('audio/A1-E-007_e4.mp3')">🔊&nbsp;FR</button>
-        <button class="abtn en" onclick="A('audio/pro_e4_en.mp3')">🔊&nbsp;EN</button>
-      </div>
-    </div>
+    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/A1-E-007_e4.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">Clique sur la bonne réponse. Chaque exercice se corrige tout seul.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_e4_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Click the right answer. Each exercise checks itself.</div></div>
 
     <div class="exo">
       <div class="exo-title">Exercice&nbsp;<span>A</span> — Muet ou prononcé&nbsp;?</div>
-      <div class="exo-instr">
-        <div class="fr">La lettre en rouge est-elle muette ou prononcée dans ce contexte&nbsp;?</div>
-        <div class="en">Is the red letter silent or pronounced in this context?</div>
-        <div class="audio-row"><button class="abtn fr" onclick="A('audio/pro_exA.mp3')">🔊&nbsp;FR</button><button class="abtn en" onclick="A('audio/pro_exA_en.mp3')">🔊&nbsp;EN</button></div>
-      </div>
+      <div class="exo-instr" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_exA.mp3')" aria-label="Écouter">🔊</button></span><div class="fr">La lettre en rouge est-elle muette ou prononcée dans ce contexte&nbsp;?</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_exA_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Is the red letter silent or pronounced in this context?</div></div>
       <div id="exoA"></div>
     </div>
 
     <div class="exo">
       <div class="exo-title">Exercice&nbsp;<span>B</span> — Liaisons</div>
-      <div class="exo-instr">
-        <div class="fr">Clique sur l'espace entre les deux mots pour placer &#x203F;, puis choisis le son.</div>
-        <div class="en">Click the space between the two words to place &#x203F;, then choose the sound.</div>
-        <div class="audio-row"><button class="abtn fr" onclick="A('audio/pro_exB.mp3')">🔊&nbsp;FR</button><button class="abtn en" onclick="A('audio/pro_exB_en.mp3')">🔊&nbsp;EN</button></div>
-      </div>
+      <div class="exo-instr" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_exB.mp3')" aria-label="Écouter">🔊</button></span><div class="fr">Clique sur l'espace entre les deux mots pour placer &#x203F;, puis choisis le son.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_exB_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Click the space between the two words to place &#x203F;, then choose the sound.</div></div>
       <div id="exoB"></div>
     </div>
 
     <div class="exo">
       <div class="exo-title">Exercice&nbsp;<span>C</span> — Liaison ou enchaînement&nbsp;?</div>
-      <div class="exo-instr">
-        <div class="fr">Liaison obligatoire, interdite, facultative — ou enchaînement&nbsp;?</div>
-        <div class="en">Required, forbidden or optional liaison — or linking?</div>
-        <div class="audio-row"><button class="abtn fr" onclick="A('audio/pro_exC.mp3')">🔊&nbsp;FR</button><button class="abtn en" onclick="A('audio/pro_exC_en.mp3')">🔊&nbsp;EN</button></div>
-      </div>
+      <div class="exo-instr" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_exC.mp3')" aria-label="Écouter">🔊</button></span><div class="fr">Liaison obligatoire, interdite, facultative — ou enchaînement&nbsp;?</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_exC_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Required, forbidden or optional liaison — or linking?</div></div>
       <div id="exoC"></div>
     </div>
 
     <div class="exo">
       <div class="exo-title">Exercice&nbsp;<span>D</span> — Homophones</div>
-      <div class="exo-instr">
-        <div class="fr">Quel mot se prononce pareil&nbsp;? Clique sur la réponse verte pour l'écouter.</div>
-        <div class="en">Which word sounds the same? Click the green answer to hear it.</div>
-        <div class="audio-row"><button class="abtn fr" onclick="A('audio/pro_exD.mp3')">🔊&nbsp;FR</button><button class="abtn en" onclick="A('audio/pro_exD_en.mp3')">🔊&nbsp;EN</button></div>
-      </div>
+      <div class="exo-instr" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_exD.mp3')" aria-label="Écouter">🔊</button></span><div class="fr">Quel mot se prononce pareil&nbsp;? Clique sur la réponse verte pour l'écouter.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_exD_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Which word sounds the same? Click the green answer to hear it.</div></div>
       <div id="exoD"></div>
     </div>
 
     <div class="exo">
       <div class="exo-title">Exercice&nbsp;<span>E</span> — Mots difficiles</div>
-      <div class="exo-instr">
-        <div class="fr">Clique sur 🔊 pour entendre chaque mot, puis répète chaque mot à voix haute.</div>
-        <div class="en">Click 🔊 to hear each word, then repeat each word aloud.</div>
-        <div class="audio-row"><button class="abtn fr" onclick="A('audio/pro_exE.mp3')">🔊&nbsp;FR</button><button class="abtn en" onclick="A('audio/pro_exE_en.mp3')">🔊&nbsp;EN</button></div>
-      </div>
+      <div class="exo-instr" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_exE.mp3')" aria-label="Écouter">🔊</button></span><div class="fr">Clique sur 🔊 pour entendre chaque mot, puis répète chaque mot à voix haute.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_exE_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Click 🔊 to hear each word, then repeat each word aloud.</div></div>
       <div id="exoE"></div>
     </div>
 
@@ -606,7 +544,7 @@ function legendHTML() {
     return '<div class="leg-row' + (r.sub ? ' leg-sub' : '') + '">'
       + (r.sub ? '' : '<span class="leg-sw" style="background:' + r.sw + '"></span>')
       + '<span class="leg-txt">' + t + '</span>'
-      + '<button class="spk" onclick="A(\'' + r.a + '\')" aria-label="Écouter">🔊</button></div>';
+      + '<button class="t-play" onclick="A(\'' + r.a + '\')" aria-label="Écouter">🔊</button></div>';
   }).join('');
 }
 function toggleLeg() {
@@ -748,7 +686,7 @@ var EXO_E = [
   {word:'français', pron:'fran·sè', file:'audio/A1-E-007_md_francais.mp3'}
 ];
 
-function repBtn(src) { return '<button class="rep-spk" onclick="A(\'' + src + '\')" aria-label="Écouter la bonne réponse">🔊 Écouter</button>'; }
+function repBtn(src) { return ' <button class="t-play" style="vertical-align:middle" onclick="A(\'' + src + '\')" aria-label="Écouter la bonne réponse">🔊</button>'; }
 
 function buildA() {
   return EXO_A.map(function(item, i) {
@@ -840,7 +778,7 @@ function ansD(i, k, btn) {
 function buildE() {
   return '<div class="md-grid">' + EXO_E.map(function(item) {
     return '<div class="md-card"><div class="md-info"><div class="md-word">' + esc(item.word) + '</div><div class="md-pron">[' + esc(item.pron) + ']</div></div>'
-      + '<button class="md-spk" onclick="A(\'' + item.file + '\')" aria-label="Écouter ' + esc(item.word) + '">🔊</button></div>';
+      + '<button class="t-play" onclick="A(\'' + item.file + '\')" aria-label="Écouter ' + esc(item.word) + '">🔊</button></div>';
   }).join('') + '</div>';
 }
 
