@@ -206,17 +206,19 @@ difficile avant de coder) :
   https://vitrinelinguistique.oqlf.gouv.qc.ca (norme québécoise).
 
 ## Correspondance couleurs (appliquée par le moteur) + sons
-aigu = jaune (é = son fermé « é ») · grave = rose (è ; à, ù) · circonflexe =
-turquoise (ê ; â, ô, î, û) · tréma = violet (ë, ï, ü, ÿ — sépare les syllabes) ·
+aigu = jaune (é = son fermé « é ») · grave = rose (è) · circonflexe =
+turquoise (ê) · à, ù, â, ô, î, û = non colorés (orthographe) · tréma = violet (ë, ï, ü, ÿ — sépare les syllabes) ·
 cédille = orange (ç = « s ») · lettre muette = vert gras · liaison = rouge gras ·
 CaReFuL (C/R/F/L prononcé, .cf) = rouge gras · exception (.exc) = rouge gras
 SOULIGNÉ · mot difficile = orange.
-- à, ù, â, ô, î, û gardent leur couleur ; la légende précise qu'au niveau A1 ils
-  **ne changent pas la prononciation** (question d'orthographe). Ils restent à
-  placer à l'étape 1.
-- **Étape 1 (placer les accents)** : toutes les cases sont en **pointillé
-  NEUTRE, sans couleur** — une case colorée trahirait le bon accent. Les
-  couleurs apparaissent à l'étape 2.
+- **à, ù, â, ô, î, û : JAMAIS colorés** (décision d'Eric, 12/12/2026) — au
+  niveau A1 ils ne changent pas la prononciation, c'est une question
+  d'orthographe. Ils restent à placer à l'étape 1, dans une case en pointillé
+  **neutre** (sans couleur) : l'élève comprend qu'il doit trouver la bonne
+  orthographe.
+- **Toutes les autres couleurs de la légende sont posées sur les lettres du
+  texte**, à toutes les étapes. À l'étape 1, chaque accent à placer est une case
+  en pointillé **de la couleur de son accent** (rouge s'il reçoit une liaison).
 - **Moteur** : `js/mona.js` (notation complète ci-dessus).
 Variables : --aigu:#B8820A; --grave:#B5367A; --circ:#1A8A7A; --trema:#7B3FB5;
 --cedille:#E8503A; --muet:#1E7B45; --liaison:#C0392B; --cf:#C0392B; --diff:#C4640A.

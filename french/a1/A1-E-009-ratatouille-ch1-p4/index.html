@@ -339,23 +339,23 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
     </div>
     <div class="hdr-sub">Exercice de lecture avec aide d'écoute&nbsp;·&nbsp;Reading exercise with listening support</div>
     <div class="hdr-title">La Ratatouille Folle — Chapitre&nbsp;1&nbsp;: La Préparation&nbsp;·&nbsp;p.&nbsp;4</div>
-    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/A1-E-007_intro.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">Suis les quatre étapes dans l'ordre&nbsp;: place les accents, lis en écoutant, enregistre-toi, puis fais les exercices.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_intro_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Follow the four steps in order: place the accents, read while listening, record yourself, then do the exercises.</div></div>
+    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_intro.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">Suis les quatre étapes dans l'ordre&nbsp;: place les accents, lis en écoutant, fais les exercices, puis enregistre-toi.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_intro_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Follow the four steps in order: place the accents, read while listening, do the exercises, then record yourself.</div></div>
   </div>
 
   <!-- ══════════════════ LÉGENDE (pliable : page d'exercice) ══════════════════ -->
   <button class="legend-toggle" id="legToggle" aria-expanded="false" aria-controls="legBox">
     <span class="lt-ico" aria-hidden="true">🎨</span>
-    <span class="lt-txt">Légende des couleurs<span class="lt-sub">Colour key</span></span>
+    <span class="lt-txt">Légende des couleurs&nbsp;: règles de prononciation<span class="lt-sub">Colour key: pronunciation rules</span></span>
     <span class="lt-act" id="legAct">Afficher / Show ▾</span>
   </button>
-  <div class="legend-box" id="legBox" role="region" aria-label="Légende des couleurs"><!-- rempli par le script --></div>
+  <div class="legend-box" id="legBox" role="region" aria-label="Légende des couleurs : règles de prononciation"><!-- rempli par le script --></div>
 
   <!-- ══════════════════ ÉTAPES ══════════════════ -->
   <div class="steps-nav" role="tablist">
     <button class="step-pill active" id="pill1" onclick="goStep(1)" role="tab" aria-selected="true">1<span class="pill-label">Accents</span></button>
     <button class="step-pill" id="pill2" onclick="goStep(2)" role="tab" aria-selected="false">2<span class="pill-label">Écouter</span></button>
-    <button class="step-pill" id="pill3" onclick="goStep(3)" role="tab" aria-selected="false">3<span class="pill-label">Enregistrer</span></button>
-    <button class="step-pill" id="pill4" onclick="goStep(4)" role="tab" aria-selected="false">4<span class="pill-label">Exercices</span></button>
+    <button class="step-pill" id="pill3" onclick="goStep(3)" role="tab" aria-selected="false">3<span class="pill-label">Exercices</span></button>
+    <button class="step-pill" id="pill4" onclick="goStep(4)" role="tab" aria-selected="false">4<span class="pill-label">Enregistrer</span></button>
   </div>
 
   <!-- ══════════════════ ÉTAPE 1 — PLACE LES ACCENTS ══════════════════ -->
@@ -364,7 +364,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       <span class="etape-num">Étape&nbsp;1</span>
       <span class="etape-title">Place les accents&nbsp;·&nbsp;Add the missing accents to the passage</span>
     </div>
-    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_e1.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">À toi de placer les <b>accents</b>&nbsp;: tape sur chaque lettre encadrée, elle change (e &rarr; é &rarr; è &rarr; ê&hellip;). Arrête-toi sur le bon accent, puis clique sur «&nbsp;Vérifier&nbsp;». Pas besoin de clavier&nbsp;! Les autres couleurs sont déjà là (vert = lettres muettes, rouge = lettres à prononcer, orange = mots difficiles).</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_e1_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Your job: place the <b>accents</b>. Tap each boxed letter, it cycles (e &rarr; é &rarr; è &rarr; ê&hellip;). Stop on the right one, then click «&nbsp;Check&nbsp;». No keyboard needed! The other colours are already there (green = silent letters, red = letters to pronounce, orange = tricky words).</div></div>
+    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_e1.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">À toi de placer les <b>accents</b>&nbsp;: pas besoin de clavier&nbsp;! Clique sur chaque lettre encadrée, elle change (e &rarr; é &rarr; è &rarr; ê&hellip;). Arrête-toi sur le bon accent. À la fin de ta lecture, clique sur «&nbsp;Vérifier&nbsp;». Les autres couleurs sont déjà en place (vert = lettres muettes, rouge = lettres à prononcer, orange = mots difficiles).</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_e1_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Your job: place the <b>accents</b>. No keyboard needed! Click each boxed letter, it cycles (e &rarr; é &rarr; è &rarr; ê&hellip;). Stop on the right accent. When you have finished reading, click «&nbsp;Check&nbsp;». The other colours are already in place (green = silent letters, red = letters to pronounce, orange = tricky words).</div></div>
     <div class="text-block" id="text-step1"><!-- rempli par le script --></div>
     <div class="verify-bar">
       <button class="btn-verify" onclick="verifyAccents()">✓ Vérifier · Check</button>
@@ -391,28 +391,10 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
     <div class="text-block" id="text-step2"><!-- rempli par le script --></div>
   </section>
 
-  <!-- ══════════════════ ÉTAPE 3 — ENREGISTRE-TOI ══════════════════ -->
+  <!-- ══════════════════ ÉTAPE 3 — EXERCICES ══════════════════ -->
   <section class="etape" id="e3" role="tabpanel">
     <div class="etape-hdr">
       <span class="etape-num">Étape&nbsp;3</span>
-      <span class="etape-title">Enregistre-toi&nbsp;·&nbsp;Record yourself</span>
-    </div>
-    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/A1-E-007_e3.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">Lis le texte à haute voix et enregistre-toi. Réécoute-toi, puis télécharge ton enregistrement et envoie-le à ton professeur.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_e3_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Read the text aloud and record yourself. Listen back, then download your recording and send it to your teacher.</div></div>
-    <div class="rec-wrap">
-      <button class="btn-record idle" id="recBtn" onclick="toggleRecord()">🔴&nbsp;Enregistrer&nbsp;·&nbsp;Record</button>
-      <div class="rec-controls" id="recControls" style="display:none">
-        <button class="btn-listen" onclick="listenBack()">▶ Réécouter · Listen</button>
-        <button class="btn-dl" onclick="downloadRec()">⬇ Télécharger · Download</button>
-      </div>
-      <p class="rec-note">🎤 Le navigateur demandera l'accès au microphone.&nbsp;·&nbsp;The browser will ask for mic access.</p>
-    </div>
-    <div class="text-block" id="text-step3"><!-- rempli par le script --></div>
-  </section>
-
-  <!-- ══════════════════ ÉTAPE 4 — EXERCICES ══════════════════ -->
-  <section class="etape" id="e4" role="tabpanel">
-    <div class="etape-hdr">
-      <span class="etape-num">Étape&nbsp;4</span>
       <span class="etape-title">Exercices&nbsp;·&nbsp;Exercises</span>
     </div>
     <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/A1-E-007_e4.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">Clique sur la bonne réponse. Chaque exercice se corrige tout seul.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_e4_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Click the right answer. Each exercise checks itself.</div></div>
@@ -447,6 +429,24 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       <div id="exoE"></div>
     </div>
 
+
+  </section>
+  <!-- ══════════════════ ÉTAPE 4 — ENREGISTRE-TOI ══════════════════ -->
+  <section class="etape" id="e4" role="tabpanel">
+    <div class="etape-hdr">
+      <span class="etape-num">Étape&nbsp;4</span>
+      <span class="etape-title">Enregistre-toi&nbsp;·&nbsp;Record yourself</span>
+    </div>
+    <div class="instr-box" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/A1-E-007_e3.mp3')" aria-label="Écouter">🔊</button></span><div class="instr-fr">Lis le texte à haute voix et enregistre-toi. Réécoute-toi, puis télécharge ton enregistrement et envoie-le à ton professeur.</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_e3_en.mp3')" aria-label="English">🔊 EN</button></span><div class="instr-en">Read the text aloud and record yourself. Listen back, then download your recording and send it to your teacher.</div></div>
+    <div class="rec-wrap">
+      <button class="btn-record idle" id="recBtn" onclick="toggleRecord()">🔴&nbsp;Enregistrer&nbsp;·&nbsp;Record</button>
+      <div class="rec-controls" id="recControls" style="display:none">
+        <button class="btn-listen" onclick="listenBack()">▶ Réécouter · Listen</button>
+        <button class="btn-dl" onclick="downloadRec()">⬇ Télécharger · Download</button>
+      </div>
+      <p class="rec-note">🎤 Le navigateur demandera l'accès au microphone.&nbsp;·&nbsp;The browser will ask for mic access.</p>
+    </div>
+    <div class="text-block" id="text-step3"><!-- rempli par le script --></div>
     <button class="done-btn" id="doneBtn" onclick="exerciceTermine()">
       ✅ Exercice terminé — clique ici&nbsp;·&nbsp;Exercise finished — click here
     </button>
@@ -454,6 +454,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
       Bravo&nbsp;! 🎉<br>Exercice complété.&nbsp;·&nbsp;Great job! Exercise completed.
     </div>
   </section>
+
 </main>
 
 <nav class="bottom-nav" aria-label="Navigation principale">
@@ -517,38 +518,90 @@ var MD_AUDIO = {
 /* ═══ LÉGENDE ═══ ⟦…⟧ = exemple écrit en notation, rendu par le moteur */
 var LEGEND = [
  {sec:'Les accents', en:'Accents'},
- {sw:'var(--aigu)', txt:'<b class="ac-aigu">é accent aigu</b> — «&nbsp;é&nbsp;» fermé. Ex.&nbsp;: ⟦préparé⟧, ⟦échange⟧.', a:'audio/pro_leg_aigu.mp3'},
- {sw:'var(--grave)', txt:'<b class="ac-grave">è accent grave</b> — «&nbsp;è&nbsp;» ouvert. Ex.&nbsp;: ⟦mère⟧, ⟦père⟧. L\'accent grave sur le ⟦à⟧ et le ⟦ù⟧ ne change pas la prononciation. Ex.&nbsp;: ⟦à⟧ moi, ⟦où⟧ vas-tu&nbsp;?', a:'audio/pro_leg_grave.mp3'},
- {sw:'var(--circ)', txt:'<b class="ac-circ">ê accent circonflexe</b> — se prononce comme l\'accent grave (è). Ex.&nbsp;: ⟦même⟧. L\'accent circonflexe sur le ⟦â⟧, ⟦ô⟧, ⟦î⟧ ne change pas la prononciation. Ex.&nbsp;: ⟦âge⟧, ⟦âne⟧, ⟦contrôle⟧, ⟦diplôme⟧, ⟦chaîne⟧, ⟦dîner⟧.', a:'audio/pro_leg_circ.mp3'},
- {sw:'var(--trema)', txt:'<b class="ac-trema">ë, ï, ü, ÿ tréma</b> — sépare les syllabes. Ex.&nbsp;: ⟦Noël⟧, ⟦maïs⟧, ⟦ambigüe⟧, ⟦L\'Haÿ-les-Roses⟧.', a:'audio/pro_leg_trema.mp3'},
- {sw:'var(--cedille)', txt:'<b class="ac-cedille">ç cédille</b> — «&nbsp;s&nbsp;». Ex.&nbsp;: ⟦françai{s}⟧, ⟦leçon⟧.', a:'audio/pro_leg_cedille.mp3'},
+ {sw:'var(--aigu)', a:'pro_leg_aigu',
+  txt:'<b class="ac-aigu">é accent aigu</b> — «&nbsp;é&nbsp;» fermé. Ex.&nbsp;: ⟦préparé⟧, ⟦échange⟧.',
+  tEn:'<b class="ac-aigu">é acute accent</b> — closed «&nbsp;é&nbsp;» sound. E.g.: ⟦préparé⟧, ⟦échange⟧.'},
+ {sw:'var(--grave)', a:'pro_leg_grave',
+  txt:'<b class="ac-grave">è accent grave</b> — «&nbsp;è&nbsp;» ouvert. Ex.&nbsp;: ⟦mère⟧, ⟦père⟧. L\'accent grave sur le ⟦à⟧ et le ⟦ù⟧ ne change pas la prononciation. Ex.&nbsp;: ⟦à⟧ moi, ⟦où⟧ vas-tu&nbsp;?',
+  tEn:'<b class="ac-grave">è grave accent</b> — open «&nbsp;è&nbsp;» sound. E.g.: ⟦mère⟧, ⟦père⟧. The grave accent on ⟦à⟧ and ⟦ù⟧ does not change the pronunciation. E.g.: ⟦à⟧ moi, ⟦où⟧ vas-tu&nbsp;?'},
+ {sw:'var(--circ)', a:'pro_leg_circ',
+  txt:'<b class="ac-circ">ê accent circonflexe</b> — se prononce comme l\'accent grave (è). Ex.&nbsp;: ⟦même⟧. L\'accent circonflexe sur le ⟦â⟧, ⟦ô⟧, ⟦î⟧ ne change pas la prononciation. Ex.&nbsp;: ⟦âge⟧, ⟦âne⟧, ⟦contrôle⟧, ⟦diplôme⟧, ⟦chaîne⟧, ⟦dîner⟧.',
+  tEn:'<b class="ac-circ">ê circumflex accent</b> — pronounced like the grave accent (è). E.g.: ⟦même⟧. The circumflex on ⟦â⟧, ⟦ô⟧, ⟦î⟧ does not change the pronunciation. E.g.: ⟦âge⟧, ⟦âne⟧, ⟦contrôle⟧, ⟦diplôme⟧, ⟦chaîne⟧, ⟦dîner⟧.'},
+ {sw:'var(--trema)', a:'pro_leg_trema',
+  txt:'<b class="ac-trema">ë, ï, ü, ÿ tréma</b> — sépare les syllabes. Ex.&nbsp;: ⟦Noël⟧, ⟦maïs⟧, ⟦ambigüe⟧, ⟦L\'Haÿ-les-Roses⟧.',
+  tEn:'<b class="ac-trema">ë, ï, ü, ÿ diaeresis (tréma)</b> — separates the syllables. E.g.: ⟦Noël⟧, ⟦maïs⟧, ⟦ambigüe⟧, ⟦L\'Haÿ-les-Roses⟧.'},
+ {sw:'var(--cedille)', a:'pro_leg_cedille',
+  txt:'<b class="ac-cedille">ç cédille</b> — «&nbsp;s&nbsp;». Ex.&nbsp;: ⟦françai{s}⟧, ⟦leçon⟧.',
+  tEn:'<b class="ac-cedille">ç cedilla</b> — «&nbsp;s&nbsp;» sound. E.g.: ⟦françai{s}⟧, ⟦leçon⟧.'},
  {sec:'Les lettres', en:'Letters'},
- {sw:'var(--muet)', txt:'<b class="muet">vert</b> — lettre muette&nbsp;: on ne la prononce pas. Ex.&nbsp;: ⟦ba{s}⟧, ⟦livre{s}⟧.', a:'audio/pro_leg_muet.mp3'},
- {sw:'var(--cf)', txt:'<b class="cf">rouge</b> — consonne finale C, R, F, L prononcée (règle CaReFuL). Ex.&nbsp;: ⟦ave[c]⟧, ⟦su[r]⟧, ⟦neu[f]⟧, ⟦i[l]⟧.', a:'audio/pro_leg_careful.mp3'},
- {sw:'var(--cf)', txt:'<b class="exc">rouge souligné</b> — exception&nbsp;: la finale se prononce alors qu\'elle devrait être muette. Ex.&nbsp;: ⟦bu[t]⟧.', a:'audio/pro_leg_exception.mp3'},
+ {sw:'var(--muet)', a:'pro_leg_muet',
+  txt:'<b class="muet">vert</b> — lettre muette&nbsp;: on ne la prononce pas. Ex.&nbsp;: ⟦ba{s}⟧, ⟦livre{s}⟧.',
+  tEn:'<b class="muet">green</b> — silent letter: you do not pronounce it. E.g.: ⟦ba{s}⟧, ⟦livre{s}⟧.'},
+ {sw:'var(--cf)', a:'pro_leg_careful',
+  txt:'<b class="cf">rouge</b> — consonne finale C, R, F, L prononcée (règle CaReFuL). Ex.&nbsp;: ⟦ave[c]⟧, ⟦su[r]⟧, ⟦neu[f]⟧, ⟦i[l]⟧.',
+  tEn:'<b class="cf">red</b> — final consonant C, R, F, L that is pronounced (the CaReFuL rule). E.g.: ⟦ave[c]⟧, ⟦su[r]⟧, ⟦neu[f]⟧, ⟦i[l]⟧.'},
+ {sw:'var(--cf)', a:'pro_leg_exception',
+  txt:'<b class="exc">rouge souligné</b> — exception&nbsp;: la finale se prononce alors qu\'elle devrait être muette. Ex.&nbsp;: ⟦bu[t]⟧.',
+  tEn:'<b class="exc">underlined red</b> — exception: the final letter is pronounced although it should be silent. E.g.: ⟦bu[t]⟧.'},
  {sec:'Les liaisons <span class="liaison">‿</span>', en:'Liaisons — red, before a vowel or a silent h'},
- {sw:'var(--liaison)', txt:'<b class="liaison">rouge ‿</b> — liaison, devant une voyelle&nbsp;: la consonne muette se prononce et la voyelle qui la reçoit passe en rouge.', a:'audio/pro_leg_liaison.mp3'},
- {sub:1, txt:'Le son <b>[z]</b> (avec s, x, z). Ex.&nbsp;: ⟦nou^s‿^avon{s}⟧ (nou-zavons), ⟦deu^x‿^enfant{s}⟧ (deu-zenfants).', a:'audio/pro_leg_liaison_z.mp3'},
- {sub:1, txt:'Le son <b>[t]</b> (avec t, d). Ex.&nbsp;: ⟦c\'es^t‿^important⟧ (c\'es-timportant), ⟦un gran^d‿^homme⟧ (un gran-tomme — le d devient toujours [t] à l\'oral).', a:'audio/pro_leg_liaison_t.mp3'},
- {sub:1, txt:'Le son <b>[n]</b> (avec n). Ex.&nbsp;: ⟦u^n‿^ami⟧ (u-nami), ⟦mo^n‿^école⟧ (mo-nécole).', a:'audio/pro_leg_liaison_n.mp3'},
- {sub:1, txt:'Le son <b>[r]</b> (avec r, entre l\'adjectif et le nom). Ex.&nbsp;: ⟦le dernie^r‿^hiver⟧ (le dernié-river).', a:'audio/pro_leg_liaison_r.mp3'},
- {sub:1, txt:'Le son <b>[v]</b> (avec f — seulement dans «&nbsp;neuf heures&nbsp;» et «&nbsp;neuf ans&nbsp;»). Ex.&nbsp;: ⟦neu^f‿^heure{s}⟧ (neu-veures), ⟦neu^f‿^an{s}⟧ (neu-vans).', a:'audio/pro_leg_liaison_v.mp3'},
- {sub:1, txt:'Le son <b>[p]</b> (avec p — seulement avec «&nbsp;trop&nbsp;» et «&nbsp;beaucoup&nbsp;»). Ex.&nbsp;: ⟦tro^p‿^heureux⟧ (tro-peureux), ⟦beaucou^p‿^aimé⟧ (beaucou-paimé).', a:'audio/pro_leg_liaison_p.mp3'},
- {sub:1, txt:'Devant un <b>h muet</b>, on fait la liaison comme devant une voyelle (le h reste vert). Ex.&nbsp;: ⟦le^s‿^homme{s}⟧ (lé-zommes), ⟦u^n‿^hôtel⟧ (u-nôtel). Attention&nbsp;: devant un <b>h aspiré</b>, la liaison est interdite&nbsp;: les | héros, des | haricots.', a:'audio/pro_leg_liaison_h.mp3'},
- {sub:1, txt:'Devant un <b>nombre</b>&nbsp;: liaison devant «&nbsp;un&nbsp;» et devant un h muet. Ex.&nbsp;: ⟦le^s‿^un{s}⟧ ([z]), ⟦troi^s‿^heure{s}⟧ ([z]). Pas de liaison devant «&nbsp;huit&nbsp;» et «&nbsp;onze&nbsp;»&nbsp;: les | huit, les | onze.', a:'audio/pro_leg_liaison_nombres.mp3'},
+ {sw:'var(--liaison)', a:'pro_leg_liaison',
+  txt:'<b class="liaison">rouge ‿</b> — liaison, devant une voyelle&nbsp;: la consonne muette se prononce et la voyelle qui la reçoit passe en rouge.',
+  tEn:'<b class="liaison">red ‿</b> — liaison, before a vowel: the silent consonant is pronounced and the vowel that receives it turns red.'},
+ {sub:1, a:'pro_leg_liaison_z',
+  txt:'Le son <b>[z]</b> (avec s, x, z). Ex.&nbsp;: ⟦nou^s‿^avon{s}⟧ (nou-zavons), ⟦deu^x‿^enfant{s}⟧ (deu-zenfants).',
+  tEn:'The <b>[z]</b> sound (with s, x, z). E.g.: ⟦nou^s‿^avon{s}⟧ (nou-zavons), ⟦deu^x‿^enfant{s}⟧ (deu-zenfants).'},
+ {sub:1, a:'pro_leg_liaison_t',
+  txt:'Le son <b>[t]</b> (avec t, d). Ex.&nbsp;: ⟦c\'es^t‿^important⟧ (c\'es-timportant), ⟦un gran^d‿^homme⟧ (un gran-tomme — le d devient toujours [t] à l\'oral).',
+  tEn:'The <b>[t]</b> sound (with t, d). E.g.: ⟦c\'es^t‿^important⟧ (c\'es-timportant), ⟦un gran^d‿^homme⟧ (un gran-tomme — the d always becomes [t] when spoken).'},
+ {sub:1, a:'pro_leg_liaison_n',
+  txt:'Le son <b>[n]</b> (avec n). Ex.&nbsp;: ⟦u^n‿^ami⟧ (un-nami), ⟦mo^n‿^école⟧ (mon-nécole).',
+  tEn:'The <b>[n]</b> sound (with n). E.g.: ⟦u^n‿^ami⟧ (un-nami), ⟦mo^n‿^école⟧ (mon-nécole).'},
+ {sub:1, a:'pro_leg_liaison_r',
+  txt:'Le son <b>[r]</b> (avec r, entre l\'adjectif et le nom). Ex.&nbsp;: ⟦le dernie^r‿^hiver⟧ (le dernié-river).',
+  tEn:'The <b>[r]</b> sound (with r, between the adjective and the noun). E.g.: ⟦le dernie^r‿^hiver⟧ (le dernié-river).'},
+ {sub:1, a:'pro_leg_liaison_v',
+  txt:'Le son <b>[v]</b> (avec f — seulement dans «&nbsp;neuf heures&nbsp;» et «&nbsp;neuf ans&nbsp;»). Ex.&nbsp;: ⟦neu^f‿^heure{s}⟧ (neu-veures), ⟦neu^f‿^an{s}⟧ (neu-vans).',
+  tEn:'The <b>[v]</b> sound (with f — only in «&nbsp;neuf heures&nbsp;» and «&nbsp;neuf ans&nbsp;»). E.g.: ⟦neu^f‿^heure{s}⟧ (neu-veures), ⟦neu^f‿^an{s}⟧ (neu-vans).'},
+ {sub:1, a:'pro_leg_liaison_p',
+  txt:'Le son <b>[p]</b> (avec p — seulement avec «&nbsp;trop&nbsp;» et «&nbsp;beaucoup&nbsp;»). Ex.&nbsp;: ⟦tro^p‿^heureux⟧ (tro-peureux), ⟦beaucou^p‿^aimé⟧ (beaucou-paimé).',
+  tEn:'The <b>[p]</b> sound (with p — only with «&nbsp;trop&nbsp;» and «&nbsp;beaucoup&nbsp;»). E.g.: ⟦tro^p‿^heureux⟧ (tro-peureux), ⟦beaucou^p‿^aimé⟧ (beaucou-paimé).'},
+ {sub:1, a:'pro_leg_liaison_h',
+  txt:'Devant un <b>h muet</b>, on fait la liaison comme devant une voyelle (le h reste muet-vert). Ex.&nbsp;: ⟦le^s‿^homme{s}⟧ (lé-zommes), ⟦u^n‿^hôtel⟧ (u-nôtel). Attention&nbsp;: devant un <b>h aspiré</b>, la liaison est interdite&nbsp;: les | héros, des | haricots.',
+  tEn:'Before a <b>silent h</b>, you make the liaison as before a vowel (the h stays silent, in green). E.g.: ⟦le^s‿^homme{s}⟧ (lé-zommes), ⟦u^n‿^hôtel⟧ (u-nôtel). Careful: before an <b>aspirated h</b>, the liaison is forbidden: les | héros, des | haricots.'},
+ {sub:1, a:'pro_leg_liaison_nombres',
+  txt:'Devant un <b>nombre</b>&nbsp;: liaison devant «&nbsp;un&nbsp;» et devant un h muet. Ex.&nbsp;: ⟦le^s‿^un{s}⟧ ([z]), ⟦troi^s‿^heure{s}⟧ ([z]). Pas de liaison devant «&nbsp;huit&nbsp;» et «&nbsp;onze&nbsp;»&nbsp;: les | huit, les | onze.',
+  tEn:'Before a <b>number</b>: liaison before «&nbsp;un&nbsp;» and before a silent h. E.g.: ⟦le^s‿^un{s}⟧ ([z]), ⟦troi^s‿^heure{s}⟧ ([z]). No liaison before «&nbsp;huit&nbsp;» and «&nbsp;onze&nbsp;»: les | huit, les | onze.'},
  {sec:'Les enchaînements <span class="ench">‿</span>', en:'Linking'},
- {sw:'#2C4A7C', txt:'<b class="ench">Enchaînement</b> — la consonne finale se prononce déjà&nbsp;; elle glisse sur la voyelle du mot suivant. Pas de signe dans le texte. Ex.&nbsp;: ave<span class="ench">c‿e</span>lle, i<span class="ench">l‿a</span>, quaran<span class="ench">te‿a</span>ns (karan-tan), neu<span class="ench">f‿e</span>nfants (neu-fenfants), ce<span class="ench">t‿e</span>space.', a:'audio/pro_leg_enchainement.mp3'},
+ {sw:'#2C4A7C', a:'pro_leg_enchainement',
+  txt:'<b class="ench">Enchaînement</b> — la consonne finale se prononce déjà&nbsp;; elle glisse sur la voyelle du mot suivant. Pas de signe dans le texte. Ex.&nbsp;: ave<span class="ench">c‿e</span>lle, i<span class="ench">l‿a</span>, quaran<span class="ench">te‿a</span>ns (karan-tan), neu<span class="ench">f‿e</span>nfants (neu-fenfants), ce<span class="ench">t‿e</span>space.',
+  tEn:'<b class="ench">Linking (enchaînement)</b> — the final consonant is already pronounced; it glides onto the vowel of the next word. No sign in the text. E.g.: ave<span class="ench">c‿e</span>lle, i<span class="ench">l‿a</span>, quaran<span class="ench">te‿a</span>ns (karan-tan), neu<span class="ench">f‿e</span>nfants (neu-fenfants), ce<span class="ench">t‿e</span>space.'},
  {sec:'Les mots difficiles', en:'Tricky words'},
- {sw:'var(--diff)', txt:'<b class="diff">orange</b> — mot difficile + prononciation entre crochets. Ex.&nbsp;: ⟦<sœur|seur>⟧, ⟦le^s‿^<yeux|zieu>⟧.', a:'audio/pro_leg_difficile.mp3'}
-];
+ {sw:'var(--diff)', a:'pro_leg_difficile',
+  txt:'<b class="diff">orange</b> — mot difficile + prononciation entre crochets. Ex.&nbsp;: ⟦<sœur|seur>⟧, ⟦le^s‿^<yeux|zieu>⟧.',
+  tEn:'<b class="diff">orange</b> — tricky word + pronunciation in brackets. E.g.: ⟦<sœur|seur>⟧, ⟦le^s‿^<yeux|zieu>⟧.'}
+].map(function(r) { if (r.a) { r.fr = 'audio/' + r.a + '.mp3'; r.enA = 'audio/' + r.a + '_en.mp3'; } return r; });
+/* Littéraux pour le contrôle check_site (les noms ci-dessus sont construits) :
+   audio/pro_leg_aigu.mp3 audio/pro_leg_aigu_en.mp3 audio/pro_leg_grave.mp3 audio/pro_leg_grave_en.mp3
+   audio/pro_leg_circ.mp3 audio/pro_leg_circ_en.mp3 audio/pro_leg_trema.mp3 audio/pro_leg_trema_en.mp3
+   audio/pro_leg_cedille.mp3 audio/pro_leg_cedille_en.mp3 audio/pro_leg_muet.mp3 audio/pro_leg_muet_en.mp3
+   audio/pro_leg_careful.mp3 audio/pro_leg_careful_en.mp3 audio/pro_leg_exception.mp3 audio/pro_leg_exception_en.mp3
+   audio/pro_leg_liaison.mp3 audio/pro_leg_liaison_en.mp3 audio/pro_leg_liaison_z.mp3 audio/pro_leg_liaison_z_en.mp3
+   audio/pro_leg_liaison_t.mp3 audio/pro_leg_liaison_t_en.mp3 audio/pro_leg_liaison_n.mp3 audio/pro_leg_liaison_n_en.mp3
+   audio/pro_leg_liaison_r.mp3 audio/pro_leg_liaison_r_en.mp3 audio/pro_leg_liaison_v.mp3 audio/pro_leg_liaison_v_en.mp3
+   audio/pro_leg_liaison_p.mp3 audio/pro_leg_liaison_p_en.mp3 audio/pro_leg_liaison_h.mp3 audio/pro_leg_liaison_h_en.mp3
+   audio/pro_leg_liaison_nombres.mp3 audio/pro_leg_liaison_nombres_en.mp3 audio/pro_leg_enchainement.mp3
+   audio/pro_leg_enchainement_en.mp3 audio/pro_leg_difficile.mp3 audio/pro_leg_difficile_en.mp3 */
 function legendHTML() {
+  var ex = function(t) { return t.replace(/⟦(.*?)⟧/g, function(m, c) { return MONA.render(c); }); };
   return LEGEND.map(function(r) {
     if (r.sec) return '<div class="leg-sec">' + r.sec + ' <span class="en">· ' + r.en + '</span></div>';
-    var t = r.txt.replace(/⟦(.*?)⟧/g, function(m, c) { return MONA.render(c); });
-    return '<div class="leg-row' + (r.sub ? ' leg-sub' : '') + '">'
-      + (r.sub ? '' : '<span class="leg-sw" style="background:' + r.sw + '"></span>')
-      + '<span class="leg-txt">' + t + '</span>'
-      + '<button class="t-play" onclick="A(\'' + r.a + '\')" aria-label="Écouter">🔊</button></div>';
+    return '<div class="leg-row' + (r.sub ? ' leg-sub' : '') + '" style="display:grid;grid-template-columns:18px minmax(0,1fr) auto;column-gap:10px;row-gap:6px;align-items:start">'
+      + (r.sub ? '<span></span>' : '<span class="leg-sw" style="background:' + r.sw + ';margin-top:6px"></span>')
+      + '<span class="leg-txt">' + ex(r.txt) + '</span>'
+      + '<span style="justify-self:center"><button class="t-play" onclick="A(\'' + r.fr + '\')" aria-label="Écouter">🔊</button></span>'
+      + '<span></span><span class="leg-txt" style="color:var(--slate)">' + ex(r.tEn) + '</span>'
+      + '<span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A(\'' + r.enA + '\')" aria-label="English">🔊 EN</button></span>'
+      + '</div>';
   }).join('');
 }
 function toggleLeg() {

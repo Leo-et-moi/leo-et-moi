@@ -5,7 +5,8 @@
    le texte balisé, ce moteur l'affiche). Styles : css/mona.css.
 
    Notation lue :
-     é è ê ë ç …     accent coloré par type (étape « place » : case neutre)
+     é è ê ë ç …     accent coloré par type (étape « place » : case de la même
+                     couleur) ; à ù â ô î û = orthographe : ni couleur, case neutre
      {x}             lettre(s) muette(s)                       → .muet
      [x]             finale C/R/F/L prononcée                  → .cf
                      (mot du glossaire des exceptions)         → .exc
@@ -32,6 +33,9 @@
     'ë':'trema','ï':'trema','ü':'trema','ÿ':'trema','Ë':'trema','Ï':'trema',
     'ç':'cedille','Ç':'cedille'
   };
+  /* Accents d'ORTHOGRAPHE (ne changent pas la prononciation) : jamais colorés ;
+     à l'étape « place », case en pointillé neutre (décision d'Eric, 12/12/2026). */
+  var ORTHO = { 'à':1,'ù':1,'â':1,'ô':1,'î':1,'û':1,'À':1,'Ù':1,'Â':1,'Ô':1,'Î':1,'Û':1 };
   var CYCLE = {
     'é':['è','ê','e','é'], 'è':['é','ê','e','è'], 'ê':['é','è','e','ê'],
     'É':['È','Ê','E','É'], 'È':['É','Ê','E','È'], 'Ê':['É','È','E','Ê'],
@@ -61,10 +65,14 @@
       while (start === good && c.length > 1);
       var id = 'mona' + (n++);
       slots[id] = { ok: ch, c: c, i: start };
-      return '<span class="acc-slot" id="' + id + '" role="button" tabindex="0"'
+      /* Case colorée comme la légende (rouge si elle reçoit une liaison) ;
+         neutre pour un accent d'orthographe. */
+      var cls = recv ? ' liaison' : (ORTHO[ch] ? '' : ' ac-' + t);
+      return '<span class="acc-slot' + cls + '" id="' + id + '" role="button" tabindex="0"'
         + ' aria-label="Lettre à accentuer">' + esc(c[start]) + '</span>';
     }
     if (recv) return '<span class="liaison">' + esc(ch) + '</span>';
+    if (ORTHO[ch]) return esc(ch);
     return t ? '<span class="ac-' + t + '">' + esc(ch) + '</span>' : esc(ch);
   }
 

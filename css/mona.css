@@ -17,11 +17,15 @@
 .diff{color:var(--diff)}
 .diff[data-audio]{cursor:pointer}
 .d-pron{font-size:.68em;vertical-align:super;margin-left:1px;font-weight:normal}
-/* Étape « place les accents » : case NEUTRE (aucune couleur qui trahirait la réponse) */
+/* Étape « place les accents » : case en pointillé de la couleur de la légende ;
+   NEUTRE (bleu nuit) pour un accent d'orthographe (à ù â ô î û). */
 .acc-slot{display:inline-flex;align-items:center;justify-content:center;
   min-width:1.35em;padding:0 3px;margin:0 1px;line-height:1.3;
-  border:2px dashed #2C4A7C;border-radius:6px;color:#1B2845;font-weight:bold;
+  border:2px dashed currentColor;border-radius:6px;color:#1B2845;font-weight:bold;
   cursor:pointer;user-select:none}
+.acc-slot.ac-aigu{color:var(--aigu)}.acc-slot.ac-grave{color:var(--grave)}
+.acc-slot.ac-circ{color:var(--circ)}.acc-slot.ac-trema{color:var(--trema)}
+.acc-slot.ac-cedille{color:var(--cedille)}.acc-slot.liaison{color:var(--liaison)}
 .acc-slot:focus-visible{outline:3px solid #2C4A7C;outline-offset:2px}
 .acc-slot.ok,.acc-slot.fixed{border-style:solid;border-color:var(--muet);
   background:rgba(30,123,69,.13);color:var(--muet)}
