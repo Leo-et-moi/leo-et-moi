@@ -608,10 +608,15 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
   </div><!-- /tabs-view -->
 </div><!-- /main -->
 
+<script src="/js/audio.js"></script>
 <script>
 
 let _aud = null, _audSrc = '';
 function A(src) {
+  if (!src) return;
+  /* Lecteur partagé de Fable (js/audio.js) : MP3 servis par Cloudflare R2 (AUDIO_BASE),
+     re-clic = pause / reprise, un seul son à la fois, repli automatique. */
+  if (window.playAudio) { window.playAudio(src); return; }
   /* Jamais de voix synthétique — MP3 enregistrés par Eric uniquement */
   if (!src) return;
   if (_aud) {

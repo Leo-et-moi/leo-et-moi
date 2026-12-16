@@ -464,12 +464,17 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
   <a href="#" class="nav-item"><span class="nav-icon">⭐</span><span class="nav-label">Progrès</span></a>
 </nav>
 
+<script src="/js/audio.js"></script>
 <script src="/js/mona.js"></script>
 <script>
 'use strict';
 /* AUDIO — aucune voix synthétique : tous les audios sont des MP3 enregistrés par Eric. */
 var _aud = null, _audSrc = '';
 function A(src) {
+  if (!src) return;
+  /* Lecteur partagé de Fable (js/audio.js) : MP3 servis par Cloudflare R2 (AUDIO_BASE),
+     re-clic = pause / reprise, un seul son à la fois, repli automatique. */
+  if (window.playAudio) { window.playAudio(src); return; }
   if (!src) return;
   if (_aud) {
     if (_audSrc === src) { if (_aud.paused) { _aud.play().catch(function(){}); } else { _aud.pause(); } return; }
@@ -495,13 +500,13 @@ function goStep(n) {
 
 /* ═══ TEXTE CODÉ (skill prononciation-couleur, affiché par js/mona.js) ═══ */
 var PARAS = [
-  "Mon père Arthur es{t} poète. I[l] es{t} <auteu[r]|o·teur> de <plusieur{s}|plu·zyeur> livre{s}. I[l] a écri{t} douze livre{s} su[r] le mariage, la douleu[r], le courage e{t} la beauté. I[l] exprime beaucou{p} d'<émotion|é·mo·syon> dan{s} ses douze livre{s}.",
-  "Ma mère es{t} professeu[r] de <science{s}|syans> naturelle{s}. Elle étudie le cor{ps} <humain|u·min>, en particulier le ventre. Se^s‿^étude{s} concern{ent} la présence de matière dan{s} le cor{ps} <humain|u·min>.",
-  "Je sui{s} trè{s} fie[r] de mes parent{s}. Ça fai{t} 40 an{s} (quarante an{s}) qu'il{s} son{t} marié{s} cette année. Mes parent{s} sav{ent} parler françai{s}. Il{s} nou{s} parl{ent} en françai{s} pou[r] qu'on pratique.",
-  "Mon père entre dan{s} ma chambre, i[l] me regarde. Voi{s} que je ne sui{s} pa{s} encore <habillé|a·bi·yé>. Daniel, dépêche-toi ! Nou{s} voulon{s} vou^s‿^<emmener|an·me·né> à l'aéropor{t}. Je sui{s} obligé d'aller au bureau <aujourd'hui|o·jour·dwi>. Je n'ai pa{s} beaucou{p} de tem{ps}.",
+  "Mon père Arthur es{t} poète. I[l]~es{t} <auteu[r]|o·teur> de <plusieur{s}|plu·zyeur> livre{s}. I[l]~a écri{t} douze livre{s} su[r] le mariage, la douleu[r], le courage~e{t} la beauté. I[l]~exprime beaucou{p} d'<émotion|é·mo·syon> dan{s} ses douze livre{s}.",
+  "Ma mère~es{t} professeu[r] de <science{s}|syans> naturelle{s}. Elle~étudie le cor{ps} <humain|u·min>, en particulier le ventre. Se^s‿^étude{s} concern{ent} la présence de matière dan{s} le cor{ps} <humain|u·min>.",
+  "Je sui{s} trè{s} fie[r] de mes parent{s}. Ça fai{t} 40 an{s} (quarante~an{s}) qu'il{s} son{t} marié{s} cette~année. Mes parent{s} sav{ent} parler françai{s}. Il{s} nou{s} parl{ent} en françai{s} pou[r] qu'on pratique.",
+  "Mon père~entre dan{s} ma chambre, i[l] me regarde. Voi{s} que je ne sui{s} pa{s} encore <habillé|a·bi·yé>. Daniel, dépêche-toi ! Nou{s} voulon{s} vou^s‿^<emmener|an·me·né> à l'aéropor{t}. Je sui{s} obligé d'aller au bureau <aujourd'hui|o·jour·dwi>. Je n'ai pa{s} beaucou{p} de tem{ps}.",
   "Ne <t'inquiète|tin·kyèt> pa{s}, papa. Je m'<habille|a·biy> tou{t} de suite.",
-  "Où es{t} ta <sœur|seur> ? Elle es{t} dan{s} sa chambre.",
-  "Mon père va dan{s} la chambre de ma <sœur|seur> pou[r] parler ave[c] elle. Julie le regarde. Bonjou[r] papa, tu veu{x} quelque chose ? Oui, Julie. Ton frère es{t} en train de s'<habiller|a·bi·yé>. Je veu{x} que vou{s} prenie{z} ça. Mon père lui montre une liasse de <billet{s}|bi·yè>. Julie es{t} trè{s} surprise. C'es{t} beaucou{p} d'argen{t}, di^t-‿^elle. Ta mère e{t} moi, nou^s‿^avon{s} beaucou{p} économisé. Nou{s} voulon{s} payer une partie de votre <voyage|vwa·yaj> en France."
+  "Où es{t} ta <sœur|seur> ? Elle~es{t} dan{s} sa chambre.",
+  "Mon père va dan{s} la chambre de ma <sœur|seur> pou[r] parler ave[c]~elle. Julie le regarde. Bonjou[r] papa, tu veu{x} quelque chose ? Oui, Julie. Ton frère~es{t} en train de s'<habiller|a·bi·yé>. Je veu{x} que vou{s} prenie{z} ça. Mon père lui montre~une liasse de <billet{s}|bi·yè>. Julie es{t} trè{s} surprise. C'es{t} beaucou{p} d'argen{t}, di^t-‿^elle. Ta mère~e{t} moi, nou^s‿^avon{s} beaucou{p} économisé. Nou{s} voulon{s} payer une partie de votre <voyage|vwa·yaj>~en France."
 ];
 
 /* Mots difficiles cliquables à l'étape 1 (clé = mot sans balises, sans « t' ») */
@@ -519,66 +524,66 @@ var MD_AUDIO = {
 var LEGEND = [
  {sec:'Les accents', en:'Accents'},
  {sw:'var(--aigu)', a:'pro_leg_aigu',
-  txt:'<b class="ac-aigu">é accent aigu</b> — «&nbsp;é&nbsp;» fermé. Ex.&nbsp;: ⟦préparé⟧, ⟦échange⟧.',
-  tEn:'<b class="ac-aigu">é acute accent</b> — closed «&nbsp;é&nbsp;» sound. E.g.: ⟦préparé⟧, ⟦échange⟧.'},
+  txt:'<b class="ac-aigu">e accent aigu</b> — se prononce «&nbsp;é&nbsp;». Exemple&nbsp;: ⟦préparé⟧, ⟦échange⟧.',
+  tEn:'<b class="ac-aigu">e acute accent</b> — pronounced «&nbsp;é&nbsp;» sound. Example: ⟦préparé⟧, ⟦échange⟧.'},
  {sw:'var(--grave)', a:'pro_leg_grave',
-  txt:'<b class="ac-grave">è accent grave</b> — «&nbsp;è&nbsp;» ouvert. Ex.&nbsp;: ⟦mère⟧, ⟦père⟧. L\'accent grave sur le ⟦à⟧ et le ⟦ù⟧ ne change pas la prononciation. Ex.&nbsp;: ⟦à⟧ moi, ⟦où⟧ vas-tu&nbsp;?',
-  tEn:'<b class="ac-grave">è grave accent</b> — open «&nbsp;è&nbsp;» sound. E.g.: ⟦mère⟧, ⟦père⟧. The grave accent on ⟦à⟧ and ⟦ù⟧ does not change the pronunciation. E.g.: ⟦à⟧ moi, ⟦où⟧ vas-tu&nbsp;?'},
+  txt:'<b class="ac-grave">e accent grave</b> — se prononce «&nbsp;è&nbsp;». Exemple&nbsp;: ⟦mère⟧, ⟦père⟧. L\'accent grave sur le ⟦à⟧ et le ⟦ù⟧ ne change pas la prononciation. Ex.&nbsp;: ⟦à⟧ moi, ⟦où⟧ vas-tu&nbsp;?',
+  tEn:'<b class="ac-grave">e grave accent</b> — pronounced «&nbsp;è&nbsp;» sound. Example: ⟦mère⟧, ⟦père⟧. The grave accent on ⟦à⟧ and ⟦ù⟧ does not change the pronunciation. Example: ⟦à⟧ moi, ⟦où⟧ vas-tu&nbsp;?'},
  {sw:'var(--circ)', a:'pro_leg_circ',
   txt:'<b class="ac-circ">ê accent circonflexe</b> — se prononce comme l\'accent grave (è). Ex.&nbsp;: ⟦même⟧. L\'accent circonflexe sur le ⟦â⟧, ⟦ô⟧, ⟦î⟧ ne change pas la prononciation. Ex.&nbsp;: ⟦âge⟧, ⟦âne⟧, ⟦contrôle⟧, ⟦diplôme⟧, ⟦chaîne⟧, ⟦dîner⟧.',
-  tEn:'<b class="ac-circ">ê circumflex accent</b> — pronounced like the grave accent (è). E.g.: ⟦même⟧. The circumflex on ⟦â⟧, ⟦ô⟧, ⟦î⟧ does not change the pronunciation. E.g.: ⟦âge⟧, ⟦âne⟧, ⟦contrôle⟧, ⟦diplôme⟧, ⟦chaîne⟧, ⟦dîner⟧.'},
+  tEn:'<b class="ac-circ">e circumflex accent</b> — pronounced like the grave accent (è). Example: ⟦même⟧. The circumflex on ⟦â⟧, ⟦ô⟧, ⟦î⟧ does not change the pronunciation. Example: ⟦âge⟧, ⟦âne⟧, ⟦contrôle⟧, ⟦diplôme⟧, ⟦chaîne⟧, ⟦dîner⟧.'},
  {sw:'var(--trema)', a:'pro_leg_trema',
   txt:'<b class="ac-trema">ë, ï, ü, ÿ tréma</b> — sépare les syllabes. Ex.&nbsp;: ⟦Noël⟧, ⟦maïs⟧, ⟦ambigüe⟧, ⟦L\'Haÿ-les-Roses⟧.',
-  tEn:'<b class="ac-trema">ë, ï, ü, ÿ diaeresis (tréma)</b> — separates the syllables. E.g.: ⟦Noël⟧, ⟦maïs⟧, ⟦ambigüe⟧, ⟦L\'Haÿ-les-Roses⟧.'},
+  tEn:'<b class="ac-trema">ë, ï, ü, ÿ (tréma)</b> — separates the syllables. Example: ⟦Noël⟧, ⟦maïs⟧, ⟦ambigüe⟧, ⟦L\'Haÿ-les-Roses⟧.'},
  {sw:'var(--cedille)', a:'pro_leg_cedille',
-  txt:'<b class="ac-cedille">ç cédille</b> — «&nbsp;s&nbsp;». Ex.&nbsp;: ⟦françai{s}⟧, ⟦leçon⟧.',
-  tEn:'<b class="ac-cedille">ç cedilla</b> — «&nbsp;s&nbsp;» sound. E.g.: ⟦françai{s}⟧, ⟦leçon⟧.'},
+  txt:'<b class="ac-cedille">ç cédille</b> — son s «&nbsp;s&nbsp;». Ex.&nbsp;: ⟦françai{s}⟧, ⟦leçon⟧.',
+  tEn:'<b class="ac-cedille">ç cedilla</b> — s sound «&nbsp;s&nbsp;». Example: ⟦françai{s}⟧, ⟦leçon⟧.'},
  {sec:'Les lettres', en:'Letters'},
  {sw:'var(--muet)', a:'pro_leg_muet',
   txt:'<b class="muet">vert</b> — lettre muette&nbsp;: on ne la prononce pas. Ex.&nbsp;: ⟦ba{s}⟧, ⟦livre{s}⟧.',
-  tEn:'<b class="muet">green</b> — silent letter: you do not pronounce it. E.g.: ⟦ba{s}⟧, ⟦livre{s}⟧.'},
+  tEn:'<b class="muet">green</b> — silent letter: you do not pronounce it. Example: ⟦ba{s}⟧, ⟦livre{s}⟧.'},
  {sw:'var(--cf)', a:'pro_leg_careful',
   txt:'<b class="cf">rouge</b> — consonne finale C, R, F, L prononcée (règle CaReFuL). Ex.&nbsp;: ⟦ave[c]⟧, ⟦su[r]⟧, ⟦neu[f]⟧, ⟦i[l]⟧.',
-  tEn:'<b class="cf">red</b> — final consonant C, R, F, L that is pronounced (the CaReFuL rule). E.g.: ⟦ave[c]⟧, ⟦su[r]⟧, ⟦neu[f]⟧, ⟦i[l]⟧.'},
+  tEn:'<b class="cf">red</b> — final consonant C, R, F, L that is pronounced (the CaReFuL rule). Example: ⟦ave[c]⟧, ⟦su[r]⟧, ⟦neu[f]⟧, ⟦i[l]⟧.'},
  {sw:'var(--cf)', a:'pro_leg_exception',
   txt:'<b class="exc">rouge souligné</b> — exception&nbsp;: la finale se prononce alors qu\'elle devrait être muette. Ex.&nbsp;: ⟦bu[t]⟧.',
-  tEn:'<b class="exc">underlined red</b> — exception: the final letter is pronounced although it should be silent. E.g.: ⟦bu[t]⟧.'},
+  tEn:'<b class="exc">underlined red</b> — exception: the final letter is pronounced although it should be silent. Example: ⟦bu[t]⟧.'},
  {sec:'Les liaisons <span class="liaison">‿</span>', en:'Liaisons — red, before a vowel or a silent h'},
  {sw:'var(--liaison)', a:'pro_leg_liaison',
-  txt:'<b class="liaison">rouge ‿</b> — liaison, devant une voyelle&nbsp;: la consonne muette se prononce et la voyelle qui la reçoit passe en rouge.',
-  tEn:'<b class="liaison">red ‿</b> — liaison, before a vowel: the silent consonant is pronounced and the vowel that receives it turns red.'},
+  txt:'<b class="liaison">rouge ‿</b> — liaison, devant une voyelle&nbsp;: la consonne muette (ex.&nbsp;: ⟦vou{s}⟧) se prononce, elle passe en rouge (vou<span class="liaison">s</span>). La liaison se fait avec le mot suivant s\'il commence par une voyelle.',
+  tEn:'<b class="liaison">red ‿</b> — liaison, before a vowel: the silent consonant (e.g. ⟦vou{s}⟧) is pronounced, it turns red (vou<span class="liaison">s</span>). A liaison is pronounced with the following word if it begins with a vowel.'},
  {sub:1, a:'pro_leg_liaison_z',
   txt:'Le son <b>[z]</b> (avec s, x, z). Ex.&nbsp;: ⟦nou^s‿^avon{s}⟧ (nou-zavons), ⟦deu^x‿^enfant{s}⟧ (deu-zenfants).',
-  tEn:'The <b>[z]</b> sound (with s, x, z). E.g.: ⟦nou^s‿^avon{s}⟧ (nou-zavons), ⟦deu^x‿^enfant{s}⟧ (deu-zenfants).'},
+  tEn:'The z <b>[z]</b> sound (with s, x, z). Example: ⟦nou^s‿^avon{s}⟧ (nou-zavons), ⟦deu^x‿^enfant{s}⟧ (deu-zenfants).'},
  {sub:1, a:'pro_leg_liaison_t',
   txt:'Le son <b>[t]</b> (avec t, d). Ex.&nbsp;: ⟦c\'es^t‿^important⟧ (c\'es-timportant), ⟦un gran^d‿^homme⟧ (un gran-tomme — le d devient toujours [t] à l\'oral).',
-  tEn:'The <b>[t]</b> sound (with t, d). E.g.: ⟦c\'es^t‿^important⟧ (c\'es-timportant), ⟦un gran^d‿^homme⟧ (un gran-tomme — the d always becomes [t] when spoken).'},
+  tEn:'The <b>[t]</b> sound (with t, d). Example: ⟦c\'es^t‿^important⟧ (c\'es-timportant), ⟦un gran^d‿^homme⟧ (un gran-tomme — the d always becomes [t] when spoken).'},
  {sub:1, a:'pro_leg_liaison_n',
   txt:'Le son <b>[n]</b> (avec n). Ex.&nbsp;: ⟦u^n‿^ami⟧ (un-nami), ⟦mo^n‿^école⟧ (mon-nécole).',
-  tEn:'The <b>[n]</b> sound (with n). E.g.: ⟦u^n‿^ami⟧ (un-nami), ⟦mo^n‿^école⟧ (mon-nécole).'},
+  tEn:'The <b>[n]</b> sound (with n). Example: ⟦u^n‿^ami⟧ (un-nami), ⟦mo^n‿^école⟧ (mon-nécole).'},
  {sub:1, a:'pro_leg_liaison_r',
-  txt:'Le son <b>[r]</b> (avec r, entre l\'adjectif et le nom). Ex.&nbsp;: ⟦le dernie^r‿^hiver⟧ (le dernié-river).',
-  tEn:'The <b>[r]</b> sound (with r, between the adjective and the noun). E.g.: ⟦le dernie^r‿^hiver⟧ (le dernié-river).'},
+  txt:'Le son <b>[r]</b> (avec r, entre l\'adjectif et le nom). Ex.&nbsp;: ⟦le dernie^r‿^hiver⟧ (le dernier-river).',
+  tEn:'The <b>[r]</b> sound (with r, between the adjective and the noun). Example: ⟦le dernie^r‿^hiver⟧ (le dernier-river).'},
  {sub:1, a:'pro_leg_liaison_v',
   txt:'Le son <b>[v]</b> (avec f — seulement dans «&nbsp;neuf heures&nbsp;» et «&nbsp;neuf ans&nbsp;»). Ex.&nbsp;: ⟦neu^f‿^heure{s}⟧ (neu-veures), ⟦neu^f‿^an{s}⟧ (neu-vans).',
-  tEn:'The <b>[v]</b> sound (with f — only in «&nbsp;neuf heures&nbsp;» and «&nbsp;neuf ans&nbsp;»). E.g.: ⟦neu^f‿^heure{s}⟧ (neu-veures), ⟦neu^f‿^an{s}⟧ (neu-vans).'},
+  tEn:'The <b>[v]</b> sound (with f — only in «&nbsp;neuf heures&nbsp;» and «&nbsp;neuf ans&nbsp;»). Example: ⟦neu^f‿^heure{s}⟧ (neu-veures), ⟦neu^f‿^an{s}⟧ (neu-vans).'},
  {sub:1, a:'pro_leg_liaison_p',
   txt:'Le son <b>[p]</b> (avec p — seulement avec «&nbsp;trop&nbsp;» et «&nbsp;beaucoup&nbsp;»). Ex.&nbsp;: ⟦tro^p‿^heureux⟧ (tro-peureux), ⟦beaucou^p‿^aimé⟧ (beaucou-paimé).',
   tEn:'The <b>[p]</b> sound (with p — only with «&nbsp;trop&nbsp;» and «&nbsp;beaucoup&nbsp;»). E.g.: ⟦tro^p‿^heureux⟧ (tro-peureux), ⟦beaucou^p‿^aimé⟧ (beaucou-paimé).'},
  {sub:1, a:'pro_leg_liaison_h',
-  txt:'Devant un <b>h muet</b>, on fait la liaison comme devant une voyelle (le h reste muet-vert). Ex.&nbsp;: ⟦le^s‿^homme{s}⟧ (lé-zommes), ⟦u^n‿^hôtel⟧ (u-nôtel). Attention&nbsp;: devant un <b>h aspiré</b>, la liaison est interdite&nbsp;: les | héros, des | haricots.',
-  tEn:'Before a <b>silent h</b>, you make the liaison as before a vowel (the h stays silent, in green). E.g.: ⟦le^s‿^homme{s}⟧ (lé-zommes), ⟦u^n‿^hôtel⟧ (u-nôtel). Careful: before an <b>aspirated h</b>, the liaison is forbidden: les | héros, des | haricots.'},
+  txt:'Devant un <b>h muet</b>, on fait la liaison comme devant une voyelle (le h reste muet-vert). Ex.&nbsp;: ⟦le^s‿^homme{s}⟧ (les-zommes), ⟦u^n‿^hôtel⟧ (un-nôtel). Attention&nbsp;: devant un <b>h aspiré</b>, la liaison est interdite&nbsp;: les | héros, des | haricots.',
+  tEn:'Before a <b>silent h</b>, you make the liaison as before a vowel (the h stays silent, in green). E.g.: ⟦le^s‿^homme{s}⟧ (les-zommes), ⟦u^n‿^hôtel⟧ (un-nôtel). Careful: before an <b>aspirated h</b>, the liaison is forbidden: les | héros, des | haricots.'},
  {sub:1, a:'pro_leg_liaison_nombres',
   txt:'Devant un <b>nombre</b>&nbsp;: liaison devant «&nbsp;un&nbsp;» et devant un h muet. Ex.&nbsp;: ⟦le^s‿^un{s}⟧ ([z]), ⟦troi^s‿^heure{s}⟧ ([z]). Pas de liaison devant «&nbsp;huit&nbsp;» et «&nbsp;onze&nbsp;»&nbsp;: les | huit, les | onze.',
-  tEn:'Before a <b>number</b>: liaison before «&nbsp;un&nbsp;» and before a silent h. E.g.: ⟦le^s‿^un{s}⟧ ([z]), ⟦troi^s‿^heure{s}⟧ ([z]). No liaison before «&nbsp;huit&nbsp;» and «&nbsp;onze&nbsp;»: les | huit, les | onze.'},
+  tEn:'Before a <b>number</b>: liaison before «&nbsp;un&nbsp;» and before a silent h. Example: ⟦le^s‿^un{s}⟧ ([z]), ⟦troi^s‿^heure{s}⟧ ([z]). No liaison before «&nbsp;huit&nbsp;» and «&nbsp;onze&nbsp;»: les | huit, les | onze.'},
  {sec:'Les enchaînements <span class="ench">‿</span>', en:'Linking'},
- {sw:'#2C4A7C', a:'pro_leg_enchainement',
-  txt:'<b class="ench">Enchaînement</b> — la consonne finale se prononce déjà&nbsp;; elle glisse sur la voyelle du mot suivant. Pas de signe dans le texte. Ex.&nbsp;: ave<span class="ench">c‿e</span>lle, i<span class="ench">l‿a</span>, quaran<span class="ench">te‿a</span>ns (karan-tan), neu<span class="ench">f‿e</span>nfants (neu-fenfants), ce<span class="ench">t‿e</span>space.',
-  tEn:'<b class="ench">Linking (enchaînement)</b> — the final consonant is already pronounced; it glides onto the vowel of the next word. No sign in the text. E.g.: ave<span class="ench">c‿e</span>lle, i<span class="ench">l‿a</span>, quaran<span class="ench">te‿a</span>ns (karan-tan), neu<span class="ench">f‿e</span>nfants (neu-fenfants), ce<span class="ench">t‿e</span>space.'},
+ {sw:'#000', a:'pro_leg_enchainement',
+  txt:'<b class="ench">Enchaînement</b> — la consonne finale se prononce déjà&nbsp;; la liaison se fait avec la voyelle du mot suivant. Signe de couleur noire dans le texte. Ex.&nbsp;: ⟦ave[c]~elle⟧, ⟦i[l]~a⟧, ⟦quarante~an{s}⟧ (karan-tan), ⟦neu[f]~enfant{s}⟧ (neu-fenfants), ⟦cet~espace⟧.',
+  tEn:'<b class="ench">Linking</b> — the final consonant is already pronounced; the link is formed with the vowel of the following word. Indicated by a black mark in the text. Example: ⟦ave[c]~elle⟧, ⟦i[l]~a⟧, ⟦quarante~an{s}⟧ (karan-tan), ⟦neu[f]~enfant{s}⟧ (neu-fenfants), ⟦cet~espace⟧.'},
  {sec:'Les mots difficiles', en:'Tricky words'},
  {sw:'var(--diff)', a:'pro_leg_difficile',
   txt:'<b class="diff">orange</b> — mot difficile + prononciation entre crochets. Ex.&nbsp;: ⟦<sœur|seur>⟧, ⟦le^s‿^<yeux|zieu>⟧.',
-  tEn:'<b class="diff">orange</b> — tricky word + pronunciation in brackets. E.g.: ⟦<sœur|seur>⟧, ⟦le^s‿^<yeux|zieu>⟧.'}
+  tEn:'<b class="diff">orange</b> — tricky word + pronunciation in brackets. Example: ⟦<sœur|seur>⟧, ⟦le^s‿^<yeux|zieu>⟧.'}
 ].map(function(r) { if (r.a) { r.fr = 'audio/' + r.a + '.mp3'; r.enA = 'audio/' + r.a + '_en.mp3'; } return r; });
 /* Littéraux pour le contrôle check_site (les noms ci-dessus sont construits) :
    audio/pro_leg_aigu.mp3 audio/pro_leg_aigu_en.mp3 audio/pro_leg_grave.mp3 audio/pro_leg_grave_en.mp3
@@ -634,7 +639,8 @@ function showCorrection() {
 var PLAYER = null;
 function initPlayer() {
   if (PLAYER) return;
-  PLAYER = new Audio('audio/ratatouille_ch1_p4.mp3');
+  PLAYER = new Audio(window.audioUrl ? window.audioUrl('audio/ratatouille_ch1_p4.mp3') : 'audio/ratatouille_ch1_p4.mp3');
+  PLAYER.onerror = function() { if (PLAYER.src.indexOf('audio.leo-et-moi.com') >= 0) { PLAYER.src = 'audio/ratatouille_ch1_p4.mp3'; } };
   PLAYER.addEventListener('timeupdate', updateSeekBar);
   PLAYER.addEventListener('loadedmetadata', updateSeekBar);
   PLAYER.addEventListener('ended', function() { document.getElementById('playBtn').textContent = '▶'; });

@@ -13,6 +13,7 @@
      ^C‿^            liaison (consonne + ‿) ; la voyelle reçue passe en
                      rouge ; un h muet qui suit reste vert     → .liaison
      ^t-‿^           liaison d'inversion, tiret conservé (dit-‿elle)
+     mot~mot         enchaînement : signe ‿ noir, lettres inchangées → .ench
      <mot|pro·non>   mot difficile + prononciation simplifiée  → .diff
    Aucune voix synthétique : le moteur ne produit que du HTML.
 
@@ -53,7 +54,7 @@
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  function plain(s) { return s.replace(/[{}\[\]^]/g,''); }
+  function plain(s) { return s.replace(/[{}\[\]^~]/g,''); }
   function key(s) { return plain(s).toLowerCase().replace(/^[a-z]'/,'').trim(); }
 
   /* Une lettre accentuée : colorée (lecture) ou case neutre (« place »). */
@@ -117,6 +118,10 @@
           h += '<span class="liaison">' + esc(s.slice(i + 1, m)) + '</span>';
           st.recv = true; i = m + 1; continue;
         }
+      }
+      if (ch === '~') {
+        /* Enchaînement : signe ‿ noir, aucune lettre recolorée (décision d'Eric, 15/12/2026) */
+        h += '<span class="ench">‿</span>'; i++; continue;
       }
       if (st.recv && LETTER.test(ch)) {
         if (ch === 'h' || ch === 'H') { h += '<span class="muet">' + ch + '</span>'; i++; continue; }

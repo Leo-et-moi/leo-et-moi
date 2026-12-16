@@ -32,6 +32,6 @@
 .acc-slot.wrong{border-style:solid;border-color:var(--liaison);
   background:rgba(192,57,43,.13);color:var(--liaison)}
 /* Enchaînement consonantique : légende et exercices seulement (jamais dans le texte) */
-.ench{color:#2C4A7C;font-weight:bold}
+.ench{color:#000;font-weight:bold}
 /* Mot insécable (voir MONA.render) */
 .mw{white-space:nowrap}

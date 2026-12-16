@@ -30,6 +30,8 @@ description: Applique le codage couleur de prononciation « Léo-et-moi » (syst
 4. Mot difficile → <mot|pro·non·cia·tion> (phonétique française simplifiée, PAS
    l'API ; syllabes séparées par « · »).
 5. Cumul possible : « le^s‿^<yeux|zieu> ».
+6. Enchaînement → mot~mot : signe ‿ NOIR entre les deux mots, aucune lettre
+   recolorée (« ave[c]~elle », « cet~espace »). Voir « Enchaînements ».
 
 ## Noms propres — JAMAIS codés
 - Ne jamais baliser un nom propre : prénoms, noms de famille, marques, produits,
@@ -119,8 +121,8 @@ s'applique systématiquement aux textes futurs.
   obligatoire → coder en GARDANT le trait d'union, le signe ‿ après le tiret :
   `di^t-‿^elle` (affiché « dit-‿elle »), `von^t-‿^ils`, `pren^d-‿^il` (d → [t]).
   Le « t » euphonique écrit (a-t-il, va-t-elle) se prononce déjà : non codé.
-- Ne PAS coder l'enchaînement (consonne déjà prononcée) dans le texte : voir la
-  section « Enchaînements consonantiques » ci-dessous.
+- L'enchaînement (consonne déjà prononcée) n'est PAS une liaison : il se code
+  avec ~ (‿ noir), jamais en rouge — voir « Enchaînements consonantiques ».
 - Devant h muet : liaison faite (elle^s‿^son^t‿^heureuses, sur le t).
 - Son de la liaison : S, X, Z → « z » (nou^s‿^avons, deu^x‿^enfants) · T, D →
   « t » (c'es^t‿^important ; un gran^d‿^homme, le d devient toujours [t]) ·
@@ -150,16 +152,24 @@ s'applique systématiquement aux textes futurs.
 - Règle d'or : ne coder que les liaisons réellement prononcées, seulement devant
   voyelle ou h muet ; trancher à l'oreille sur l'audio d'Eric.
 
-## Enchaînements consonantiques (légende et exercices — PAS dans le texte)
-Décision d'Eric (12/12/2026). **Critère** : la consonne finale SE PRONONCE DÉJÀ
+## Enchaînements consonantiques — signe ‿ NOIR dans le texte
+Décision d'Eric (12/12/2026, révisée le 15/12/2026 : on les marque dans le texte). **Critère** : la consonne finale SE PRONONCE DÉJÀ
 quand le mot est dit seul, et elle glisse sur la voyelle du mot suivant. À
 distinguer de la liaison, où la consonne est MUETTE dans le mot seul.
 - Exemples : ave**c‿e**lle, i**l‿a**, e**lle‿é**tudie, ce**tte‿a**nnée,
   quaran**te‿a**ns, neu**f‿e**nfants [f], ce**t‿e**space / ce**t‿h**omme
   (« cet » : le t se prononce toujours [sèt]).
-- **Dans le texte : NE PAS les marquer** (ni ‿, ni rouge de liaison). La règle
-  CaReFuL continue de s'appliquer aux finales C/R/F/L : « ave[c] elle »,
-  « i[l] a ».
+- **Dans le texte : les marquer avec ~** → le moteur affiche un ‿ NOIR (gras),
+  sans recolorer aucune lettre (ni la consonne, ni la voyelle reçue). La règle
+  CaReFuL continue de s'appliquer : « ave[c]~elle », « i[l]~a »,
+  « Elle~étudie », « quarante~an{s} », « voyage~en ».
+- **« cet » + voyelle ou h muet = ENCHAÎNEMENT** (‿ noir), PAS une liaison [t]
+  rouge : « cet~espace », « cet~homme » (le h reste non coloré).
+- **Nom propre** : pas d'enchaînement marqué avec un nom propre, ni avant ni
+  après (« Mon père Arthur est » : aucun ‿). Règle « Noms propres — JAMAIS
+  codés ».
+- Pas après une ponctuation ; pas sur une liaison facultative non faite
+  (« pas encore », « suis obligé » restent sans signe).
 - Ils sont expliqués dans la **légende** (section à part, après les liaisons) et
   travaillés dans les **exercices**.
 
@@ -235,7 +245,8 @@ je/ne/le/la/de/que + voyelle → j'/n'/l'/d'/qu' (j'ai, j'aime). Coder le texte
       final.
 - [ ] Liaisons OBLIGATOIRES seulement, devant voyelle/h muet ; aucune après
       « et » ; aucune liaison facultative ; inversions codées avec le tiret
-      (di^t-‿^elle) ; aucun enchaînement (cet, avec, il, quarante…) codé.
+      (di^t-‿^elle) ; enchaînements (cet, avec, il, quarante…) codés ~ (‿ noir),
+      jamais en rouge, jamais avec un nom propre.
 - [ ] Nombres en chiffres non codés, forme en lettres ajoutée entre parenthèses.
 - [ ] Liaison : consonne ET voyelle reçue en rouge (accent surclassé ; mot
       difficile qui suit → voyelle reçue rouge + reste orange ; devant h muet →

@@ -19,6 +19,8 @@ ta session peut PUBLIER — clone le dépôt puis `git push --dry-run origin mai
 La première session saine publie les dépôts du sas (vérif hash + check_site
 obligatoires), puis vide/renomme le sous-dossier et consigne au PENDING.
 
+**Toujours lire ce fichier dans le DÉPÔT** (`docs/DIRECTIVES_ASSISTANT_CONTENU.md`, après `git pull`), jamais une copie OneDrive, qui peut être périmée.
+
 Lire dans cet ordre : `docs/GUIDE_LEO-ET-MOI.md` (architecture + standards) → `PENDING_TASKS.md` **à la racine du dépôt** (backlog + canal 🔧 Pour Fable) → `docs/PLAN_RESTRUCTURATION.md` (ce qui a été fait et pourquoi). **Depuis le 14/07/2026, tous les documents de coordination vivent dans le dépôt (`docs/`)** — les copies OneDrive sont des renvois. Ne rien construire qui contredise ces documents.
 
 ## 1. Périmètre
@@ -80,6 +82,7 @@ Le site lit désormais tous les MP3 sur **`https://audio.leo-et-moi.com`** (Clou
 1. Vérifie dans **Actions** que le run « R2 audio sync » déclenché par ton commit est **vert**.
 2. Vérifie **un** des nouveaux clips : `https://audio.leo-et-moi.com/<chemin du dépôt>` doit répondre.
 3. La règle `?v=N` du §3b s'applique inchangée aux MP3 **remplacés** (cache 30 j).
+4. **Toute page doit jouer ses MP3 par le lecteur partagé `js/audio.js`** — `playClip(fichier, bouton)`, `playAudio(src, bouton)`, ou `window.audioUrl(src)` pour un lecteur long qui crée son propre `Audio` (barre de progression). Un `new Audio('audio/…')` direct **contourne R2** : le fichier est bien synchronisé sur `audio.leo-et-moi.com`, mais la page le lit sur GitHub Pages. Avant tout push d'une page, vérifie qu'elle charge `/js/audio.js` et que ses boutons passent par lui. *(Constaté et corrigé le 15/12/2026 sur l'Alphabet A1-L-000 et la Ratatouille p.4 A1-E-009 ; ajouté à la demande d'Eric.)*
 
 ## 3b. Remplacer un audio existant (anti-cache) — CRITIQUE depuis le 28/08
 

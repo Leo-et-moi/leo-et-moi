@@ -140,4 +140,8 @@
   window.playClip = function (file, btn) { _play('audio/' + file, btn, 'clip:' + file); };
   window.playAudio = function (src, btn) { _play(src, btn, 'src:' + src); };
   window.stopAudio = function () { try { if (_clip) _clip.pause(); } catch (e) {} _off(); };
+  /* Résolveur d'adresse exposé (12/2026, Opus avec l'accord d'Eric) : pour les lecteurs
+     longs avec barre de progression qui créent leur propre Audio (ex. Ratatouille p.4).
+     Un seul point de bascule R2 reste AUDIO_BASE ci-dessus. */
+  window.audioUrl = _audioUrl;
 })();
