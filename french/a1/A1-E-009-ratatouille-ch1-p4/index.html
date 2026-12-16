@@ -401,7 +401,7 @@ body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text);
 
     <div class="exo">
       <div class="exo-title">Exercice&nbsp;<span>A</span> — Muet ou prononcé&nbsp;?</div>
-      <div class="exo-instr" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_exA.mp3')" aria-label="Écouter">🔊</button></span><div class="fr">La lettre en rouge est-elle muette ou prononcée dans ce contexte&nbsp;?</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_exA_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Is the red letter silent or pronounced in this context?</div></div>
+      <div class="exo-instr" style="display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-items:start"><span style="justify-self:center"><button class="t-play" onclick="A('audio/pro_exA.mp3')" aria-label="Écouter">🔊</button></span><div class="fr">La lettre rouge est-elle muette ou prononcée dans ce contexte&nbsp;?</div><span style="justify-self:center"><button class="t-en" style="margin-right:0;white-space:nowrap" onclick="A('audio/pro_exA_en.mp3')" aria-label="English">🔊 EN</button></span><div class="en" style="text-align:left">Is the red letter silent or pronounced in this context?</div></div>
       <div id="exoA"></div>
     </div>
 
@@ -495,6 +495,8 @@ function goStep(n) {
     pill.classList.toggle('active', i===n);
     pill.setAttribute('aria-selected', i===n ? 'true' : 'false');
   });
+  /* Bandeau « revois la leçon » : seulement à l'étape 1 (décision d'Eric, 15/12/2026) */
+  var rv = document.querySelector('.revoir'); if (rv) rv.style.display = (n === 1) ? '' : 'none';
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
@@ -503,7 +505,7 @@ var PARAS = [
   "Mon père Arthur es{t} poète. I[l]~es{t} <auteu[r]|o·teur> de <plusieur{s}|plu·zyeur> livre{s}. I[l]~a écri{t} douze livre{s} su[r] le mariage, la douleu[r], le courage~e{t} la beauté. I[l]~exprime beaucou{p} d'<émotion|é·mo·syon> dan{s} ses douze livre{s}.",
   "Ma mère~es{t} professeu[r] de <science{s}|syans> naturelle{s}. Elle~étudie le cor{ps} <humain|u·min>, en particulier le ventre. Se^s‿^étude{s} concern{ent} la présence de matière dan{s} le cor{ps} <humain|u·min>.",
   "Je sui{s} trè{s} fie[r] de mes parent{s}. Ça fai{t} 40 an{s} (quarante~an{s}) qu'il{s} son{t} marié{s} cette~année. Mes parent{s} sav{ent} parler françai{s}. Il{s} nou{s} parl{ent} en françai{s} pou[r] qu'on pratique.",
-  "Mon père~entre dan{s} ma chambre, i[l] me regarde. Voi{s} que je ne sui{s} pa{s} encore <habillé|a·bi·yé>. Daniel, dépêche-toi ! Nou{s} voulon{s} vou^s‿^<emmener|an·me·né> à l'aéropor{t}. Je sui{s} obligé d'aller au bureau <aujourd'hui|o·jour·dwi>. Je n'ai pa{s} beaucou{p} de tem{ps}.",
+  "Mon père~entre dan{s} ma chambre, i[l] me regarde. Voi{s} que je ne sui{s} pa^s‿^encore <habillé|a·bi·yé>. Daniel, dépêche-toi ! Nou{s} voulon{s} vou^s‿^<emmener|an·me·né> à l'aéropor{t}. Je sui{s} obligé d'aller au bureau <aujourd'hui|o·jour·dwi>. Je n'ai pa{s} beaucou{p} de tem{ps}.",
   "Ne <t'inquiète|tin·kyèt> pa{s}, papa. Je m'<habille|a·biy> tou{t} de suite.",
   "Où es{t} ta <sœur|seur> ? Elle~es{t} dan{s} sa chambre.",
   "Mon père va dan{s} la chambre de ma <sœur|seur> pou[r] parler ave[c]~elle. Julie le regarde. Bonjou[r] papa, tu veu{x} quelque chose ? Oui, Julie. Ton frère~es{t} en train de s'<habiller|a·bi·yé>. Je veu{x} que vou{s} prenie{z} ça. Mon père lui montre~une liasse de <billet{s}|bi·yè>. Julie es{t} trè{s} surprise. C'es{t} beaucou{p} d'argen{t}, di^t-‿^elle. Ta mère~e{t} moi, nou^s‿^avon{s} beaucou{p} économisé. Nou{s} voulon{s} payer une partie de votre <voyage|vwa·yaj>~en France."
@@ -569,10 +571,10 @@ var LEGEND = [
   tEn:'The <b>[v]</b> sound (with f — only in «&nbsp;neuf heures&nbsp;» and «&nbsp;neuf ans&nbsp;»). Example: ⟦neu^f‿^heure{s}⟧ (neu-veures), ⟦neu^f‿^an{s}⟧ (neu-vans).'},
  {sub:1, a:'pro_leg_liaison_p',
   txt:'Le son <b>[p]</b> (avec p — seulement avec «&nbsp;trop&nbsp;» et «&nbsp;beaucoup&nbsp;»). Ex.&nbsp;: ⟦tro^p‿^heureux⟧ (tro-peureux), ⟦beaucou^p‿^aimé⟧ (beaucou-paimé).',
-  tEn:'The <b>[p]</b> sound (with p — only with «&nbsp;trop&nbsp;» and «&nbsp;beaucoup&nbsp;»). E.g.: ⟦tro^p‿^heureux⟧ (tro-peureux), ⟦beaucou^p‿^aimé⟧ (beaucou-paimé).'},
+  tEn:'The <b>[p]</b> sound (with p — only with «&nbsp;trop&nbsp;» and «&nbsp;beaucoup&nbsp;»). Example: ⟦tro^p‿^heureux⟧ (tro-peureux), ⟦beaucou^p‿^aimé⟧ (beaucou-paimé).'},
  {sub:1, a:'pro_leg_liaison_h',
   txt:'Devant un <b>h muet</b>, on fait la liaison comme devant une voyelle (le h reste muet-vert). Ex.&nbsp;: ⟦le^s‿^homme{s}⟧ (les-zommes), ⟦u^n‿^hôtel⟧ (un-nôtel). Attention&nbsp;: devant un <b>h aspiré</b>, la liaison est interdite&nbsp;: les | héros, des | haricots.',
-  tEn:'Before a <b>silent h</b>, you make the liaison as before a vowel (the h stays silent, in green). E.g.: ⟦le^s‿^homme{s}⟧ (les-zommes), ⟦u^n‿^hôtel⟧ (un-nôtel). Careful: before an <b>aspirated h</b>, the liaison is forbidden: les | héros, des | haricots.'},
+  tEn:'Before a <b>silent h</b>, you make the liaison as before a vowel (the h stays silent, in green). Example: ⟦le^s‿^homme{s}⟧ (les-zommes), ⟦u^n‿^hôtel⟧ (un-nôtel). Careful: before an <b>aspirated h</b>, the liaison is forbidden: les | héros, des | haricots.'},
  {sub:1, a:'pro_leg_liaison_nombres',
   txt:'Devant un <b>nombre</b>&nbsp;: liaison devant «&nbsp;un&nbsp;» et devant un h muet. Ex.&nbsp;: ⟦le^s‿^un{s}⟧ ([z]), ⟦troi^s‿^heure{s}⟧ ([z]). Pas de liaison devant «&nbsp;huit&nbsp;» et «&nbsp;onze&nbsp;»&nbsp;: les | huit, les | onze.',
   tEn:'Before a <b>number</b>: liaison before «&nbsp;un&nbsp;» and before a silent h. Example: ⟦le^s‿^un{s}⟧ ([z]), ⟦troi^s‿^heure{s}⟧ ([z]). No liaison before «&nbsp;huit&nbsp;» and «&nbsp;onze&nbsp;»: les | huit, les | onze.'},
@@ -721,7 +723,7 @@ var EXO_C = [
   {q:'nous avons', type:'obligatoire', explain:'Pronom sujet + verbe → liaison obligatoire&nbsp;: nous‿avons [z].', audio:'audio/p4_rep_nous_avons.mp3'},
   {q:'le corps humain', type:'interdite', explain:'Après un nom singulier, la liaison est interdite&nbsp;: le corps | humain.', audio:'audio/p4_rep_corps_humain.mp3'},
   {q:'il est auteur', type:'facultative', explain:'Après le verbe «&nbsp;être&nbsp;», la liaison est facultative&nbsp;: il est auteur ou il est‿auteur.', audio:'audio/p4_rep_il_est_auteur.mp3'},
-  {q:'pas encore', type:'facultative', explain:'Après «&nbsp;pas&nbsp;», la liaison est facultative&nbsp;: pas encore ou pas‿encore.', audio:'audio/p4_rep_pas_encore.mp3'},
+  {q:'pas encore', type:'facultative', explain:'Après «&nbsp;pas&nbsp;», la liaison est facultative&nbsp;: pas encore ou pas‿encore. Dans le texte de Léo, on la fait&nbsp;: pas‿encore.', audio:'audio/p4_rep_pas_encore.mp3'},
   {q:'avec elle', type:'enchaînement', explain:'Le «&nbsp;c&nbsp;» de «&nbsp;avec&nbsp;» se prononce déjà&nbsp;: il glisse sur «&nbsp;elle&nbsp;». C\'est un enchaînement, pas une liaison.', audio:'audio/p4_rep_avec_elle.mp3'},
   {q:'il a', type:'enchaînement', explain:'Le «&nbsp;l&nbsp;» de «&nbsp;il&nbsp;» se prononce déjà&nbsp;: il glisse sur «&nbsp;a&nbsp;». C\'est un enchaînement.', audio:'audio/p4_rep_il_a.mp3'}
 ];
@@ -742,7 +744,7 @@ var EXO_E = [
   {word:'habillé', pron:'a·bi·yé', file:'audio/p4_md_habille.mp3'},
   {word:'emmener', pron:'an·me·né', file:'audio/p4_md_emmener.mp3'},
   {word:"aujourd'hui", pron:'o·jour·dwi', file:'audio/A1-E-007_md_aujourdhui.mp3'},
-  {word:"t'inquiète", pron:'tin·kyèt', file:'audio/p4_md_tinquiete.mp3'},
+  {word:"Ne t'inquiète pas", pron:'ne tin·kyèt pa', file:'audio/p4_md_ne_tinquiete_pas.mp3'},
   {word:'sœur', pron:'seur', file:'audio/A1-E-007_md_soeur.mp3'},
   {word:'billets', pron:'bi·yè', file:'audio/p4_md_billets.mp3'},
   {word:'voyage', pron:'vwa·yaj', file:'audio/p4_md_voyage.mp3'},
@@ -878,5 +880,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script type="module" src="/js/auth-guard.js"></script>
+<script type="module" src="/js/imprimer.js"></script>
 </body>
 </html>
